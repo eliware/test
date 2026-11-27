@@ -18,7 +18,7 @@ directives:
       - Compare README.md, linked documents, package metadata, configuration schemas,
         maintained code, tests, and workflows for each application claim.
     donts:
-      - Do not hide user-facing behavior in internal runbooks.
+      - Do not hide user-facing behavior in internal skills.
       - Do not claim a guarantee unless maintained code, tests, or public documentation
         show it.
       - Do not omit settings declared by code or schemas.

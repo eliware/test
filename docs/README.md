@@ -6,6 +6,7 @@ Use these guides to set up Eliware Test and validate a repository.
 
 - [Usage](usage.md): install the package, set profiles, and run commands.
 - [Profiles](profiles.md): select profiles for a repository.
+- [Workspace skills](skills.md): create skills and understand workspace skill validation.
 - [Validation](validation.md): learn what aggregate and focused runs check.
 - [Smoke test](smoke.md): test a packed package in a prepared consumer.
 - [Troubleshooting](troubleshooting.md): find the cause of failures and read exit codes.

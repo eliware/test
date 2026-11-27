@@ -58,7 +58,7 @@ directives:
     dos:
       - Keep requirements and canonical procedures authoritative in one location.
       - Compare each procedure with its owning specification, Operations directive, or
-        role-specific leader runbook.
+        role-specific leader skill.
       - Use documentation for context and links to the authoritative specification or
         procedure.
       - Limit repository specifications to committed content and repository validation.

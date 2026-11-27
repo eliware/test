@@ -62,7 +62,7 @@ directives:
       - Name the migration version that changes the schema.
       - Document the application version that uses the resulting schema.
       - Link to application migration guidance and the DBA procedure selected from the
-        DBA runbook index.
+        DBA skill index.
       - Follow Operations directive E-12.4 for release, deployment, rollback, and recovery
         actions.
       - Compare each schema claim with migration files, schema definitions, application

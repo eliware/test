@@ -5,21 +5,19 @@ directives:
     dos:
       - Describe each workspace purpose, owner, and role boundary in its indexed
         documentation.
-      - Give each runbook a purpose, owner, scope boundary, prerequisites, ordered actions,
-        and an observable result for each action.
-      - When a runbook requires prerequisites, list each one.
+      - Give each skill a purpose, owner, scope boundary, prerequisites, ordered instructions,
+        and observable results for checks.
+      - Include the prerequisites that each skill requires.
       - Verify each action against its observable result.
-      - Write runbook instructions with the shared language rules.
-      - Include all facts and decisions required to follow a runbook in the runbook or its
-        linked authoritative procedures.
-      - Link each workspace runbook to every DBA, Operations, or role-specific leader runbook
-        it uses.
-      - Link to Operations or role-specific leader runbooks for contact, escalation,
+      - Write skill instructions with the shared language rules.
+      - Include the facts needed to follow a skill or link to authoritative procedures.
+      - Link each workspace skill to each DBA, Operations, or role-specific leader skill it uses.
+      - Link to Operations or role-specific leader skills for contact, escalation,
         recovery, and change-control procedures.
       - Keep durable workspace decisions in indexed specifications.
-      - Compare runbook steps and results with linked procedures and role boundaries in
+      - Compare skill instructions and results with linked procedures and role boundaries in
         workspace specifications.
     donts:
       - Do not claim authority that the assigned scope does not grant.
       - Do not maintain a competing company-wide task tracker.
-      - Do not require private messages or prior conversation to follow a runbook.
+      - Do not require private messages or prior conversation to follow a skill.

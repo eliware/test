@@ -75,7 +75,7 @@ orders:
       - Validation
       - Change boundaries
     workspace:
-      - Runbooks
+      - Skills
       - Communication
       - Recovery
     documentation:

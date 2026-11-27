@@ -2,11 +2,17 @@
 
 ## 16.0.0 — 2026-11-27
 
+### Breaking changes
+
+- Replace workspace YAML runbooks and their bundled schema with standard skills under `skills/`.
+- Validate skill frontmatter and `agents/openai.yaml` metadata in the workspace profile.
+
 ### Changed
 
 - Set the package version to 16.0.0 and the YAML specification envelopes to 16.0.
 - Update `@babel/parser` to 8.1.3 and Oxlint to 1.95.0.
 - Update locked transitive dependencies.
+- Add workspace skill authoring and validation guidance with valid and invalid fixtures.
 
 ## 15.2.0 — 2026-11-18
 

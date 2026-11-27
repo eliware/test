@@ -348,7 +348,7 @@ directives:
         `boundaries`, `prerequisites`, `steps`, `prompt`, `message`, `help`, `summary`,
         `note`, `notes`, and `content`."
       - Ignore top-level `examples` subtrees and all other JSON keys.
-      - Check directive items, descriptive fields, and runbook text in YAML documents.
+      - Check directive items, descriptive fields, and skill instructions in Markdown documents.
       - Exclude code blocks, code spans, and link destinations from word counts.
       - Match dictionary entries in uppercase or lowercase, at whole-word or exact-phrase
         boundaries.
