@@ -1,5 +1,13 @@
 # Release Notes
 
+## 16.0.0 — 2026-11-27
+
+### Changed
+
+- Set the package version to 16.0.0 and the YAML specification envelopes to 16.0.
+- Update `@babel/parser` to 8.1.3 and Oxlint to 1.95.0.
+- Update locked transitive dependencies.
+
 ## 15.2.0 — 2026-11-18
 
 ### Added

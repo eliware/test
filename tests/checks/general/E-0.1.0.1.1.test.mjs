@@ -1,4 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
+import { packageVersion } from "../../../test-fixtures/helpers/project-version.mjs";
 const readFile = jest.fn();
 const stat = jest.fn();
 jest.unstable_mockModule("node:fs/promises", () => ({
@@ -19,7 +20,7 @@ const { ruleId } = await import("../../../src/checks/general/E-0.1.0.1.1.mjs"),
   run = (await import("../../../src/checks/general/E-0.1.0.1.1.mjs")).default;
 const packageJson = {
   name: "@eliware/fixture",
-  version: "15.2.0",
+  version: packageVersion,
   type: "module",
   description: "Fixture package.",
   keywords: ["fixture"],
