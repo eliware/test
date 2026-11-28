@@ -1,5 +1,5 @@
 import createSuppressedPolicy from "./policy-normalization/suppressed-policy.mjs";
-import normalizeRedactedStreamSecretBounds from "./policy-normalization/secret-bounds.mjs";
+import normalizeRedactedStreamSecretBounds from "./policy-normalization/secret-policy/bounds.mjs";
 export default function normalizeRedactedStreamPolicy(
   secrets,
   outputLimit,

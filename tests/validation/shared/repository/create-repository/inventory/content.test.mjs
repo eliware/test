@@ -10,7 +10,7 @@ jest.unstable_mockModule(
   }),
 );
 jest.unstable_mockModule(
-  "../../../../../../src/validation/shared/repository/create-repository/file-content-cache.mjs",
+  "../../../../../../src/validation/shared/repository/create-repository/file/content/cache.mjs",
   () => ({
     createRepositoryFileContentCache,
     default: createRepositoryFileContentCache,

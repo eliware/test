@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import normalizeRedactedStreamSecretBounds from "../../../../../../../../../src/validation/shared/output/redaction/create/redacted/stream/policy-normalization/secret-bounds.mjs";
+import normalizeRedactedStreamSecretBounds from "../../../../../../../../../../src/validation/shared/output/redaction/create/redacted/stream/policy-normalization/secret-policy/bounds.mjs";
 test("normalizes secret values and resolves their bounds", () => {
   expect(
     normalizeRedactedStreamSecretBounds(["token", "token-suffix", "token", ""], 32, 12, 12),

@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import createRepositoryFileContentCache from "../../../../../src/validation/shared/repository/create-repository/file-content-cache.mjs";
+import createRepositoryFileContentCache from "../../../../../../../src/validation/shared/repository/create-repository/file/content/cache.mjs";
 const fileVersion = (mtimeNs, size = 4n) => ({
   dev: 1n,
   ino: 2n,
