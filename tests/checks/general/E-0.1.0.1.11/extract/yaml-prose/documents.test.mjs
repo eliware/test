@@ -11,3 +11,12 @@ test("extracts prose from each YAML document", () => {
     { text: "Second document.", kind: "prose" },
   ]);
 });
+test("enforces YAML limits before extracting specification prose", () => {
+  const source = `description: "${"x".repeat(101)}"`;
+  expect(() => extractYamlDocumentsProse(source, "specs/example.yaml")).toThrow(
+    "specs/example.yaml line 1 has",
+  );
+});
+test("skips malformed YAML documents", () => {
+  expect(extractYamlDocumentsProse("description: [unclosed", "specs/example.yaml")).toEqual([]);
+});

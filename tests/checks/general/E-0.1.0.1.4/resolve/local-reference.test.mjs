@@ -19,6 +19,13 @@ test("uses the source file when a reference contains only a fragment", () => {
     escapesRoot: false,
   });
 });
+test("decodes percent-encoded traversal before checking the repository root", () => {
+  const result = resolveLocalMarkdownReference(root, "docs/index.md", "%2e%2e/%2e%2e/outside.md");
+  expect(result.escapesRoot).toBe(true);
+});
+test("preserves a path with invalid percent encoding", () => {
+  expect(resolveLocalMarkdownReference(root, "docs/index.md", "bad%2").escapesRoot).toBe(false);
+});
 test.each([
   ["..", true],
   ["../outside.md", true],

@@ -1,14 +1,21 @@
 import removeMarkdownCode from "../../../../general/E-0.1.0.1.4/extract-markdown/remove-markdown-code.mjs";
+import collectMarkdownReferenceDefinitions from "../../../../general/E-0.1.0.1.4/extract-markdown/references.mjs";
+import extractMarkdownReferenceUses from "../../../../general/E-0.1.0.1.4/extract-markdown/references/extract-markdown-reference-uses.mjs";
+import extractInlineMarkdownLinks from "../../../../general/E-0.1.0.1.4/extract-markdown/extract-inline-links.mjs";
 import isSpecificationsIndexTarget from "./link/is-specifications-index-target.mjs";
+const referencePattern = /(?<!!)\[([^\]]+)\](?:\[([^\]]*)\])?/gu;
 export default function validateReadmeSpecificationsLink(readme, expected) {
-  const lines = removeMarkdownCode(readme).split(/\r?\n/u);
-  const sections = readSections(lines);
+  const markdown = removeMarkdownCode(readme);
+  const definitions = collectMarkdownReferenceDefinitions(markdown);
+  const sections = readSections(markdown.split(/\r?\n/u));
   const contentHeadings = new Set(expected.slice(1, -3));
   let linkedFromContent = false;
   let linkedFromOtherSection = false;
   for (const section of sections) {
-    for (const match of section.body.matchAll(/\[[^\]]*\]\(([^)]+)\)/gu)) {
-      if (!isSpecificationsIndexTarget(match[1])) continue;
+    const links = extractInlineMarkdownLinks(section.body);
+    links.push(...extractMarkdownReferenceUses(section.body, definitions, referencePattern));
+    for (const { reference } of links) {
+      if (!isSpecificationsIndexTarget(reference ?? "")) continue;
       if (contentHeadings.has(section.heading)) linkedFromContent = true;
       else linkedFromOtherSection = true;
     }

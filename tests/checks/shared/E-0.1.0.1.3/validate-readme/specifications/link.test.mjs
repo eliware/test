@@ -20,6 +20,22 @@ test("requires the specs index link", () => {
     validateReadmeSpecificationsLink(valid.replace("[Specs](specs/README.md)", "Text"), expected),
   ).toContain("from a content section");
 });
+test.each(["[Specs][specifications]", "[Specs][]"])(
+  "accepts reference links from content sections: %s",
+  (link) => {
+    const definition =
+      link === "[Specs][]" ? "[Specs]: specs/README.md" : "[specifications]: specs/README.md";
+    const readme = valid.replace("[Specs](specs/README.md)", `${link}\n\n${definition}`);
+    expect(validateReadmeSpecificationsLink(readme, expected)).toBeNull();
+  },
+);
+test("ignores unresolved reference links", () => {
+  const readme = valid.replace(
+    "[Specs](specs/README.md)",
+    "[Unknown][missing]\n[Specs](specs/README.md)",
+  );
+  expect(validateReadmeSpecificationsLink(readme, expected)).toBeNull();
+});
 test.each(["header", "Table of Contents", "Support", "Links", "License"])(
   "rejects the specs index link in %s",
   (location) => {
