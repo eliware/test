@@ -2,7 +2,13 @@ import { expect, test } from "@jest/globals";
 import { packageVersion } from "../../../../../test-fixtures/helpers/project-version.mjs";
 import validateCliVersionResult from "../../../../../src/checks/cli/E-0.1.5.1.0/validate/version-result.mjs";
 test("accepts repeated occurrences of the same package version", () => {
-  expect(validateCliVersionResult("bin/cli.mjs", "15.1.0 and v15.1.0", "15.1.0")).toEqual([]);
+  expect(
+    validateCliVersionResult(
+      "bin/cli.mjs",
+      `${packageVersion} and v${packageVersion}`,
+      packageVersion,
+    ),
+  ).toEqual([]);
 });
 test("accepts output that reports only the package version", () => {
   expect(

@@ -1,4 +1,5 @@
 import { expect, test } from "@jest/globals";
+import { packageVersion } from "../../../../../test-fixtures/helpers/project-version.mjs";
 import hasPackageDependency from "../../../../../src/validation/stages/smoke/load-smoke-target/requirements.mjs";
 import validateSmokeTargetRequirements from "../../../../../src/validation/stages/smoke/load-smoke-target/requirements/validate-smoke-target-requirements.mjs";
 test.each(["dependencies", "devDependencies", "optionalDependencies"])(
@@ -8,7 +9,7 @@ test.each(["dependencies", "devDependencies", "optionalDependencies"])(
       hasPackageDependency(
         {
           [field]: {
-            "@eliware/test": "15.1.0",
+            "@eliware/test": packageVersion,
           },
         },
         "@eliware/test",
@@ -43,7 +44,7 @@ test("requires a distinct consumer, test script, and package dependency", () => 
           test: "jest",
         },
         dependencies: {
-          "@eliware/test": "15.1.0",
+          "@eliware/test": packageVersion,
         },
       },
       "@eliware/test",

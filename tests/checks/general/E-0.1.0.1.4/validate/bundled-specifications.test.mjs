@@ -1,4 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
+import { conventionVersion } from "../../../../../test-fixtures/helpers/project-version.mjs";
 import { stringify } from "yaml";
 import { expectedDirectiveSchema } from "../../../../../src/checks/general/E-0.1.0.1.4/validate/directive-schema.mjs";
 const readFile = jest.fn();
@@ -21,7 +22,7 @@ const fixture = {
   read: async () => stringify(expectedDirectiveSchema),
 };
 const convention = {
-  version: "15.1",
+  version: conventionVersion,
   description: "Test convention.",
   directives: [
     {
@@ -101,7 +102,7 @@ test("reports invalid schemas and convention documents", async () => {
         : [
             stringify(convention),
             stringify({
-              version: "15.1",
+              version: conventionVersion,
               description: "No directives.",
             }),
           ].join("\n---\n"),

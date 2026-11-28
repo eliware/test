@@ -1,4 +1,5 @@
 import { beforeEach, expect, jest, test } from "@jest/globals";
+import { conventionVersion } from "../../../../../test-fixtures/helpers/project-version.mjs";
 const readdir = jest.fn();
 const readFile = jest.fn();
 jest.unstable_mockModule("node:fs/promises", () => ({
@@ -8,7 +9,7 @@ jest.unstable_mockModule("node:fs/promises", () => ({
 const validateProfileDocumentPairs = (
   await import("../../../../../src/checks/general/E-0.1.0.1.0/validate/profile-document-pairs.mjs")
 ).default;
-const version = "15.1";
+const version = conventionVersion;
 beforeEach(() => {
   readdir.mockReset();
   readFile.mockReset();

@@ -1,8 +1,9 @@
 import { expect, test } from "@jest/globals";
+import { conventionVersion } from "../../../../../test-fixtures/helpers/project-version.mjs";
 import extractYamlProse from "../../../../../src/checks/general/E-0.1.0.1.11/extract/yaml-prose.mjs";
 test("extracts directive and descriptive fields but skips examples and metadata", () => {
   const source = [
-    'version: "15.1"',
+    `version: "${conventionVersion}"`,
     'description: "A short description."',
     "directives:",
     "  - id: E-0.1.0.0.0",

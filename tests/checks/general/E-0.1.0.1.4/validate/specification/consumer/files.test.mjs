@@ -1,5 +1,6 @@
 import { expect, test } from "@jest/globals";
 import { join } from "node:path";
+import { conventionVersion } from "../../../../../../../test-fixtures/helpers/project-version.mjs";
 import readConsumerSpecificationFiles from "../../../../../../../src/checks/general/E-0.1.0.1.4/validate/specification/consumer/files.mjs";
 const root = "C:/repo";
 const specs = join(root, "specs");
@@ -14,8 +15,7 @@ const folder = (name) => ({
   isDirectory: () => true,
   isFile: () => false,
 });
-const directiveDocument =
-  "version: '15.1'\ndescription: Rules\ndirectives:\n  - id: E-0.0\n    dos: [Do]\n    donts: [Do not]\n";
+const directiveDocument = `version: '${conventionVersion}'\ndescription: Rules\ndirectives:\n  - id: E-0.0\n    dos: [Do]\n    donts: [Do not]\n`;
 test("reads directive documents from nested YAML files", async () => {
   const result = await readConsumerSpecificationFiles(root, {
     readdir: async (path) => {
@@ -79,7 +79,7 @@ test("records parser exceptions and empty root directive documents", async () =>
   ]);
   const emptyDirectives = await readConsumerSpecificationFiles(root, {
     readdir: async () => [record("directives.yaml")],
-    read: async () => "version: '15.1'\ndescription: No rules\n",
+    read: async () => `version: '${conventionVersion}'\ndescription: No rules\n`,
   });
   expect(emptyDirectives.directivePathParsed).toBe(true);
   expect(emptyDirectives.directivePathHasDirectives).toBe(false);

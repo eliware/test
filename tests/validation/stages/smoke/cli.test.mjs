@@ -1,4 +1,5 @@
 import { afterEach, expect, jest, test } from "@jest/globals";
+import { packageVersion } from "../../../../test-fixtures/helpers/project-version.mjs";
 const readFile = jest.fn();
 const runNpmConsumerSmoke = jest.fn();
 jest.unstable_mockModule("node:fs/promises", () => ({
@@ -21,7 +22,7 @@ test("calls smoke with package metadata and reports a successful result", async 
     }),
   );
   const write = jest.fn();
-  const smoke = jest.fn(async () => "Smoke passed: @eliware/test@15.1.0");
+  const smoke = jest.fn(async () => `Smoke passed: @eliware/test@${packageVersion}`);
   await expect(
     runSmokeCli({
       args: ["--target", "consumer"],

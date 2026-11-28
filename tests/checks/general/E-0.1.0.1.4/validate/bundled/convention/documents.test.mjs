@@ -1,7 +1,8 @@
 import { expect, test } from "@jest/globals";
+import { conventionVersion } from "../../../../../../../test-fixtures/helpers/project-version.mjs";
 import validateBundledConventionDocuments from "../../../../../../../src/checks/general/E-0.1.0.1.4/validate/bundled/convention/documents.mjs";
 const document = {
-  version: "15.1",
+  version: conventionVersion,
   description: "General convention.",
   directives: [
     {

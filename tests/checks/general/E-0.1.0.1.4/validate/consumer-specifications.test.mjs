@@ -1,4 +1,5 @@
 import { beforeEach, expect, jest, test } from "@jest/globals";
+import { conventionVersion } from "../../../../../test-fixtures/helpers/project-version.mjs";
 import { join } from "node:path";
 const readFile = jest.fn();
 const readdir = jest.fn();
@@ -12,10 +13,8 @@ const validateConsumerSpecifications = (
 const root = "C:/repo";
 const specs = join(root, "specs");
 const nested = join(specs, "nested");
-const mainDocument =
-  "version: '15.1'\ndescription: Rules\ndirectives:\n  - id: E-0.0\n    dos: [Do]\n    donts: [Do not]\n";
-const duplicateDocument =
-  "version: '15.1'\ndescription: Duplicate\ndirectives:\n  - id: E-0.0\n    dos: [Do]\n    donts: [Do not]\n";
+const mainDocument = `version: '${conventionVersion}'\ndescription: Rules\ndirectives:\n  - id: E-0.0\n    dos: [Do]\n    donts: [Do not]\n`;
+const duplicateDocument = `version: '${conventionVersion}'\ndescription: Duplicate\ndirectives:\n  - id: E-0.0\n    dos: [Do]\n    donts: [Do not]\n`;
 const record = (name) => ({
   name,
   isDirectory: () => false,
@@ -50,7 +49,7 @@ test("parses every YAML file and validates directive documents recursively", asy
     if (path.endsWith("custom-schema.yaml"))
       return "type: object\nproperties: {name: {type: string}}\n";
     if (path.endsWith("extra.yml"))
-      return "version: '15.1'\ndescription: Extra\ndirectives:\n  - id: E-0.1\n    dos: [Do]\n    donts: [Do not]\n";
+      return `version: '${conventionVersion}'\ndescription: Extra\ndirectives:\n  - id: E-0.1\n    dos: [Do]\n    donts: [Do not]\n`;
     throw new Error(`Unexpected read: ${path}`);
   });
   await expect(validateConsumerSpecifications(root, "E-0")).resolves.toEqual([]);
@@ -78,11 +77,13 @@ test("requires the root directive file and reports invalid YAML", async () => {
     "specs/directives.yaml is required",
   );
   readdir.mockResolvedValue([record("directives.yaml")]);
-  readFile.mockResolvedValue("version: '15.1'\ndescription: No rules\n");
+  readFile.mockResolvedValue(`version: '${conventionVersion}'\ndescription: No rules\n`);
   expect((await validateConsumerSpecifications(root, "E-0")).join(" ")).toContain(
     "specs/directives.yaml must contain a directive document",
   );
-  readFile.mockResolvedValue("version: '15.1'\ndescription: Invalid\ndirectives: null\n");
+  readFile.mockResolvedValue(
+    `version: '${conventionVersion}'\ndescription: Invalid\ndirectives: null\n`,
+  );
   expect((await validateConsumerSpecifications(root, "E-0")).join(" ")).toContain(
     "directives must be a nonempty array",
   );

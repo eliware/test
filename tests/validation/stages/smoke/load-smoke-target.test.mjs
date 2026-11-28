@@ -19,7 +19,7 @@ const validPackage = {
     test: "eliware-test",
   },
   dependencies: {
-    "@eliware/test": "15.1.0",
+    "@eliware/test": packageVersion,
   },
 };
 beforeEach(() => readFile.mockReset());
@@ -43,7 +43,7 @@ function mockTargetFiles(packageJson = validPackage) {
   readFile
     .mockResolvedValueOnce(JSON.stringify(packageJson))
     .mockResolvedValueOnce("installed tree lock")
-    .mockResolvedValueOnce('{"name":"@eliware/test","version":"15.1.0"}');
+    .mockResolvedValueOnce(JSON.stringify({ name: "@eliware/test", version: packageVersion }));
 }
 test("loads an existing consumer with a test script and package dependency", async () => {
   mockTargetFiles();

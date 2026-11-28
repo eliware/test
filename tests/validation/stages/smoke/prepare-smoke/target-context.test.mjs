@@ -19,7 +19,7 @@ const targetPackage = {
     test: "eliware-test",
   },
   dependencies: {
-    "@eliware/test": "15.1.0",
+    "@eliware/test": packageJson.version,
   },
 };
 const identity = () => ({
@@ -34,7 +34,7 @@ function setConsumerFiles() {
   readFile
     .mockResolvedValueOnce(JSON.stringify(targetPackage))
     .mockResolvedValueOnce("installed tree lock")
-    .mockResolvedValueOnce('{"name":"@eliware/test","version":"15.1.0"}');
+    .mockResolvedValueOnce(JSON.stringify({ name: "@eliware/test", version: packageJson.version }));
 }
 beforeEach(() => {
   lstat.mockReset();

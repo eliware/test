@@ -1,10 +1,11 @@
 import { expect, jest, test } from "@jest/globals";
+import { conventionVersion } from "../../../../../../../test-fixtures/helpers/project-version.mjs";
 import loadBundledConventionDocuments from "../../../../../../../src/checks/general/E-0.1.0.1.4/validate/bundled/convention/loader.mjs";
 test("loads nested convention YAML and skips profile policy files", async () => {
   const read = jest.fn(async (path) =>
     String(path).endsWith("general-deterministic.yaml")
-      ? "version: '15.1'\ndescription: General.\ndirectives: []\n---\nversion: '15.1'\ndescription: More.\ndirectives: []"
-      : "version: '15.1'\ndescription: Application.\ndirectives: []",
+      ? `version: '${conventionVersion}'\ndescription: General.\ndirectives: []\n---\nversion: '${conventionVersion}'\ndescription: More.\ndirectives: []`
+      : `version: '${conventionVersion}'\ndescription: Application.\ndirectives: []`,
   );
   const documents = await loadBundledConventionDocuments({
     root: "/suite",
