@@ -1,4 +1,4 @@
-import { join } from "node:path";
+import prepareSmokeDirectories from "./directories.mjs";
 export default async function prepareSmokeWorkspace({
   root,
   inspectTempRoot,
@@ -20,16 +20,15 @@ export default async function prepareSmokeWorkspace({
       error: tempState.error,
     };
   const { path: tempRoot, identity: tempIdentity } = tempState;
-  const packDirectory = join(tempRoot, "pack");
-  const backupDirectory = join(tempRoot, "backup");
   let state;
+  let packDirectory;
   try {
-    state = await prepareState({
-      ...stateOptions,
-      backupDirectory,
+    ({ packDirectory, state } = await prepareSmokeDirectories(
+      tempRoot,
+      stateOptions,
+      prepareState,
       createDirectory,
-    });
-    await createDirectory(packDirectory);
+    ));
     return {
       tempRoot,
       tempIdentity,

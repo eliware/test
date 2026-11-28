@@ -13,6 +13,12 @@ test("normalizes secret values and resolves their bounds", () => {
     },
   });
 });
+test("sorts normalized values by descending length", () => {
+  expect(normalizeRedactedStreamSecretBounds(["short", "longest", "short"], 32).values).toEqual([
+    "longest",
+    "short",
+  ]);
+});
 test("uses default work and pending limits", () => {
   expect(normalizeRedactedStreamSecretBounds(["secret"], 10).bounds).toEqual({
     outputLimit: 10,

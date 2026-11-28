@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import isJestPolicyFile from "../policy-file.mjs";
+import selectJestPolicyFiles from "./select-policy-files.mjs";
 export default async function collectJestPolicyFiles(inventory, root) {
   let paths;
   try {
@@ -10,10 +10,10 @@ export default async function collectJestPolicyFiles(inventory, root) {
       files: [],
     };
   }
+  const selectedPaths = selectJestPolicyFiles(paths);
   const files = [];
   const errors = [];
-  for (const path of paths) {
-    if (!isJestPolicyFile(path)) continue;
+  for (const path of selectedPaths) {
     try {
       files.push({ path, content: await inventory.readText(join(root, path)) });
     } catch {
