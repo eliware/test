@@ -26,34 +26,42 @@ export default function createRepositoryDirectoryReadCache(
     };
     current.promise = Promise.resolve()
       .then(async () => {
-        let currentVersion = getRepositoryDirectoryVersion(
-          await stat(key, {
-            bigint: true,
-          }),
-          platform,
-        );
-        if (!forceRefresh && isReusableDirectoryVersion(previous?.version, currentVersion)) {
-          current.version = currentVersion;
-          current.entries = previous.entries;
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          const currentVersion = getRepositoryDirectoryVersion(
+            await stat(key, {
+              bigint: true,
+            }),
+            platform,
+          );
+          if (
+            attempt === 0 &&
+            !forceRefresh &&
+            isReusableDirectoryVersion(previous?.version, currentVersion)
+          ) {
+            current.version = currentVersion;
+            current.entries = previous.entries;
+            current.pending = false;
+            return current.entries;
+          }
+          const entries = await readDirectory(key, {
+            withFileTypes: true,
+          });
+          const afterReadVersion = getRepositoryDirectoryVersion(
+            await stat(key, {
+              bigint: true,
+            }),
+            platform,
+          );
+          if (hasDirectoryVersionChanged(currentVersion, afterReadVersion)) {
+            if (attempt === 0) continue;
+            throw new Error(`Directory changed while reading repository entries: ${key}.`);
+          }
+          if (previous) revision += 1;
+          current.version = afterReadVersion;
+          current.entries = entries;
           current.pending = false;
           return current.entries;
         }
-        current.entries = await readDirectory(key, {
-          withFileTypes: true,
-        });
-        const afterReadVersion = getRepositoryDirectoryVersion(
-          await stat(key, {
-            bigint: true,
-          }),
-          platform,
-        );
-        if (hasDirectoryVersionChanged(currentVersion, afterReadVersion)) {
-          throw new Error(`Directory changed while reading repository entries: ${key}.`);
-        }
-        if (previous) revision += 1;
-        current.version = afterReadVersion;
-        current.pending = false;
-        return current.entries;
       })
       .catch((error) => {
         if (previous) reads.set(key, previous);

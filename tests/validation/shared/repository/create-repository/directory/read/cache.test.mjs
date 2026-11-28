@@ -54,12 +54,33 @@ test("uses the filesystem stat function by default", async () => {
   await expect(read(process.cwd())).resolves.toEqual([]);
   expect(readDirectory).toHaveBeenCalledTimes(1);
 });
-test("rejects listings when a directory changes during readdir", async () => {
-  const stat = jest.fn().mockResolvedValueOnce(metadata(1n)).mockResolvedValueOnce(metadata(2n));
+test("retries a directory read after a transient change", async () => {
+  const stat = jest
+    .fn()
+    .mockResolvedValueOnce(metadata(1n))
+    .mockResolvedValueOnce(metadata(2n))
+    .mockResolvedValueOnce(metadata(2n))
+    .mockResolvedValueOnce(metadata(2n));
+  const readDirectory = jest
+    .fn()
+    .mockResolvedValueOnce(["possibly-incomplete"])
+    .mockResolvedValueOnce(["stable"]);
+  const read = createRepositoryDirectoryReadCache(root, readDirectory, stat);
+  await expect(read("src")).resolves.toEqual(["stable"]);
+  expect(stat).toHaveBeenCalledTimes(4);
+  expect(readDirectory).toHaveBeenCalledTimes(2);
+});
+test("rejects a listing after repeated directory changes", async () => {
+  const stat = jest
+    .fn()
+    .mockResolvedValueOnce(metadata(1n))
+    .mockResolvedValueOnce(metadata(2n))
+    .mockResolvedValueOnce(metadata(2n))
+    .mockResolvedValueOnce(metadata(3n));
   const readDirectory = jest.fn().mockResolvedValue(["possibly-incomplete"]);
   const read = createRepositoryDirectoryReadCache(root, readDirectory, stat);
   await expect(read("src")).rejects.toThrow("Directory changed while reading repository entries");
-  expect(readDirectory).toHaveBeenCalledTimes(1);
+  expect(readDirectory).toHaveBeenCalledTimes(2);
 });
 test("drops a failed listing so a later read can retry", async () => {
   const stat = jest

@@ -51,7 +51,28 @@ Run the full `npm test` suite for final validation before a commit, milestone, o
 
 ## CLI
 
+Run `eliware-test` with no arguments to run aggregate repository validation.
+Run `eliware-test --help` to show command syntax without running validation.
+Run `eliware-test --version` to show the package version without running validation.
+
+Run `eliware-test [--debug-timing] <test-path> ... [-- Jest options]` to run focused tests.
+Pass repository-relative test paths under `tests/` before `--`.
+Pass supported Jest options after `--`.
+
+Run `eliware-test --lint [--threads=<positive-count>]` to lint repository files.
+If you omit `--threads`, Oxlint selects its default worker count.
+Run `eliware-test --format [Prettier options]` to format repository files.
+Run `eliware-test --format-check [Prettier options]` to check formatting without writing files.
+If you omit Prettier options, Prettier uses repository configuration and scope.
+
+Run `eliware-test --audit [--no-fund] [--no-progress]` to check production dependencies.
+If you omit audit flags, npm enables both notices by default.
+Run `eliware-test --pack [npm pack options]` to check package contents in dry-run mode.
+If you omit pack options, npm pack uses scripts-disabled execution and JSON output.
+Use `--debug-timing` once before a test path or tool mode, or by itself.
+
 Document CLI commands and exit codes in `README.md` and [the usage guide](docs/usage.md).
+Read exit code meanings in [the troubleshooting guide](docs/troubleshooting.md#read-exit-codes).
 
 ## npm publication
 

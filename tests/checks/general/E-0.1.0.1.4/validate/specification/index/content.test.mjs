@@ -35,3 +35,14 @@ test("rejects duplicate links and links in the wrong order", () => {
   );
   expect(orderErrors).toContain(`${path} must list index links in the required order.`);
 });
+test("checks canonical order when the index has missing or extra links", () => {
+  const errors = validateSpecificationIndexContent(
+    "- [Nested](nested/README.md)\n- [Unexpected](other.yaml)\n- [Also unexpected](extra.yaml)",
+    path,
+    expected,
+  );
+  expect(errors).toContain(`${path} must link directives.yaml.`);
+  expect(errors).toContain(`${path} links to unexpected target other.yaml.`);
+  expect(errors).toContain(`${path} links to unexpected target extra.yaml.`);
+  expect(errors).toContain(`${path} must list index links in the required order.`);
+});

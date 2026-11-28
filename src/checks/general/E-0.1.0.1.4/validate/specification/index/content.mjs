@@ -10,7 +10,7 @@ export default function validateSpecificationIndexContent(content, path, expecte
     if (!expected.includes(target)) errors.push(`${path} links to unexpected target ${target}.`);
   if (new Set(actual).size !== actual.length)
     errors.push(`${path} must not duplicate index links.`);
-  if (actual.length === expected.length && JSON.stringify(actual) !== JSON.stringify(expected))
+  if (JSON.stringify(actual) !== JSON.stringify(expected))
     errors.push(`${path} must list index links in the required order.`);
   return errors;
 }
