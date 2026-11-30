@@ -1,5 +1,6 @@
 import removeMarkdownCode from "../../../general/E-0.1.0.1.4/extract-markdown/remove-markdown-code.mjs";
 import readCanonicalOrder from "../../../../validation/shared/conventions/read-canonical-order.mjs";
+import validateAgentsSectionContent from "./section-content.mjs";
 export default function validateAgentsStructure(content, specificationHeadings = new Set()) {
   const firstContentLine = content.split(/\r?\n/u).find((line) => line.trim() !== "");
   if (firstContentLine !== "# AGENTS.md") return ["AGENTS.md must begin with # AGENTS.md."];
@@ -26,15 +27,7 @@ export default function validateAgentsStructure(content, specificationHeadings =
     remaining.some((h) => !isKnownHeading(h, order, specificationHeadings))
   )
     return ["AGENTS.md has duplicate, undeclared, or misordered section headings."];
-  const emptySections = sections.filter(({ index }) => {
-    const nextSection = sections.find((section) => section.index > index);
-    return !lines
-      .slice(index + 1, nextSection?.index)
-      .some((line) => line.trim() && !/^#{1,6}\s/u.test(line.trim()));
-  });
-  if (emptySections.length)
-    return emptySections.map(({ heading }) => `AGENTS.md section ${heading} must contain content.`);
-  return [];
+  return validateAgentsSectionContent(lines, sections);
 }
 function isKnownHeading(heading, order, specificationHeadings) {
   return (

@@ -1,9 +1,11 @@
+import normalizeChildProcessErrorDiagnostic from "./normalize-error-diagnostic.mjs";
 export default function createChildProcessErrorHandler({
   isSettled,
   markSettled,
   getTimeout,
   getTermination,
   output,
+  outputLimit,
   reject,
 }) {
   return (error) => {
@@ -15,9 +17,7 @@ export default function createChildProcessErrorHandler({
     try {
       getTermination()?.cancel();
     } catch {}
-    const diagnostic = output.redactComplete(
-      error instanceof Error ? error.message : String(error),
-    );
+    const diagnostic = normalizeChildProcessErrorDiagnostic(error, output, outputLimit);
     reject(new Error(diagnostic || "Child process could not be started."));
   };
 }

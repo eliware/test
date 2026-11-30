@@ -2,6 +2,7 @@ import collectRedactionSecrets from "../../../../../shared/output/redaction/coll
 import findUnexpectedJestOutput from "../../../progress/inspect-jest-output.mjs";
 import formatJestCoverageFailure from "../../../progress/format-jest-coverage-failure.mjs";
 import getJestStageFailureCode from "./failure-code.mjs";
+import readJestCompletionCounts from "./read-completion-counts.mjs";
 export default async function runJestValidationStage(context, runJest, readCoverage) {
   const jestStartedAt = Date.now();
   const value = await runJest(context, "stage:jest");
@@ -31,7 +32,7 @@ export default async function runJestValidationStage(context, runJest, readCover
     };
   }
   if (code !== 0) return result;
-  const jestCounts = readJestCounts(outputText);
+  const jestCounts = readJestCompletionCounts(outputText);
   if (
     !jestCounts ||
     !Number.isSafeInteger(jestCounts.testSuites) ||
@@ -62,21 +63,4 @@ export default async function runJestValidationStage(context, runJest, readCover
     status: "fail",
     message: `Unexpected test-process output detected: ${findings.join(" | ")}`,
   };
-}
-function readJestCounts(text) {
-  for (const line of text.split(/\r?\n/u)) {
-    const match = line.match(/^\[eliware-test-progress\] (.+)$/u);
-    if (!match) continue;
-    try {
-      const event = JSON.parse(match[1]);
-      if (event.event === "run-complete")
-        return {
-          testSuites: event.testSuites,
-          tests: event.tests,
-        };
-    } catch {
-      continue;
-    }
-  }
-  return null;
 }

@@ -35,6 +35,7 @@ export default function runChild(command, args, options = {}) {
       getTimeout: () => timeout,
       getTermination: () => termination,
       output,
+      outputLimit,
       reject,
     });
     let child;
