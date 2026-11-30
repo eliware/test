@@ -1,6 +1,7 @@
 import findRepositoryEntries from "../find-repository-files.mjs";
 import inventoryDirectory from "../repository-inventory/paths/inventory-directory.mjs";
 import normalizeRepositoryInventoryRecords from "../normalize-repository/inventory-records.mjs";
+import readScopedEntryCache from "./entry/scoped-entry-cache.mjs";
 export default function createRepositoryScopedEntryReader({
   root,
   findEntries,
@@ -43,7 +44,7 @@ export default function createRepositoryScopedEntryReader({
       if (!hasFullDiscovery()) return filterSubtree(records, base, fileFilter);
       return filterSubtree(await entries(), base, fileFilter);
     }
-    if (!subtreeEntries.has(base)) {
+    const records = await readScopedEntryCache(subtreeEntries, base, () => {
       const options = {
         includeTestResults,
         includeTestResultsUnder,
@@ -51,23 +52,14 @@ export default function createRepositoryScopedEntryReader({
         scopeDirectory: base,
         ...traversal,
       };
-      const records =
-        findEntries === findRepositoryEntries
-          ? findRepositoryEntries(root, readDirectoryCached, options)
-          : Promise.resolve(findEntries(root, readDirectoryCached, options)).then((found) =>
-              normalizeRepositoryInventoryRecords(root, found).filter(
-                ({ path }) => path === base || path.startsWith(`${base}/`),
-              ),
-            );
-      subtreeEntries.set(base, records);
-    }
-    const pending = subtreeEntries.get(base);
-    let records;
-    try {
-      records = await pending;
-    } finally {
-      if (subtreeEntries.get(base) === pending) subtreeEntries.delete(base);
-    }
+      return findEntries === findRepositoryEntries
+        ? findRepositoryEntries(root, readDirectoryCached, options)
+        : Promise.resolve(findEntries(root, readDirectoryCached, options)).then((found) =>
+            normalizeRepositoryInventoryRecords(root, found).filter(
+              ({ path }) => path === base || path.startsWith(`${base}/`),
+            ),
+          );
+    });
     if (!hasFullDiscovery()) return records;
     const fullRecords = await entries();
     return fullRecords.filter(({ path }) => path === base || path.startsWith(`${base}/`));

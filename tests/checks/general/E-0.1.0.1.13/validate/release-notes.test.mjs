@@ -19,7 +19,7 @@ test("reports a missing README link after reading release notes", async () => {
       root: "repo",
       repositoryInventory: inventory,
     }),
-  ).resolves.toContain("README.md Usage must link RELEASE_NOTES.md.");
+  ).resolves.toContain("README.md Usage must contain a link to RELEASE_NOTES.md.");
 });
 test("reports an unreadable README as a missing release notes link", async () => {
   const inventory = {
@@ -33,7 +33,7 @@ test("reports an unreadable README as a missing release notes link", async () =>
       root: "repo",
       repositoryInventory: inventory,
     }),
-  ).resolves.toContain("README.md Usage must link RELEASE_NOTES.md.");
+  ).resolves.toContain("README.md Usage must contain a link to RELEASE_NOTES.md.");
 });
 test("accepts the current release without querying historical tags", async () => {
   const runGit = jest.fn();

@@ -16,6 +16,7 @@ test("reads literal module names from dynamic imports and require calls", () => 
   const declarations = ast.program.body.filter((node) => node.type === "VariableDeclaration");
   expect(getRestrictedModuleName(declarations[0].declarations[0].init.argument)).toBe("node:fs");
   expect(getRestrictedModuleName(declarations[1].declarations[0].init)).toBe("node:os");
+  expect(getRestrictedModuleName({ type: "Identifier", name: "fs" })).toBeUndefined();
 });
 test("matches module aliases and only accepts mocks that apply before module loading", () => {
   const ast = parse(

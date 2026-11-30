@@ -1,6 +1,6 @@
 import removeMarkdownCode from "../../../general/E-0.1.0.1.4/extract-markdown/remove/markdown-code.mjs";
 import readCanonicalOrder from "../../../../validation/shared/conventions/read-canonical-order.mjs";
-import readReadmeSection from "./sections/read.mjs";
+import readReadmeSection from "../../readme/section.mjs";
 export default function validateReadmeLinks(readme, packageJson = {}) {
   const markdown = removeMarkdownCode(readme);
   const order = readCanonicalOrder("readme-sections.yaml");

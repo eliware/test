@@ -1,4 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
+import { join } from "node:path";
 const readFileSync = jest.fn(() => '{"name":"alpha"}');
 jest.unstable_mockModule("node:fs", () => ({ readFileSync }));
 const readProfileDocument = (
@@ -10,5 +11,5 @@ test("reads and parses one profile document", () => {
     source: "alpha-semantic.yaml",
     document: { name: "alpha" },
   });
-  expect(readFileSync).toHaveBeenCalledWith("C:\\profiles\\alpha-semantic.yaml", "utf8");
+  expect(readFileSync).toHaveBeenCalledWith(join("C:/profiles", "alpha-semantic.yaml"), "utf8");
 });

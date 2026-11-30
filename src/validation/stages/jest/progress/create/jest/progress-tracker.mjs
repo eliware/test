@@ -1,22 +1,15 @@
+import readJestProgressEvents from "../../event-reader.mjs";
 export default function createJestProgressTracker(timeoutSeconds = 15) {
   let currentSuite = "Jest startup";
   return {
     readProgress(text) {
-      const events = [];
-      for (const line of text.split(/\r?\n/u)) {
-        const marker = line.match(/^\[eliware-test-progress\] (.+)$/u);
-        if (!marker) continue;
-        try {
-          const event = JSON.parse(marker[1]);
-          if (event.event === "start" && isSuitePath(event.path)) {
-            currentSuite = event.path;
-            events.push(event);
-          }
-          if (isSuiteResult(event)) events.push(event);
-        } catch {
-          continue;
+      const events = readJestProgressEvents(text).filter((event) => {
+        if (event.event === "start" && isSuitePath(event.path)) {
+          currentSuite = event.path;
+          return true;
         }
-      }
+        return isSuiteResult(event);
+      });
       return events;
     },
     timeoutMessage() {
