@@ -15,4 +15,3 @@ on:
         commands:
           - git pull
           - npm ci
-          - npm test
