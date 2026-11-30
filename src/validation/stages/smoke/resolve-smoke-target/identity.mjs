@@ -1,4 +1,4 @@
-import createSmokeTargetIdentityGuard from "./identity-guard.mjs";
+import createSmokeTargetIdentityGuard from "./identity/guard.mjs";
 export default async function inspectSmokeTargetIdentity(targetRoot, inspect) {
   let identity;
   try {

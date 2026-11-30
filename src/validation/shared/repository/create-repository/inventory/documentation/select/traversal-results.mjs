@@ -3,6 +3,7 @@ import matchesDocumentationFilename from "../../../../match-documentation-filena
 import assertDocumentationFileLimit from "../../../../validate/documentation-traversal-limits.mjs";
 import validateDocumentationTraversalLimits from "../../../../validate/documentation-traversal-limits/validate-documentation-traversal-limits.mjs";
 import { generatedDocumentationPath } from "../path-policy.mjs";
+import assertDocumentationTraversalDirectoryExists from "./traversal-results/assert-directory-exists.mjs";
 import shouldSkipDocumentationPath from "../path-policy/should-skip-documentation-path.mjs";
 
 export default function selectDocumentationTraversalResults({
@@ -16,15 +17,7 @@ export default function selectDocumentationTraversalResults({
   directory,
   tracker,
 }) {
-  const directories = records.filter(
-    ({ path, type }) =>
-      type === "directory" && !shouldSkipDocumentationPath(path, includeGenerated),
-  );
-  const directoryExists = base === "" || directories.some(({ path }) => path === base);
-  if (!directoryExists)
-    throw Object.assign(new Error(`ENOENT: no such directory, scandir '${directory}'`), {
-      code: "ENOENT",
-    });
+  assertDocumentationTraversalDirectoryExists(records, base, directory, includeGenerated);
   validateDocumentationTraversalLimits(records, {
     base,
     prefix,
@@ -46,7 +39,7 @@ export default function selectDocumentationTraversalResults({
     if (
       tracker.traversalObserved
         ? !tracker.hasSelectedPath(record.path)
-        : !matchesDocumentationFilename(predicate, basename(file))
+        : !matchesDocumentationFilename(predicate, basename(record.path.slice(prefix.length)))
     )
       continue;
     result.push(file);

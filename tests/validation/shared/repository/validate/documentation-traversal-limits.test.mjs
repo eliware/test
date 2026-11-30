@@ -73,6 +73,36 @@ test("measures directory and file depth relative to the requested scope", () => 
     ]),
   ).toThrow("depth limit");
 });
+
+test("measures a deeply nested scope relative to its requested directory", () => {
+  expect(() =>
+    validate(
+      [
+        { path: "docs", type: "directory" },
+        { path: "docs/one", type: "directory" },
+        { path: "docs/one/two", type: "directory" },
+        { path: "docs/one/two/three", type: "directory" },
+        { path: "docs/one/two/three/file.md", type: "file" },
+      ],
+      { base: "docs/one/two", prefix: "docs/one/two/", maxDepth: 0 },
+    ),
+  ).toThrow("depth limit");
+  expect(() =>
+    validate(
+      [
+        { path: "docs/one/two", type: "directory" },
+        { path: "docs/one/two/three/file.md", type: "file" },
+      ],
+      { base: "docs/one/two", prefix: "docs/one/two/", maxDepth: 1 },
+    ),
+  ).not.toThrow();
+});
+
+test("checks file depth even when traversal omits ancestor directories", () => {
+  expect(() => validate([{ path: "docs/one/two/file.md", type: "file" }], { maxDepth: 1 })).toThrow(
+    "depth limit",
+  );
+});
 test("applies file counts and depth limits only to the configured scope", () => {
   expect(() =>
     validate(

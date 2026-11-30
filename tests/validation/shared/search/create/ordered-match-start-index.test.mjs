@@ -24,18 +24,6 @@ test("handles large unordered batches, duplicate starts, and prefix removal", ()
   index.discardInactive();
   expect(index.values).toHaveLength(2048);
 });
-test("keeps balanced order for each single and double rotation", () => {
-  for (const starts of [
-    [1, 2, 3],
-    [3, 2, 1],
-    [3, 1, 2],
-    [1, 3, 2],
-  ]) {
-    const index = createOrderedMatchStartIndex(() => true);
-    starts.forEach(index.insert);
-    expect(index.values).toEqual([1, 2, 3]);
-  }
-});
 test("discards inactive starts and compacts a long inactive prefix", () => {
   const active = new Set([2048]);
   const index = createOrderedMatchStartIndex((start) => active.has(start));

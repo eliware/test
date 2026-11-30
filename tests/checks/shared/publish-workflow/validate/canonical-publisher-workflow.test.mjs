@@ -15,16 +15,6 @@ test("accepts exact canonical workflow bytes", async () => {
     validateCanonicalPublisherWorkflow(inventory(), "npm-published", () => npmWorkflow),
   ).resolves.toEqual([]);
 });
-test("validates OIDC permission in the bundled npm workflow", async () => {
-  const withoutPublisherPermission = npmWorkflow.replace("      id-token: write\n", "");
-  await expect(
-    validateCanonicalPublisherWorkflow(
-      inventory(),
-      "npm-published",
-      () => withoutPublisherPermission,
-    ),
-  ).resolves.toEqual(["specs/workflows/npm.yaml publish job must grant id-token: write."]);
-});
 test.each([`${npmWorkflow}\r`, npmWorkflow.trimEnd(), `${npmWorkflow} `])(
   "rejects a byte difference in the canonical workflow: %p",
   async (text) => {

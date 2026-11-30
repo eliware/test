@@ -1,4 +1,5 @@
 import { expect, test } from "@jest/globals";
+import createRepositoryInventory from "../../../../../../../../src/validation/shared/repository/create-repository/inventory.mjs";
 import createDocumentationTraversalSelection from "../../../../../../../../src/validation/shared/repository/create-repository/inventory/documentation/select/traversal.mjs";
 function createSelection(overrides = {}) {
   return createDocumentationTraversalSelection({
@@ -112,4 +113,75 @@ test("reports missing directories and traversal limits", () => {
       },
     ]),
   ).toThrow("depth limit");
+});
+
+test("enforces depth and file limits during lazy repository traversal", async () => {
+  const findEntries = async (_root, _readDirectory, options) => {
+    options.onFile("docs/nested/one.md");
+    options.onFile("docs/nested/two.md");
+    return [
+      { path: "docs", type: "directory", depth: 1 },
+      { path: "docs/nested", type: "directory", depth: 2 },
+      { path: "docs/nested/one.md", type: "file", depth: 2 },
+      { path: "docs/nested/two.md", type: "file", depth: 2 },
+    ];
+  };
+  const inventory = createRepositoryInventory("/repo", { findEntries });
+  await expect(
+    inventory.documentationFiles({ directory: "/repo/docs", maxFiles: 1 }),
+  ).rejects.toThrow("file limit");
+  await expect(
+    inventory.documentationFiles({ directory: "/repo/docs", maxDepth: 0 }),
+  ).rejects.toThrow("depth limit");
+});
+
+test("enforces result limits when traversal does not report file callbacks", async () => {
+  const inventory = createRepositoryInventory("/repo", {
+    findEntries: async () => [
+      { path: "docs", type: "directory", depth: 1 },
+      { path: "docs/one.md", type: "file", depth: 1 },
+      { path: "docs/two.md", type: "file", depth: 1 },
+    ],
+  });
+  await expect(
+    inventory.documentationFiles({ directory: "/repo/docs", maxFiles: 1 }),
+  ).rejects.toThrow("file limit");
+});
+
+test("counts nonmatching files against lazy traversal limits", async () => {
+  const inventory = createRepositoryInventory("/repo", {
+    findEntries: async (_root, _readDirectory, options) => {
+      options.onFile("docs/one.json");
+      options.onFile("docs/two.json");
+      return [
+        { path: "docs", type: "directory", depth: 1 },
+        { path: "docs/one.json", type: "file", depth: 1 },
+        { path: "docs/two.json", type: "file", depth: 1 },
+      ];
+    },
+  });
+  await expect(
+    inventory.documentationFiles({
+      directory: "/repo/docs",
+      predicate: (name) => name.endsWith(".md"),
+      maxFiles: 1,
+    }),
+  ).rejects.toThrow("file limit");
+});
+
+test("includes generated documentation only when requested", async () => {
+  const records = [
+    { path: "docs", type: "directory", depth: 1 },
+    { path: "docs/build", type: "directory", depth: 2 },
+    { path: "docs/index.md", type: "file", depth: 1 },
+    { path: "docs/build/generated.md", type: "file", depth: 2 },
+  ];
+  const included = createRepositoryInventory("/repo", { findEntries: async () => records });
+  const excluded = createRepositoryInventory("/repo", { findEntries: async () => records });
+  await expect(
+    included.documentationFiles({ directory: "/repo/docs", includeGenerated: true }),
+  ).resolves.toEqual(["index.md", "build/generated.md"]);
+  await expect(excluded.documentationFiles({ directory: "/repo/docs" })).resolves.toEqual([
+    "index.md",
+  ]);
 });

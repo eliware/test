@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import createSmokeTargetIdentityGuard from "../../../../../src/validation/stages/smoke/resolve-smoke-target/identity-guard.mjs";
+import createSmokeTargetIdentityGuard from "../../../../../../src/validation/stages/smoke/resolve-smoke-target/identity/guard.mjs";
 const identity = () => ({
   dev: 1,
   ino: 2,

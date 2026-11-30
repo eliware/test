@@ -1,7 +1,6 @@
-import { basename } from "node:path";
-import matchesDocumentationFilename from "../../../match-documentation-filename.mjs";
 import assertDocumentationFileLimit from "../../../validate/documentation-traversal-limits.mjs";
 import shouldSkipDocumentationPath from "./path-policy/should-skip-documentation-path.mjs";
+import isSelectedDocumentationTraversalFile from "./track-traversal-files/is-selected-file.mjs";
 export default function createDocumentationTraversalFileTracker({
   prefix,
   predicate,
@@ -17,8 +16,7 @@ export default function createDocumentationTraversalFileTracker({
       if (shouldSkipDocumentationPath(path, includeGenerated)) return;
       visitedFiles += 1;
       assertDocumentationFileLimit(visitedFiles, maxFiles);
-      const file = path.slice(prefix.length);
-      if (!matchesDocumentationFilename(predicate, basename(file))) return;
+      if (!isSelectedDocumentationTraversalFile(path, prefix, predicate)) return;
       selectedPaths.add(path);
       assertDocumentationFileLimit(selectedPaths.size, maxFiles);
     },

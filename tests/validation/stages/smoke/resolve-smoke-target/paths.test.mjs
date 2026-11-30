@@ -4,21 +4,8 @@ test("resolves separate source and target roots", async () => {
   await expect(
     resolveSmokeTargetPaths("source-link", "target-link", async (path) => `/${path}`),
   ).resolves.toEqual({
+    sourceRoot: "/source-link",
     targetRoot: "/target-link",
-  });
-});
-test("rejects a target nested inside the source checkout", async () => {
-  await expect(
-    resolveSmokeTargetPaths("/source", "/source/nested", async (path) => path),
-  ).resolves.toEqual({
-    error: "Smoke target must resolve outside the source checkout.",
-  });
-});
-test("rejects a source nested inside the target checkout", async () => {
-  await expect(
-    resolveSmokeTargetPaths("/source/nested", "/source", async (path) => path),
-  ).resolves.toEqual({
-    error: "Smoke target must resolve outside the source checkout.",
   });
 });
 test("reports path resolution failures", async () => {

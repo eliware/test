@@ -1,6 +1,7 @@
 import { lstat, realpath, rmdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import isFreshSmokeTempChild from "./validate/fresh-temp-root.mjs";
+import cleanUpInvalidSmokeTempDirectory from "./verify-smoke-temp-root/clean-up-invalid-directory.mjs";
 export default async function verifySmokeTempRoot(
   root,
   createdPath,
@@ -37,16 +38,6 @@ export default async function verifySmokeTempRoot(
       identity,
     };
   } catch (error) {
-    try {
-      await remove(path);
-    } catch (cleanupError) {
-      if (cleanupError.code !== "ENOENT")
-        return {
-          error: `Cannot verify temporary smoke directory. cleanup failed at ${path}: ${cleanupError.message}`,
-        };
-    }
-    return {
-      error: `Cannot verify temporary smoke directory. removed empty path ${path}: ${error.message}`,
-    };
+    return cleanUpInvalidSmokeTempDirectory(path, error, remove);
   }
 }

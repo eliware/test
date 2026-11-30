@@ -1,7 +1,7 @@
-import createSecretTextMatcher from "../../secret-text-matcher.mjs";
 import createBoundedSecretSearch from "../../bounded-secret-search.mjs";
 import createPartialSecretSuffixTrimmer from "../../partial-secret-suffix-trimmer.mjs";
 import isRedactedStreamPolicySuppressed from "./is-policy-suppressed.mjs";
+import resolveSecretMatcher from "./search-policy/resolve-secret-matcher.mjs";
 export default function createRedactedSearchPolicy(
   values,
   maximumSecretLength,
@@ -11,22 +11,9 @@ export default function createRedactedSearchPolicy(
 ) {
   const trimSuffix =
     maximumSecretLength <= outputLimit ? createPartialSecretSuffixTrimmer(values) : null;
-  let findSecretEnds = null;
-  if (trimSuffix) {
-    const matcher = getSecretMatcher
-      ? getSecretMatcher(values, {
-          maxScanWork: workLimit,
-        })
-      : createSecretTextMatcher(
-          values,
-          values.length === 0
-            ? {}
-            : {
-                maxScanWork: workLimit,
-              },
-        );
-    if (typeof matcher === "function") findSecretEnds = matcher;
-  }
+  const findSecretEnds = trimSuffix
+    ? resolveSecretMatcher(values, workLimit, getSecretMatcher)
+    : null;
   const suppressed = isRedactedStreamPolicySuppressed(
     maximumSecretLength,
     outputLimit,

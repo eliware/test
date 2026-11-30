@@ -1,5 +1,6 @@
 import redactProcessOutput from "../../../../../../shared/output/redaction/redact/process-output.mjs";
 import findJestOutputRedactionKinds from "./redaction-kinds.mjs";
+import hasJestOutputRedaction from "./redact-output/has-redaction.mjs";
 export default function redactJestOutput(output, captured, secrets) {
   const safeStreams = Object.fromEntries(
     Object.entries(output).map(([stream, chunks]) => {
@@ -8,9 +9,7 @@ export default function redactJestOutput(output, captured, secrets) {
     }),
   );
   const safeCaptured = redactProcessOutput(captured, secrets);
-  const redacted =
-    captured !== safeCaptured ||
-    Object.entries(output).some(([stream, chunks]) => chunks.join("") !== safeStreams[stream]);
+  const redacted = hasJestOutputRedaction(output, captured, safeStreams, safeCaptured);
   return {
     captured,
     safeCaptured,

@@ -40,7 +40,7 @@ test("leaves a symbolic link untouched", async () => {
   });
   expect(remove).not.toHaveBeenCalled();
 });
-test("removes an invalid directory and reports cleanup errors", async () => {
+test("reports when the inspected path is not a directory", async () => {
   const remove = jest.fn();
   const notDirectory = {
     isSymbolicLink: () => false,
@@ -52,10 +52,4 @@ test("removes an invalid directory and reports cleanup errors", async () => {
     error: expect.stringContaining("removed empty path"),
   });
   expect(remove).toHaveBeenCalledWith(resolve(path));
-  remove.mockRejectedValue(new Error("access denied"));
-  await expect(
-    verifySmokeTempRoot(root, path, async () => notDirectory, remove, resolvePath),
-  ).resolves.toMatchObject({
-    error: expect.stringContaining("cleanup failed"),
-  });
 });

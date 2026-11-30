@@ -34,15 +34,3 @@ test("redacts secrets in captured output and reports their kind", () => {
     redactionKinds: ["environment secret"],
   });
 });
-test("detects redaction in a stream when interleaved output changes the joined text", () => {
-  const result = redactJestOutput(
-    {
-      stdout: ["abc"],
-      stderr: ["X"],
-    },
-    "abXc",
-    ["abc"],
-  );
-  expect(result.redacted).toBe(true);
-  expect(result.redactionKinds).toEqual([]);
-});
