@@ -154,7 +154,8 @@ It checks the directives schema only when a YAML document has a top-level `direc
 It checks unique rule IDs across all directive files.
 It checks each `specs/` index against YAML files in its folder and child indexes.
 
-The YAML line-count rule checks every repository YAML file and reports its own rule ID.
+The YAML line-count rule checks every repository YAML file and reports under `E-0.1.0.1.4.0`.
+An exemption for that rule does not skip YAML parsing or other checks.
 Read the profile rules for the full `specs/` layout.
 
 ## Package metadata and links

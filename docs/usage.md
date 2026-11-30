@@ -81,10 +81,11 @@ Use this record to waive one npm advisory until its expiry date:
   "approver": "Eli",
   "approvalTimestamp": "2026-11-17T00:00:00Z",
   "expiry": "2026-12-17",
-  "advisories": ["GHSA-fc5q-39xc-vjpf"]
+  "advisories": ["GHSA-xxxx-xxxx-xxxx"]
 }
 ```
 
+Replace the placeholder with an approved GitHub Advisory ID.
 For an audit waiver, list exact GitHub Advisory IDs in `advisories`.
 Set an expiry date so the waiver ends after a short period.
 The waiver covers only listed advisories at or above high severity.
@@ -96,12 +97,16 @@ Use `*` to match in one path segment.
 Use `**` to match zero or more path segments.
 The same path rules apply to checks that read the Git index.
 
-When a matching repository entry exists, its identity, profiles, and exemptions must match the package metadata.
+When a matching repository entry exists, its ID, description, keywords, profiles, and exemptions must match the package metadata.
 The CLI reads repository-map YAML but does not validate it against an adjacent schema.
+The CLI checks package metadata if no map or matching repository entry exists.
 
 Omit `paths` or use an empty array to skip the rule and its child checks.
 Use forward slashes in paths. Do not use absolute paths or dot navigation segments.
 The CLI rejects invalid, expired, or unknown exemptions.
+
+An exemption for the YAML line-count rule skips only that rule.
+The CLI continues YAML parsing and other checks.
 
 Use this order for `package.json.eliware` keys: `id`, `apply`, then optional `exempt`.
 

@@ -14,7 +14,7 @@
 ### Changed
 
 - Set the package version to 16.0.0 and convention envelopes to 16.0.
-- Update `@babel/parser` to 8.1.3 and Oxlint to 1.95.0. Refresh locked dependencies.
+- Update `@babel/parser` to 8.1.3 and Oxlint to 1.96.0. Refresh locked dependencies.
 - Expand workspace profile guidance and contributor CLI instructions.
 - Refactor validation helpers for placement, Jest policy, release notes, smoke, HTTP isolation, write policy, redaction, and repository caches.
 - Check specification index order when links are missing or unexpected.
@@ -24,7 +24,7 @@
 - Stop validating repository maps against an adjacent schema while preserving package-to-map comparisons.
 - Give the 1,000-line YAML limit its own independently exemptible rule.
 - Remove the exemption for withdrawn advisory GHSA-fc5q-39xc-vjpf.
-- Update Oxlint to 1.96.0 and refresh locked dependencies.
+- Clarify YAML line-count exemption behavior and replace the withdrawn advisory in the waiver example.
 
 ## 15.2.0 — 2026-11-18
 
