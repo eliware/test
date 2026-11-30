@@ -7,7 +7,7 @@ jest.unstable_mockModule("node:fs", () => ({
   readFileSync,
 }));
 const readProfileDocuments = (
-  await import("../../../../src/validation/check-discovery/read/profile-documents.mjs")
+  await import("../../../../../src/validation/check-discovery/read/profile/documents.mjs")
 ).default;
 const directory = "C:/profiles";
 const file = (name) => ({

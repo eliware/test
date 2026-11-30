@@ -1,7 +1,6 @@
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import parseBoundedYamlValue from "../../shared/yaml/parse-bounded-yaml-documents/parse-bounded-yaml-value.mjs";
+import readProfileDocument from "./document.mjs";
 const profileDocument = /^(?<profile>[a-z0-9-]+)-(?:semantic|deterministic)\.yaml$/u;
 export default function readProfileDocuments(directory) {
   const path = directory instanceof URL ? fileURLToPath(directory) : directory;
@@ -9,12 +8,6 @@ export default function readProfileDocuments(directory) {
     withFileTypes: true,
   })
     .filter((entry) => entry.isFile() && profileDocument.test(entry.name))
-    .map((entry) => ({
-      source: entry.name,
-      document: parseBoundedYamlValue(
-        readFileSync(join(path, entry.name), "utf8"),
-        join(path, entry.name),
-      ),
-    }))
+    .map((entry) => readProfileDocument(path, entry.name))
     .sort((left, right) => left.source.localeCompare(right.source));
 }

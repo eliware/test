@@ -2,10 +2,11 @@ import { parseDocument } from "yaml";
 import fail from "../check-result/fail.mjs";
 import pass from "../check-result.mjs";
 import validateProfileDocumentation from "../../validation/shared/conventions/validate/profile/documentation.mjs";
+import validateFrontmatter from "./E-0.1.2.1.0/validate/frontmatter.mjs";
+import validateSkillBody from "./E-0.1.2.1.0/validate/body.mjs";
 
 export const ruleId = "E-0.1.2.1.0";
 export const repositoryInventoryOptions = { expandedDirectories: ["skills"] };
-const allowedFrontmatter = new Set(["name", "description", "license", "allowed-tools", "metadata"]);
 
 export default async function run(context = {}) {
   const inventory = context.repositoryInventory;
@@ -58,42 +59,10 @@ async function validateSkill(name, files, inventory) {
 
 function validateSkillDocument(content, path, folderName) {
   if (typeof content !== "string") return [`${path} must be text.`];
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)([\s\S]*)$/);
-  if (!match) return [`${path} must start with YAML frontmatter between --- lines.`];
-  const parsed = parseDocument(match[1], { uniqueKeys: true });
-  if (parsed.errors.length) return [`${path} has invalid frontmatter: ${parsed.errors[0].message}`];
-  const metadata = parsed.toJSON();
-  if (!metadata || typeof metadata !== "object" || Array.isArray(metadata))
-    return [`${path} frontmatter must be a mapping.`];
-  const errors = [];
-  if (!match[2].trim())
-    errors.push(`${path} requires Markdown instructions after the frontmatter.`);
-  for (const key of Object.keys(metadata))
-    if (!allowedFrontmatter.has(key))
-      errors.push(`${path} has unsupported frontmatter key '${key}'.`);
-  if (typeof metadata.name !== "string" || !metadata.name.trim())
-    errors.push(`${path} requires a non-empty name.`);
-  else {
-    if (metadata.name.length > 64 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(metadata.name))
-      errors.push(
-        `${path} name must use lowercase letters, digits, and single hyphens, up to 64 characters.`,
-      );
-    if (metadata.name !== folderName)
-      errors.push(`${path} name must match its directory '${folderName}'.`);
-  }
-  if (typeof metadata.description !== "string" || !metadata.description.trim())
-    errors.push(`${path} requires a non-empty description.`);
-  else {
-    if (metadata.description.length > 1024)
-      errors.push(`${path} description must not exceed 1024 characters.`);
-    if (/[<>]/.test(metadata.description))
-      errors.push(`${path} description must not contain angle brackets.`);
-    if (/^\s*\[?TODO\b/i.test(metadata.description))
-      errors.push(`${path} description must replace TODO placeholders.`);
-  }
-  if (/\[TODO:[^\]]*\]/i.test(removeFencedCode(match[2])))
-    errors.push(`${path} body must replace TODO placeholders.`);
-  return errors;
+  const frontmatter = validateFrontmatter(content, path, folderName);
+  return frontmatter.body === undefined
+    ? frontmatter.errors
+    : [...frontmatter.errors, ...validateSkillBody(frontmatter.body, path)];
 }
 
 function validateAgentMetadata(content, path) {
@@ -105,8 +74,4 @@ function validateAgentMetadata(content, path) {
   if (metadata.policy?.allow_implicit_invocation !== false)
     return [`${path} must set policy.allow_implicit_invocation to false.`];
   return [];
-}
-
-function removeFencedCode(body) {
-  return body.replace(/^\s*(```|~~~)[^\n]*\n[\s\S]*?^\s*\1\s*$/gm, "");
 }

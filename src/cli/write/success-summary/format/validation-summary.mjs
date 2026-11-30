@@ -10,11 +10,9 @@ export default function formatValidationSummary(title, result, startedAt) {
     title,
     `Checks: ${checkCount} | Test suites: ${counts.testSuites} | Tests: ${counts.tests}`,
     "Lint warnings: 0 | Format issues: 0 | Audit issues: 0 | Pack issues: 0",
-    `Checks time: ${seconds(totalMs - jestMs)}s | Jest time: ${seconds(jestMs)}s | Total time: ${seconds(totalMs)}s`,
+    `Checks time: ${formatSeconds(totalMs - jestMs)}s | Jest time: ${formatSeconds(jestMs)}s | Total time: ${formatSeconds(totalMs)}s`,
     "Exit-code: 0",
   ].join("\n");
 }
 
-function seconds(milliseconds) {
-  return Math.max(0, milliseconds / 1000).toFixed(3);
-}
+import formatSeconds from "./seconds.mjs";
