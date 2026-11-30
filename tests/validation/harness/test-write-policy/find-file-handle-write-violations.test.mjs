@@ -29,3 +29,12 @@ test("allows mocked file handles but not unverified injected handles", () => {
   const pattern = parse("function save({ handle }) { return handle; }");
   expect(findFileHandleWriteViolations(pattern, "tests/example.test.mjs")).toEqual([]);
 });
+test("handles optional and computed file-handle writes", () => {
+  const ast = parse(
+    'async function save(fileHandle) { await fileHandle["write"]("x"); fileHandle.sub.writev("x"); this.write("x"); }',
+  );
+  expect(findFileHandleWriteViolations(ast, "tests/example.test.mjs")).toEqual([
+    "tests/example.test.mjs:1 uses a test API that creates files or temporary directories: use of write.",
+    "tests/example.test.mjs:1 uses a test API that creates files or temporary directories: use of writev.",
+  ]);
+});

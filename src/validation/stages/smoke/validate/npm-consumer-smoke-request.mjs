@@ -1,12 +1,9 @@
-import { resolve } from "node:path";
 import validatePublicationMetadata from "../../pack/validate/publication-metadata.mjs";
 import validateSourcePackageIdentity from "./source-package-identity.mjs";
-import hasSmokeTargetBoundaryOverlap from "./target-boundary.mjs";
+import resolveSmokeTargetPath from "./request-path.mjs";
 export default function validateNpmConsumerSmokeRequest({ root, target, packageJson }) {
-  if (typeof target !== "string" || !target.trim())
-    return {
-      error: "Supply one existing consumer with --target <path>.",
-    };
+  const pathResult = resolveSmokeTargetPath(root, target);
+  if (pathResult.error) return pathResult;
   const metadataError = validatePublicationMetadata(packageJson, {
     selfHosted: packageJson?.name === "@eliware/test",
   });
@@ -19,13 +16,5 @@ export default function validateNpmConsumerSmokeRequest({ root, target, packageJ
     return {
       error: identityError,
     };
-  const targetRoot = resolve(root, target);
-  const sourceRoot = resolve(root);
-  if (hasSmokeTargetBoundaryOverlap(sourceRoot, targetRoot))
-    return {
-      error: "Smoke target must be a separate consumer repository.",
-    };
-  return {
-    targetRoot,
-  };
+  return pathResult;
 }

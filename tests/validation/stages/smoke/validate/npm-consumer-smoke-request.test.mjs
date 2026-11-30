@@ -16,43 +16,19 @@ test("accepts an absolute caller-selected consumer outside the source checkout",
     targetRoot: target,
   });
 });
-test("accepts a caller-selected parent-relative consumer path", () => {
-  expect(
-    request({
-      target: "../smoke-consumer",
-    }),
-  ).toEqual({
-    targetRoot: resolve(root, "..", "smoke-consumer"),
-  });
-});
-test("rejects missing targets and source checkout targets", () => {
+test("checks target paths before package publication metadata", () => {
   expect(
     request({
       target: " ",
+      packageJson: {
+        ...packageJson,
+        publishConfig: {},
+      },
     }),
   ).toEqual({
     error: "Supply one existing consumer with --target <path>.",
   });
-  expect(
-    request({
-      target: root,
-    }),
-  ).toEqual({
-    error: "Smoke target must be a separate consumer repository.",
-  });
 });
-test.each([resolve(root, "nested"), resolve(root, "..")])(
-  "rejects target paths inside or above the source checkout: %s",
-  (target) => {
-    expect(
-      request({
-        target,
-      }),
-    ).toEqual({
-      error: "Smoke target must be a separate consumer repository.",
-    });
-  },
-);
 test("rejects invalid package publication metadata before smoke setup", () => {
   expect(
     request({

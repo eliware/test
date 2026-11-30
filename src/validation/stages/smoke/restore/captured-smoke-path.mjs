@@ -1,4 +1,5 @@
 import { dirname } from "node:path";
+import removeCapturedPath from "./remove-captured-path.mjs";
 export default async function restoreCapturedSmokePath(entry, fs) {
   await removeCapturedPath(entry.path, fs);
   if (entry.type === "missing") return;
@@ -14,20 +15,5 @@ export default async function restoreCapturedSmokePath(entry, fs) {
     await fs.cp(entry.backup, entry.path, {
       recursive: true,
       verbatimSymlinks: true,
-    });
-}
-async function removeCapturedPath(path, fs) {
-  let metadata;
-  try {
-    metadata = await fs.lstat(path);
-  } catch (error) {
-    if (error.code === "ENOENT") return;
-    throw error;
-  }
-  if (metadata.isSymbolicLink()) await fs.unlink(path);
-  else
-    await fs.rm(path, {
-      recursive: metadata.isDirectory(),
-      force: true,
     });
 }

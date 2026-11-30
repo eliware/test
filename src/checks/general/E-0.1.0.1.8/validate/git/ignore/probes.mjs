@@ -1,5 +1,6 @@
 import { requiredIgnoreCases } from "../../ignore-patterns.mjs";
 import parseGitIgnoreProbeResults from "./parse-probe-results.mjs";
+import compareRequiredIgnoreProbes from "./probes/compare-required-probes.mjs";
 export default async function validateGitIgnoreProbes(root, runGit) {
   let result;
   try {
@@ -23,10 +24,7 @@ export default async function validateGitIgnoreProbes(root, runGit) {
     ? result.stdout.toString("utf8")
     : (result.stdout ?? "");
   const ignored = parseGitIgnoreProbeResults(output, root);
-  return requiredIgnoreCases.flatMap(([path, shouldIgnore]) => {
-    if (ignored.has(path) === shouldIgnore) return [];
-    return [shouldIgnore ? `${path} must be ignored.` : `${path} must not be ignored.`];
-  });
+  return compareRequiredIgnoreProbes(ignored);
 }
 function inspectionErrors() {
   return requiredIgnoreCases.map(

@@ -1,8 +1,4 @@
-function createUntrustedTargetError() {
-  return new Error(
-    "Smoke target directory changed during validation. Refusing access to an untrusted target.",
-  );
-}
+import createUntrustedTargetError from "./error.mjs";
 export default function createSmokeTargetIdentityGuard(targetRoot, identity, inspect) {
   return async () => {
     let current;

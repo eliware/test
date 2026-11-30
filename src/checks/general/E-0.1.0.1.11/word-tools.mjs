@@ -1,8 +1,4 @@
-const wordPattern =
-  /[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*(?:-[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*)*/gu;
-export default function tokenizeWords(text) {
-  return [...String(text).matchAll(wordPattern)].map(({ 0: word, index }) => ({
-    word,
-    index,
-  }));
+import tokenizeWords from "./word-tools/tokenize.mjs";
+export default function readWords(text) {
+  return tokenizeWords(text);
 }

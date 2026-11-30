@@ -61,3 +61,20 @@ test("allows read-only APIs and explicitly mocked modules", () => {
   );
   expect(findFilesystemApiViolations(ast, "tests/example.test.mjs")).toEqual([]);
 });
+test("handles computed and optional namespace calls and ignores unrelated objects", () => {
+  const ast = parse(
+    [
+      'import * as fs from "node:fs";',
+      'fs["writeFile"]("file", "text");',
+      "fs?.tmpdir();",
+      "fs.promises.writeFile();",
+      "this.writeFile();",
+    ].join("\n"),
+    { sourceType: "unambiguous", plugins: ["jsx", "typescript"] },
+  );
+  expect(findFilesystemApiViolations(ast, "tests/example.test.mjs")).toEqual([
+    "tests/example.test.mjs:2 uses a test API that creates files or temporary directories: use of writeFile.",
+    "tests/example.test.mjs:3 uses a test API that creates files or temporary directories: use of tmpdir.",
+    "tests/example.test.mjs:4 uses a test API that creates files or temporary directories: use of writeFile.",
+  ]);
+});

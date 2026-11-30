@@ -23,3 +23,7 @@ test("does not collect dynamic bindings for mocked modules", () => {
   const ast = parseSource('jest.mock("node:fs"); const { writeFile } = await import("node:fs");');
   expect(collectRestrictedBindings(ast)).toEqual([]);
 });
+test("supports computed property keys and ignores read-only bindings", () => {
+  const ast = parseSource('const { ["tmpdir"]: getTemp, readFile } = await import("node:os");');
+  expect(collectRestrictedBindings(ast).map(({ name }) => name)).toEqual(["tmpdir"]);
+});

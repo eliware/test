@@ -1,4 +1,4 @@
-import tokenizeWords from "../word-tools.mjs";
+import tokenizeWords from "../word-tools/tokenize.mjs";
 const preparedDictionaries = new WeakMap();
 export default function prepareDictionaryTrie(dictionary) {
   if (preparedDictionaries.has(dictionary)) return preparedDictionaries.get(dictionary);

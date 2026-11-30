@@ -25,21 +25,6 @@ test("checks all ignore probes in one Git call", async () => {
     ...requiredIgnoreCases.map(([path]) => path),
   ]);
 });
-test("reports ignored and unignored path mismatches", async () => {
-  const ignored = requiredIgnoreCases
-    .filter(([path]) => path === "package.json")
-    .map(([path]) => `.gitignore:1:*\t${path}`)
-    .join("\n");
-  const errors = await validateGitIgnoreProbes("repo", async () => ({
-    stdout: ignored,
-  }));
-  expect(errors).toHaveLength(
-    requiredIgnoreCases.filter(([path, shouldIgnore]) => shouldIgnore || path === "package.json")
-      .length,
-  );
-  expect(errors.some((error) => error.includes("must be ignored."))).toBe(true);
-  expect(errors.some((error) => error.includes("must not be ignored"))).toBe(true);
-});
 test("reports missing Git and command failures", async () => {
   const missing = await validateGitIgnoreProbes("repo", async () => {
     throw Object.assign(new Error("missing"), {

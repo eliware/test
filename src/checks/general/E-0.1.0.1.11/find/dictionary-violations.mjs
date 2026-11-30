@@ -1,4 +1,4 @@
-import tokenizeWords from "../word-tools.mjs";
+import tokenizeWords from "../word-tools/tokenize.mjs";
 import prepareDictionaryTrie from "./prepare-dictionary-trie.mjs";
 export default function findDictionaryViolations(path, block, dictionary) {
   const entries = prepareDictionaryTrie(dictionary);
