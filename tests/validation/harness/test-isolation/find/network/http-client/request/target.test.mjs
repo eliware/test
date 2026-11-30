@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import isUnmockedRemoteRequest from "../../../../../../../src/validation/harness/test-isolation/find/network/http-client/request-target.mjs";
+import isUnmockedRemoteRequest from "../../../../../../../../src/validation/harness/test-isolation/find/network/http-client/request/target.mjs";
 
 test("flags remote requests from known and injected clients", () => {
   expect(
