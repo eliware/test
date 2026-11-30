@@ -1,28 +1,22 @@
-import visitAst from "../../visit-ast.mjs";
 import {
   fileMutationApis,
   filesystemModules,
-  restrictedModules,
   temporaryDirectoryApis,
   temporaryDirectoryModules,
 } from "../api-names.mjs";
-import getRestrictedModuleName from "../collect/mocked-modules/get-restricted-module-name.mjs";
-import isModuleMockedForLoad from "../collect/mocked-modules/is-module-mocked-for-load.mjs";
+import collectRestrictedModules from "./bindings/collect-restricted-modules.mjs";
 
 export default function collectRestrictedBindings(ast) {
   const restrictedBindings = [];
-  visitAst(ast, (node) => {
-    if (node.type === "ImportDeclaration") {
-      collectImportBindings(node, restrictedBindings);
-      return;
-    }
-    if (node.type === "VariableDeclarator") collectDynamicBindings(node, ast, restrictedBindings);
-  });
+  for (const module of collectRestrictedModules(ast)) {
+    if (module.type === "import")
+      collectImportBindings(module.node, module.name, restrictedBindings);
+    else collectDynamicBindings(module.node, restrictedBindings);
+  }
   return restrictedBindings;
 }
 
-function collectImportBindings(node, restrictedBindings) {
-  const moduleName = node.source.value;
+function collectImportBindings(node, moduleName, restrictedBindings) {
   for (const specifier of node.specifiers) {
     const importedName = specifier.imported?.name ?? specifier.imported?.value;
     if (
@@ -37,17 +31,7 @@ function collectImportBindings(node, restrictedBindings) {
   }
 }
 
-function collectDynamicBindings(node, ast, restrictedBindings) {
-  const init = node.init?.type === "AwaitExpression" ? node.init.argument : node.init;
-  const moduleName = getRestrictedModuleName(init);
-  if (moduleName && isModuleMockedForLoad(ast, moduleName, init)) return;
-  const dynamicImport = init?.type === "ImportExpression" && restrictedModules.has(moduleName);
-  const dynamicRequire =
-    init?.type === "CallExpression" &&
-    init.callee.type === "Identifier" &&
-    init.callee.name === "require" &&
-    restrictedModules.has(moduleName);
-  if (!dynamicImport && !dynamicRequire) return;
+function collectDynamicBindings(node, restrictedBindings) {
   if (node.id.type !== "ObjectPattern") return;
   for (const property of node.id.properties) {
     const name = property.key?.name ?? property.key?.value;
