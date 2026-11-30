@@ -1,7 +1,6 @@
 import { parseAllDocuments } from "yaml";
 export const yamlLimits = Object.freeze({
   bytes: 100000,
-  lines: 1000,
   lineCharacters: 100,
   aliases: 100,
 });
@@ -35,9 +34,6 @@ function findYamlLimitErrors(source, path, lineCharacters) {
   const bytes = Buffer.byteLength(source, "utf8");
   if (bytes > yamlLimits.bytes) errors.push(`${path} is ${bytes} UTF-8 bytes. limit is 100000.`);
   const lines = source.split(/\r\n|\n|\r/u);
-  if (lines.at(-1) === "" && /(?:\r\n|\n|\r)$/u.test(source)) lines.pop();
-  if (lines.length > yamlLimits.lines)
-    errors.push(`${path} has ${lines.length} lines. limit is 1000.`);
   for (const [index, line] of lines.entries()) {
     const characters = Array.from(line).length;
     if (characters > lineCharacters)

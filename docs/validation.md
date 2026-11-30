@@ -153,16 +153,16 @@ The CLI checks YAML syntax in all files.
 It checks the directives schema only when a YAML document has a top-level `directives` key.
 It checks unique rule IDs across all directive files.
 It checks each `specs/` index against YAML files in its folder and child indexes.
+
+The YAML line-count rule checks every repository YAML file and reports its own rule ID.
 Read the profile rules for the full `specs/` layout.
 
-## Repository map and links
+## Package metadata and links
 
 The general check reads `../docs/repo-map.yaml` when that file exists.
-When it finds a matching entry, it compares the repository ID, description, keywords, and profiles.
-When package exemptions do not match the repository map, the check prints both lists.
-The failure also includes the file path and SHA-256 hash of the repository map it read.
-
-Without a map, the package metadata supplies the repository description and rule ID namespace.
+When it finds a matching entry, it compares the repository ID, description, keywords, profiles, and exemptions.
+The general check does not validate the repository map against an adjacent schema.
+Without a map, package metadata supplies the repository ID namespace.
 The CLI checks local README links and fragments without network access.
 It does not check if an external website responds.
 

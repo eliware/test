@@ -10,7 +10,7 @@ function aliases(count) {
     () => "  - *value",
   ).join("\n")}`;
 }
-test("accepts content at each size and line limit", () => {
+test("accepts content at each parser size limit", () => {
   const exactBytes = `${"#".repeat(99)}\n${Array.from(
     {
       length: 998,
@@ -19,15 +19,11 @@ test("accepts content at each size and line limit", () => {
   ).join("\n")}\n${"#".repeat(100)}`;
   expect(Buffer.byteLength(exactBytes, "utf8")).toBe(yamlLimits.bytes);
   expect(parseBoundedYamlDocuments(exactBytes, "exact-bytes.yaml")).toHaveLength(0);
-  expect(parseBoundedYamlDocuments(`${"#\n".repeat(999)}#`, "exact-lines.yaml")).toHaveLength(0);
   expect(parseBoundedYamlDocuments(`value: ${"x".repeat(93)}`, "exact-line.yaml")).toHaveLength(1);
 });
-test("reports byte, line, and character values above each limit", () => {
+test("reports byte and character values above each parser limit", () => {
   expect(() => parseBoundedYamlDocuments("x".repeat(100001), "large.yaml")).toThrow(
     "large.yaml is 100001 UTF-8 bytes. limit is 100000.",
-  );
-  expect(() => parseBoundedYamlDocuments(`${"#\n".repeat(1000)}#`, "many.yaml")).toThrow(
-    "many.yaml has 1001 lines. limit is 1000.",
   );
   expect(() => parseBoundedYamlDocuments(`value: ${"x".repeat(94)}`, "long.yaml")).toThrow(
     "long.yaml line 1 has 101 characters. limit is 100.",

@@ -7,16 +7,9 @@ jest.unstable_mockModule("node:fs/promises", () => ({
 const loadRepoMapRecord = (
   await import("../../../../../src/checks/general/E-0.1.0.1.0/load-repo-map/record.mjs")
 ).default;
-const mapReader = (mapSource) => async (path) => {
-  if (String(path).endsWith("repo-map-schema.yaml")) {
-    const error = new Error("not found");
-    error.code = "ENOENT";
-    throw error;
-  }
+const mapReader = (mapSource) => async () => {
   return mapSource;
 };
-const schemaReader = (mapSource, schemaSource) => async (path) =>
-  String(path).endsWith("repo-map-schema.yaml") ? schemaSource : mapSource;
 test("reports an absent repo map as optional", async () => {
   const read = async () => {
     const error = new Error("not found");
@@ -219,31 +212,14 @@ test("reports missing package metadata when a repository map exists", async () =
     error: "The package name cannot identify a repo-map entry.",
   });
 });
-test("rejects invalid map data before it selects a repository record", async () => {
-  const schema =
-    "type: object\nrequired: [repositories]\nproperties:\n  repositories: {type: array}\nadditionalProperties: false\n";
+test("uses matching records without reading an adjacent schema", async () => {
   const result = await loadRepoMapRecord(
     "repo",
     {
       name: "@eliware/example",
     },
     {
-      read: schemaReader("repositories: []\nextra: true\n", schema),
-    },
-  );
-  expect(result.record).toBeNull();
-  expect(result.error).toContain("does not match repo-map-schema.yaml");
-});
-test("uses matching records after optional schema validation", async () => {
-  const schema =
-    "type: object\nrequired: [repositories]\nproperties:\n  repositories: {type: array}\nadditionalProperties: false\n";
-  const result = await loadRepoMapRecord(
-    "repo",
-    {
-      name: "@eliware/example",
-    },
-    {
-      read: schemaReader("repositories:\n  - repository: eliware/example\n", schema),
+      read: mapReader("repositories:\n  - repository: eliware/example\n"),
     },
   );
   expect(result).toMatchObject({
@@ -255,17 +231,4 @@ test("uses matching records after optional schema validation", async () => {
     sourcePath: expect.stringMatching(/repo-map\.yaml$/u),
     sourceHash: expect.stringMatching(/^[a-f\d]{64}$/u),
   });
-});
-test("rejects an invalid adjacent schema before record lookup", async () => {
-  const result = await loadRepoMapRecord(
-    "repo",
-    {
-      name: "@eliware/example",
-    },
-    {
-      read: schemaReader("repositories: []\n", "type: [\n"),
-    },
-  );
-  expect(result.record).toBeNull();
-  expect(result.error).toContain("repo-map-schema.yaml is invalid YAML");
 });

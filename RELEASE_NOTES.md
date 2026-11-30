@@ -1,6 +1,6 @@
 # Release Notes
 
-## 16.0.0 — 2026-11-28
+## 16.0.0 — 2026-11-30
 
 ### Breaking changes
 
@@ -21,6 +21,10 @@
 - Retry directory reads when a directory changes during a read.
 - Accept reference links to the specifications index and decode local link paths before checking repository containment.
 - Apply bounded YAML parsing when extracting prose.
+- Stop validating repository maps against an adjacent schema while preserving package-to-map comparisons.
+- Give the 1,000-line YAML limit its own independently exemptible rule.
+- Remove the exemption for withdrawn advisory GHSA-fc5q-39xc-vjpf.
+- Update Oxlint to 1.96.0 and refresh locked dependencies.
 
 ## 15.2.0 — 2026-11-18
 

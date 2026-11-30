@@ -96,9 +96,8 @@ Use `*` to match in one path segment.
 Use `**` to match zero or more path segments.
 The same path rules apply to checks that read the Git index.
 
-When the Docs repo map lists a repository, its `exemptions` list must match the
-repository's package exemption list. Omitted lists count as empty lists.
-The validator checks `repo-map.yaml` against `repo-map-schema.yaml` beside it when the schema exists.
+When a matching repository entry exists, its identity, profiles, and exemptions must match the package metadata.
+The CLI reads repository-map YAML but does not validate it against an adjacent schema.
 
 Omit `paths` or use an empty array to skip the rule and its child checks.
 Use forward slashes in paths. Do not use absolute paths or dot navigation segments.

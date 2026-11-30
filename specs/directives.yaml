@@ -41,7 +41,6 @@ directives:
           - Give each rule only its own path exclusions.
           - Expose excluded paths to checks that read fixed paths directly.
           - Read /eliware/docs/repo-map.yaml only when it exists and a convention needs it.
-          - Validate repo-map.yaml with repo-map-schema.yaml beside it when that schema exists.
           - Compare matching repository exemption lists with package exemption lists.
           - Use an empty map list when the repository record omits exemptions.
           - Use an empty package list when package metadata omits exemptions.
@@ -56,7 +55,7 @@ directives:
             registry.
           - Do not let checks select profiles or apply exemptions.
           - Do not require the optional repository map.
-          - Do not use invalid repository map or schema data.
+          - Do not use invalid repository map data.
 
       - id: E-0.0.1
         dos:
@@ -192,7 +191,6 @@ directives:
           - Keep paths and resource use bounded.
           - Parse all documents in generic YAML streams.
           - Reject YAML files larger than 100000 UTF-8 bytes before parsing.
-          - Reject YAML files with more than 1000 lines.
           - Reject YAML lines longer than 100 characters. Do not count line endings.
           - Set the YAML alias expansion limit to 100 for each document.
           - Report the file path, observed value, and required limit for each YAML limit

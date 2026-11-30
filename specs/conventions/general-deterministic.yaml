@@ -11,7 +11,7 @@ directives:
       - Use an empty map list when the repository record omits exemptions.
       - Use an empty package list when package metadata omits exemptions.
       - Ignore object key order when exemption records match.
-      - Validate ../docs/repo-map.yaml with ../docs/repo-map-schema.yaml when that file exists.
+      - Parse repository-map YAML without validating an adjacent schema.
       - When no repository entry exists, validate package metadata through the general
         package rules.
       - Give convention exemptions unique known check IDs, nonempty reasons, approver Eli,
@@ -33,7 +33,7 @@ directives:
       - Do not accept expired or malformed exemptions.
       - Do not use AGENTS.md to supply exemption metadata.
       - Do not require a repository entry in ../docs/repo-map.yaml.
-      - Do not use repository map data that fails schema validation.
+      - Do not validate repository maps against an adjacent schema.
 
   - id: E-0.1.0.1.1
     dos:
@@ -144,8 +144,7 @@ directives:
       - Use full HTTPS GitHub URLs for cross-repository links.
       - Keep specs/directives.yaml.
       - Parse all YAML files in specs/ and its nested directories.
-      - Limit each parsed YAML file to 100000 UTF-8 bytes and 1000
-        lines.
+      - Limit each parsed YAML file to 100000 UTF-8 bytes.
       - Limit each YAML line to 100 characters, not counting line endings.
       - Limit each YAML document to 100 aliases.
       - Set the YAML parser alias limit explicitly.
@@ -166,6 +165,13 @@ directives:
       - Do not use escaping relative links, A-rule IDs, duplicate IDs, or invalid child
         ancestry.
       - Do not duplicate nested inventories in parent indexes.
+    children:
+      - id: E-0.1.0.1.4.0
+        dos:
+          - Limit each repository YAML file to 1000 lines.
+          - Report the file path, observed line count, and required limit when the limit fails.
+        donts:
+          - Do not apply the line limit to non-YAML files.
     examples:
       - "An E-38 document prefix may contain E-38.0 with children E-38.0.0 and E-38.0.1."
 

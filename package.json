@@ -50,7 +50,7 @@
     "istanbul-lib-instrument": "^6.0.3",
     "jest": "^30.5.2",
     "minimatch": "^11.0.9",
-    "oxlint": "^1.95.0",
+    "oxlint": "^1.96.0",
     "prettier": "^3.10.1",
     "semver": "^7.8.6",
     "yaml": "^2.9.1"
@@ -111,18 +111,6 @@
       "application",
       "cli",
       "npm-published"
-    ],
-    "exempt": [
-      {
-        "ruleId": "stage:audit",
-        "reason": "The upstream picomatch advisory has no patched release and affects the Jest tooling tree.",
-        "approver": "Eli",
-        "approvalTimestamp": "2026-11-17T00:00:00Z",
-        "expiry": "2026-12-17",
-        "advisories": [
-          "GHSA-fc5q-39xc-vjpf"
-        ]
-      }
     ]
   }
 }
