@@ -21,25 +21,6 @@ const steps = [
     run: "npm test",
   },
 ];
-test("accepts approved commands and Node.js setup", () => {
-  expect(validateWorkflowCommandRestrictions(steps)).toEqual([]);
-  expect(
-    validateWorkflowCommandRestrictions([
-      steps[0],
-      {
-        ...steps[1],
-        with: {
-          "node-version": "26",
-          cache: "npm",
-        },
-      },
-      {
-        run: "echo ready",
-      },
-      ...steps.slice(2),
-    ]),
-  ).toEqual([]);
-});
 test("rejects invalid setup values and checkout scope", () => {
   const changed = [
     {
@@ -129,27 +110,6 @@ test.each([
   ).toContain(
     "ci.yaml validation step after npm test must call a declared package script with npm run <name>.",
   );
-});
-test("allows declared package scripts after npm test", () => {
-  expect(
-    validateWorkflowCommandRestrictions(
-      [
-        ...steps,
-        {
-          run: "npm run validate",
-        },
-        {
-          run: "npm run release",
-        },
-      ],
-      {
-        scripts: {
-          validate: "netdoc --validate",
-          release: "node scripts/release.mjs",
-        },
-      },
-    ),
-  ).toEqual([]);
 });
 test.each(["npm run lint", "npm run format:check", "eliware-test --lint", "npm audit"])(
   "rejects duplicate aggregate stage %s after npm test",

@@ -1,7 +1,5 @@
 import { cp, mkdir, rm, symlink, writeFile, chmod, lstat, unlink } from "node:fs/promises";
-import assertSmokePackageParents from "../assert-smoke-package-parents.mjs";
-import restoreCapturedSmokePath from "./captured-smoke-path.mjs";
-import isInsideNodeModules from "./is-inside-node-modules.mjs";
+import restoreSmokeTargetEntry from "./smoke-target-entry/entry.mjs";
 const defaultFs = {
   cp,
   mkdir,
@@ -17,13 +15,7 @@ export default async function restoreSmokeTargetState(state, fs = defaultFs) {
   const failures = [];
   for (const entry of [...state.entries].reverse()) {
     try {
-      if (
-        state.targetRoot &&
-        state.packageName &&
-        isInsideNodeModules(state.targetRoot, entry.path)
-      )
-        await assertSmokePackageParents(state.targetRoot, state.packageName, fs.lstat);
-      await restoreCapturedSmokePath(entry, fs);
+      await restoreSmokeTargetEntry(state, entry, fs);
     } catch (error) {
       failures.push(`${entry.path}: ${error.message}`);
     }

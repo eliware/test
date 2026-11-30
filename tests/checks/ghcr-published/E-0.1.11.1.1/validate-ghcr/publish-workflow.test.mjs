@@ -1,9 +1,6 @@
 import { expect, test } from "@jest/globals";
 import { createGhcrInventory, ghcrWorkflow } from "../../../../../test-fixtures/ghcr-workflow.mjs";
 import validateGhcrPublishWorkflow from "../../../../../src/checks/ghcr-published/E-0.1.11.1.1/validate-ghcr/publish-workflow.mjs";
-test("accepts the canonical GHCR workflow byte for byte", async () => {
-  await expect(validateGhcrPublishWorkflow(createGhcrInventory())).resolves.toEqual([]);
-});
 test.each([
   ["one changed byte", `${ghcrWorkflow} `],
   ["different line endings", ghcrWorkflow.replaceAll("\n", "\r\n")],

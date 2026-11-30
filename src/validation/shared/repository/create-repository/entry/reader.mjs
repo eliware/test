@@ -1,4 +1,5 @@
 import normalizeRepositoryInventoryRecords from "../../normalize-repository/inventory-records.mjs";
+import refreshRepositoryEntries from "./refresh-entries.mjs";
 export default function createRepositoryEntryReader({
   root,
   findEntries,
@@ -31,22 +32,15 @@ export default function createRepositoryEntryReader({
     return discovery;
   }
   async function refreshIfChanged(snapshot) {
-    const records = await snapshot;
-    const directoriesExist = await Promise.all(
-      readDirectoryCached.getTrackedDirectories().map(async (directory) => {
-        try {
-          await readDirectoryCached(directory);
-          return true;
-        } catch (error) {
-          readDirectoryCached.forget?.(directory);
-          if (error?.code === "ENOENT") return false;
-          entriesPromise = undefined;
-          throw error;
-        }
-      }),
-    ).then((results) => results.every(Boolean));
-    if (directoriesExist && readDirectoryCached.getRevision() === snapshotRevision) return records;
-    return discover();
+    return refreshRepositoryEntries({
+      snapshot,
+      readDirectoryCached,
+      snapshotRevision,
+      rediscover: discover,
+      markStale: () => {
+        entriesPromise = undefined;
+      },
+    });
   }
   function entries() {
     if (!entriesPromise) return discover();

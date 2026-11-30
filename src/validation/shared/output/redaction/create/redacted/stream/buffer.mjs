@@ -1,6 +1,7 @@
 import createPendingTextChunks from "../../pending-text-chunks.mjs";
 import finishRedactedStreamBuffer from "../../../finish-redacted-stream-buffer.mjs";
 import appendRedactedStreamText from "../../../append-redacted-stream-text.mjs";
+import selectRedactedStreamStorage from "./select-storage.mjs";
 export default function createRedactedStreamBuffer({
   pendingLimit,
   bufferLimit = pendingLimit,
@@ -13,8 +14,10 @@ export default function createRedactedStreamBuffer({
   createPendingTextChunks: createPendingTextChunksFactory = createPendingTextChunks,
 }) {
   let pending = "";
-  const pendingChunks =
-    typeof findSafeBoundary?.appendText === "function" ? createPendingTextChunksFactory() : null;
+  const pendingChunks = selectRedactedStreamStorage(
+    findSafeBoundary,
+    createPendingTextChunksFactory,
+  );
   let finished = false;
   function addText(text) {
     if (finished) return "";

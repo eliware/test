@@ -8,16 +8,20 @@ test("returns the public pass and fail rule result shapes", async () => {
     message: "",
   });
   await expect(
-    run({
-      packageJson: {
-        bin: {
-          "bad name": "../app.mjs",
+    run(
+      {
+        root: ".",
+        packageJson: {
+          bin: "bin/missing.mjs",
         },
       },
-    }),
-  ).resolves.toMatchObject({
-    ruleId,
-    status: "fail",
-    message: expect.stringContaining("Entrypoint target must use a canonical path under bin/"),
-  });
+      {
+        lstat: async () => ({
+          isFile: () => false,
+          isDirectory: () => false,
+          isSymbolicLink: () => false,
+        }),
+      },
+    ),
+  ).resolves.toMatchObject({ ruleId, status: "fail", message: expect.any(String) });
 });

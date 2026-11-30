@@ -1,4 +1,4 @@
-import removeMarkdownCode from "../../../../general/E-0.1.0.1.4/extract-markdown/remove-markdown-code.mjs";
+import removeMarkdownCode from "../../../../general/E-0.1.0.1.4/extract-markdown/remove/markdown-code.mjs";
 import collectMarkdownReferenceDefinitions from "../../../../general/E-0.1.0.1.4/extract-markdown/references.mjs";
 import extractMarkdownReferenceUses from "../../../../general/E-0.1.0.1.4/extract-markdown/references/extract-markdown-reference-uses.mjs";
 import extractInlineMarkdownLinks from "../../../../general/E-0.1.0.1.4/extract-markdown/extract-inline-links.mjs";

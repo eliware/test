@@ -1,7 +1,7 @@
 import collectMarkdownReferenceDefinitions from "./references.mjs";
 import extractMarkdownReferenceUses from "./references/extract-markdown-reference-uses.mjs";
 import extractInlineMarkdownLinks from "./extract-inline-links.mjs";
-import removeMarkdownCode from "./remove-markdown-code.mjs";
+import removeMarkdownCode from "./remove/markdown-code.mjs";
 const referencePattern = /(?<!!)\[([^\]]+)\](?:\[([^\]]*)\])?/gu;
 export default function extractMarkdownLinks(content) {
   const markdown = removeMarkdownCode(content);

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import removeMarkdownCode from "../../../../../src/checks/general/E-0.1.0.1.4/extract-markdown/remove-markdown-code.mjs";
+import removeMarkdownCode from "../../../../../../src/checks/general/E-0.1.0.1.4/extract-markdown/remove/markdown-code.mjs";
 test("removes inline code and preserves its text when requested", () => {
   expect(removeMarkdownCode("`heading`")).toBe("");
   expect(

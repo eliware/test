@@ -1,4 +1,4 @@
-import removeMarkdownCode from "./remove-markdown-code.mjs";
+import removeMarkdownCode from "./remove/markdown-code.mjs";
 import collectMarkdownReferenceDefinitions from "./references.mjs";
 import extractMarkdownReferenceUses from "./references/extract-markdown-reference-uses.mjs";
 const referencePattern = /!\[([^\]]*)\](?:\[([^\]]*)\])?/gu;

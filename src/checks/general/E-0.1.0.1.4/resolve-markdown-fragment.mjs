@@ -1,4 +1,4 @@
-import removeMarkdownCode from "./extract-markdown/remove-markdown-code.mjs";
+import removeMarkdownCode from "./extract-markdown/remove/markdown-code.mjs";
 import slugMarkdownHeading from "./slug-markdown-heading.mjs";
 export default function hasMarkdownFragment(content, fragment) {
   let wanted;

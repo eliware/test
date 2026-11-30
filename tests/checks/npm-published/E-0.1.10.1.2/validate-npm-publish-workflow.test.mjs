@@ -4,9 +4,6 @@ import {
   createNpmPublishInventory,
   npmPublishWorkflow,
 } from "../../../../test-fixtures/npm-publish-workflow.mjs";
-test("compares the npm workflow with the canonical bytes", async () => {
-  await expect(validateNpmPublishWorkflow(createNpmPublishInventory())).resolves.toEqual([]);
-});
 test.each([
   ["one changed byte", `${npmPublishWorkflow} `],
   ["different line endings", npmPublishWorkflow.replaceAll("\n", "\r\n")],

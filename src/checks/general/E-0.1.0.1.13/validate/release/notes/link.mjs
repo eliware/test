@@ -1,5 +1,5 @@
 import extractMarkdownLinks from "../../../../E-0.1.0.1.4/extract-markdown/links.mjs";
-import removeMarkdownCode from "../../../../E-0.1.0.1.4/extract-markdown/remove-markdown-code.mjs";
+import removeMarkdownCode from "../../../../E-0.1.0.1.4/extract-markdown/remove/markdown-code.mjs";
 export default function validateReleaseNotesLink(readme) {
   const lines = removeMarkdownCode(readme).split(/\r?\n/u);
   const sectionHeading = lines.findIndex((line) => line === "## Usage");
