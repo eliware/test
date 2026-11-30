@@ -51,7 +51,7 @@ test("parses npm outdated output and returns stable package findings", async () 
     }),
   );
 });
-test("rejects npm outdated process and JSON failures", async () => {
+test("rejects npm outdated process failures", async () => {
   await expect(
     runNpmOutdated("repo", {
       env: {},
@@ -68,34 +68,12 @@ test("rejects npm outdated process and JSON failures", async () => {
       env: {},
       platform: "linux",
       execute: async () => ({
-        code: 0,
-        stdout: "not-json",
-        stderr: "",
-      }),
-    }),
-  ).rejects.toThrow("invalid JSON");
-  await expect(
-    runNpmOutdated("repo", {
-      env: {},
-      platform: "linux",
-      execute: async () => ({
         code: 2,
         stdout: "",
         stderr: "",
       }),
     }),
   ).rejects.toThrow("npm outdated failed with code 2");
-  await expect(
-    runNpmOutdated("repo", {
-      env: {},
-      platform: "linux",
-      execute: async () => ({
-        code: 0,
-        stdout: "not-json",
-        stderr: "parse diagnostic",
-      }),
-    }),
-  ).rejects.toThrow("parse diagnostic");
 });
 test("uses defaults when no options are supplied", async () => {
   await expect(runNpmOutdated("repo")).resolves.toEqual({

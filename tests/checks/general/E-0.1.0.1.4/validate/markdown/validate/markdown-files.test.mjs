@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import validateMarkdownFiles from "../../../../../../src/checks/general/E-0.1.0.1.4/validate/markdown/validate-markdown-files.mjs";
+import validateMarkdownFiles from "../../../../../../../src/checks/general/E-0.1.0.1.4/validate/markdown/validate/markdown-files.mjs";
 test("validates each Markdown file and aggregates its errors", async () => {
   const read = jest.fn(async (_path) => "[link](target.md)");
   const validateLocal = jest.fn(async () => null);

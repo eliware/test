@@ -1,6 +1,6 @@
 import extractMarkdownAssets from "../../extract-markdown/assets.mjs";
 import extractMarkdownLinks from "../../extract-markdown/links.mjs";
-import validateExternalLink from "../external-markdown-link.mjs";
+import validateExternalMarkdownReference from "./validate/external-reference.mjs";
 export default async function validateMarkdownReferences(file, text, validateLocal) {
   const errors = [];
   for (const { reference } of [...extractMarkdownLinks(text), ...extractMarkdownAssets(text)]) {
@@ -8,9 +8,9 @@ export default async function validateMarkdownReferences(file, text, validateLoc
       errors.push(`Markdown reference link has no definition in ${file}.`);
       continue;
     }
-    if (/^(?:https?|mailto):/iu.test(reference) || reference.startsWith("//")) {
-      const error = validateExternalLink(reference);
-      if (error) errors.push(`${error} in ${file}.`);
+    const external = validateExternalMarkdownReference(file, reference);
+    if (external.handled) {
+      if (external.error) errors.push(external.error);
       continue;
     }
     const error = await validateLocal(file, reference);
