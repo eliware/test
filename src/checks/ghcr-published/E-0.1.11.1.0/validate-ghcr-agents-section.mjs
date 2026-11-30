@@ -1,14 +1,13 @@
+import extractGhcrSectionContent from "./section-content.mjs";
+
 export default async function validateGhcrAgentsSection(inventory, packageJson = {}) {
   if (!inventory?.readText) return ["AGENTS.md could not be inspected."];
   try {
-    const lines = (await inventory.readText("AGENTS.md")).split(/\r?\n/u);
-    const heading = lines.indexOf("## GHCR publication");
-    if (heading < 0) return ["AGENTS.md must include: ## GHCR publication"];
-    const nextHeading = lines.findIndex((line, index) => index > heading && /^##\s/u.test(line));
-    const section = lines.slice(heading, nextHeading < 0 ? undefined : nextHeading);
+    const section = extractGhcrSectionContent(await inventory.readText("AGENTS.md"));
     const name = String(packageJson?.name ?? "").replace(/^@eliware\//u, "");
     const image = `ghcr.io/eliware/${name}`;
     const required = [
+      "## GHCR publication",
       `Image: ${image}`,
       `Pull command: docker pull ${image}:v${packageJson?.version}`,
       "Supported tags: vMAJOR.MINOR.PATCH",

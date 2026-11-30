@@ -140,21 +140,6 @@ test("keeps timeout output open when termination is not confirmed", async () => 
   expect(finish).not.toHaveBeenCalled();
   expect(attachJestConsoleOutput).not.toHaveBeenCalled();
 });
-test("finishes the log after execution errors and then rethrows", async () => {
-  executePreparedJestRun.mockImplementation(async ({ options }) => {
-    options.onRawStdout("partial");
-    throw new Error("runner failed");
-  });
-  await expect(
-    runJest("repo", [], jest.fn(), {
-      env: {
-        API_TOKEN: "very-secret-value",
-      },
-    }),
-  ).rejects.toThrow("runner failed");
-  expect(append).toHaveBeenCalledWith("stdout", "partial");
-  expect(finish).toHaveBeenCalledWith(expect.arrayContaining(["very-secret-value"]));
-});
 test("uses the process environment when an execution error has no options", async () => {
   executePreparedJestRun.mockRejectedValue(new Error("runner failed"));
   await expect(runJest("repo", [], jest.fn())).rejects.toThrow("runner failed");

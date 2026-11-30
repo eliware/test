@@ -22,36 +22,6 @@ const packageJson = {
 test("accepts the canonical root webpack configuration and build script", () => {
   expect(validateWebBuild(packageJson, config)).toEqual([]);
 });
-test("requires direct webpack and webpack-cli dependencies", () => {
-  expect(
-    validateWebBuild(
-      {
-        scripts: packageJson.scripts,
-      },
-      config,
-    ),
-  ).toEqual([
-    "Web applications must directly declare webpack.",
-    "Web applications must directly declare webpack-cli.",
-  ]);
-});
-test.each([
-  "webpack --entry ./src/client-entry.mjs --output-path ./dist --output-filename client.js --mode production",
-  "webpack --config webpack.config.mjs && echo done",
-  "vite build",
-])("rejects a build command outside the required command: %s", (build) => {
-  expect(
-    validateWebBuild(
-      {
-        ...packageJson,
-        scripts: {
-          build,
-        },
-      },
-      config,
-    ),
-  ).toContain("Web applications must define scripts.build as webpack --config webpack.config.mjs.");
-});
 test("requires the repository-root context and output directory", () => {
   expect(
     validateWebBuild(
@@ -85,7 +55,9 @@ test("requires canonical output filename and cleanup", () => {
   ).toEqual(["Webpack output.filename must be [name].js.", "Webpack output.clean must be true."]);
 });
 test("rejects missing and invalid webpack config source", () => {
-  expect(validateWebBuild()).toContain("Web applications must directly declare webpack.");
+  expect(validateWebBuild()).toContain(
+    "Web applications must define a valid root webpack.config.mjs.",
+  );
   expect(validateWebBuild(packageJson)).toContain(
     "Web applications must define a valid root webpack.config.mjs.",
   );

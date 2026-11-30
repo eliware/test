@@ -2,26 +2,9 @@ import getImportedLocalName from "../parse-webpack-config/get-imported-local-nam
 import parseWebpackConfig from "../parse-webpack-config.mjs";
 import readProperties from "../parse-webpack-config/read-properties.mjs";
 import hasRepositoryRoot from "../has-repository-root.mjs";
-const expectedBuildCommand = "webpack --config webpack.config.mjs";
-const dependencySections = [
-  "dependencies",
-  "devDependencies",
-  "optionalDependencies",
-  "peerDependencies",
-];
+import validateBuildMetadata from "./build-metadata.mjs";
 export default function validateWebBuild(packageJson = {}, configText = "") {
-  const errors = [];
-  for (const name of ["webpack", "webpack-cli"]) {
-    const found = dependencySections.some((section) => {
-      const value = packageJson[section]?.[name];
-      return typeof value === "string" && Boolean(value.trim());
-    });
-    if (!found) errors.push(`Web applications must directly declare ${name}.`);
-  }
-  if (packageJson.scripts?.build !== expectedBuildCommand)
-    errors.push(
-      "Web applications must define scripts.build as webpack --config webpack.config.mjs.",
-    );
+  const errors = validateBuildMetadata(packageJson);
   const parsed = parseWebpackConfig(configText);
   if (!parsed) {
     errors.push("Web applications must define a valid root webpack.config.mjs.");

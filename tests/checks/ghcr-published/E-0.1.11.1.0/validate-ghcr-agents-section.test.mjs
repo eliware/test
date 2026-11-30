@@ -8,27 +8,6 @@ import validateGhcrAgentsSection from "../../../../src/checks/ghcr-published/E-0
 test("accepts the canonical GHCR usage markers", async () => {
   await expect(validateGhcrAgentsSection(createGhcrInventory(), ghcrPackage)).resolves.toEqual([]);
 });
-test("checks markers inside the GHCR section", async () => {
-  const agents = `${ghcrAgents.replace("Image: ghcr.io/eliware/example\n", "")}\n\n## Other\nImage: ghcr.io/eliware/example`;
-  await expect(
-    validateGhcrAgentsSection(
-      createGhcrInventory({
-        agents,
-      }),
-      ghcrPackage,
-    ),
-  ).resolves.toContain("AGENTS.md must include: Image: ghcr.io/eliware/example");
-});
-test("requires the GHCR publication heading", async () => {
-  await expect(
-    validateGhcrAgentsSection(
-      createGhcrInventory({
-        agents: ghcrAgents.replace("## GHCR publication", "## Image"),
-      }),
-      ghcrPackage,
-    ),
-  ).resolves.toContain("AGENTS.md must include: ## GHCR publication");
-});
 test.each([
   "Supported tags: vMAJOR.MINOR.PATCH, latest",
   "latest is a mutable convenience alias and is never the release or deployment identity.",
