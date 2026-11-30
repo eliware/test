@@ -10,21 +10,28 @@
 ### Added
 
 - Add workspace skills validation, guidance, and fixtures.
+- Give the YAML line-count limit its own independently exemptible rule.
 
 ### Changed
 
 - Set the package version to 16.0.0 and convention envelopes to 16.0.
 - Update `@babel/parser` to 8.1.3 and Oxlint to 1.96.0. Refresh locked dependencies.
 - Expand workspace profile guidance and contributor CLI instructions.
-- Refactor validation helpers for placement, Jest policy, release notes, smoke, HTTP isolation, write policy, redaction, and repository caches.
+- Refactor validation helpers for placement, Jest policy, release notes, smoke, HTTP isolation, write policy, redaction, parsing, and repository caches.
 - Check specification index order when links are missing or unexpected.
 - Retry directory reads when a directory changes during a read.
 - Accept reference links to the specifications index and decode local link paths before checking repository containment.
 - Apply bounded YAML parsing when extracting prose.
 - Stop validating repository maps against an adjacent schema while preserving package-to-map comparisons.
-- Give the 1,000-line YAML limit its own independently exemptible rule.
 - Remove the exemption for withdrawn advisory GHSA-fc5q-39xc-vjpf.
 - Clarify YAML line-count exemption behavior and replace the withdrawn advisory in the waiver example.
+- Update deployment commands and remove NAS from the deployment targets.
+
+### Fixed
+
+- Require tests to mock effect modules loaded through `module.require`.
+- Report HTTP requests made with `post`, `put`, `delete`, and other standard methods.
+- Accept unterminated Jest progress lines no longer than the configured output limit.
 
 ## 15.2.0 — 2026-11-18
 
