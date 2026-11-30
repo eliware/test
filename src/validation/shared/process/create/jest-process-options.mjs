@@ -30,11 +30,7 @@ export default function createJestProcessOptions(root, args = [], options = {}) 
       options.onTimeout?.(`Test suite ${path} exceeded its 10 second maximum runtime.`);
     },
     maxOutputLength: 1_000_000,
-    ...(typeof options.writeOutput === "function"
-      ? {
-          maxProgressLineLength: Number.MAX_SAFE_INTEGER,
-        }
-      : {}),
+    maxProgressLineLength: 1_000_000,
     ...(options.onStderr
       ? {
           onStderr: options.onStderr,

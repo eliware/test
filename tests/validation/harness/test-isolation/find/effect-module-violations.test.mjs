@@ -2,12 +2,17 @@ import { expect, test } from "@jest/globals";
 import { parse } from "@babel/parser";
 import findEffectModuleViolations from "../../../../../src/validation/harness/test-isolation/find/effect-module-violations.mjs";
 test("rejects unmocked file system and process modules", () => {
-  const ast = parse('import * as fs from "node:fs"; const child = require("node:child_process");', {
-    sourceType: "module",
-  });
+  const ast = parse(
+    'import * as fs from "node:fs"; const child = require("node:child_process"); module.require("node:dgram"); module["require"]("node:process");',
+    {
+      sourceType: "module",
+    },
+  );
   expect(findEffectModuleViolations(ast)).toEqual([
     "must mock effect module node:fs or inject its dependency.",
     "must mock effect module node:child_process or inject its dependency.",
+    "must mock effect module node:dgram or inject its dependency.",
+    "must mock effect module node:process or inject its dependency.",
   ]);
 });
 test("rejects child-process imports with and without the node prefix", () => {

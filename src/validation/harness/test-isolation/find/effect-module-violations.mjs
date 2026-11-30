@@ -33,9 +33,16 @@ function readModuleName(node) {
   if (node.type === "ImportExpression") return node.source?.value;
   if (
     node.type === "CallExpression" &&
-    ["require", "import"].includes(node.callee?.name) &&
+    (["require", "import"].includes(node.callee?.name) || isModuleRequire(node.callee)) &&
     node.arguments[0]?.type === "StringLiteral"
   )
     return node.arguments[0].value;
   return null;
+}
+function isModuleRequire(callee) {
+  return (
+    callee?.type === "MemberExpression" &&
+    callee.object?.name === "module" &&
+    (callee.computed ? callee.property?.value : callee.property?.name) === "require"
+  );
 }

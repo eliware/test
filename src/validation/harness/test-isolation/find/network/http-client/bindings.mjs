@@ -1,5 +1,15 @@
 import readModuleBindings from "../../../../module-bindings/reader.mjs";
-const methods = new Set(["get", "request"]);
+const methods = new Set([
+  "get",
+  "request",
+  "post",
+  "put",
+  "delete",
+  "head",
+  "patch",
+  "options",
+  "trace",
+]);
 const modules = new Set(["http", "https", "node:http", "node:https"]);
 export default function collectHttpBindings(ast) {
   const bindings = new Map();

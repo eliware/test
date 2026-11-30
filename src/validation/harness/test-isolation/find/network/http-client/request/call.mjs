@@ -1,5 +1,16 @@
+const requestMethods = new Set([
+  "get",
+  "request",
+  "post",
+  "put",
+  "delete",
+  "head",
+  "patch",
+  "options",
+  "trace",
+]);
 function isRequestCall(node) {
-  return node.type === "CallExpression" && ["get", "request"].includes(memberName(node.callee));
+  return node.type === "CallExpression" && requestMethods.has(memberName(node.callee));
 }
 
 function getModuleName(callee, bindings) {

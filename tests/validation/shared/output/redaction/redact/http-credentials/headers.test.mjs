@@ -14,3 +14,6 @@ test("leaves unrelated headers unchanged", () => {
     "Content-Type: application/json",
   );
 });
+test("preserves a closing brace after redacting a credential value", () => {
+  expect(redactCredentialHeaders("x-api-key: secret}")).toBe("x-api-key: [REDACTED]}");
+});

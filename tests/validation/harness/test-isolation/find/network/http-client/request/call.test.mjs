@@ -25,8 +25,23 @@ test("classifies member requests and resolves imported module bindings", () => {
 });
 
 test("ignores unrelated calls and returns an undefined module for unbound requests", () => {
-  const ast = parse('client.post("url"); client.get("url");');
+  const ast = parse('client.send("url"); client.get("url");');
   const [post, get] = ast.program.body.map(({ expression }) => expression);
   expect(readHttpRequestCall(post, new Map())).toBeNull();
   expect(readHttpRequestCall(get, new Map())).toEqual({ moduleName: undefined });
+});
+
+test("classifies every supported HTTP method", () => {
+  const ast = parse(
+    'import * as http from "node:http"; http.post("url"); http.put("url"); http.delete("url");',
+    { sourceType: "module" },
+  );
+  const bindings = new Map([["http", "node:http"]]);
+  expect(
+    ast.program.body.slice(1).map(({ expression }) => readHttpRequestCall(expression, bindings)),
+  ).toEqual([
+    { moduleName: "node:http" },
+    { moduleName: "node:http" },
+    { moduleName: "node:http" },
+  ]);
 });
