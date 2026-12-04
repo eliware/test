@@ -177,3 +177,16 @@ test("writes captured Jest console output to the retained report path", () => {
     "utf8",
   );
 });
+test("completes the run event when console report persistence fails", () => {
+  const output = [];
+  const reporter = new JestProgressReporter({
+    write: (text) => output.push(text),
+    writeConsoleReport: () => {
+      throw new Error("report storage is unavailable");
+    },
+  });
+  expect(() =>
+    reporter.onRunComplete([], { numTotalTestSuites: 1, numTotalTests: 2 }),
+  ).not.toThrow();
+  expect(events(output)).toEqual([{ event: "run-complete", testSuites: 1, tests: 2 }]);
+});

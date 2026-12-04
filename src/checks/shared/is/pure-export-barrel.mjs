@@ -30,6 +30,7 @@ export default function isPureExportBarrel(content) {
       if (node.specifiers.length > 0) hasSourceExport = true;
       continue;
     }
+    if (node.specifiers.length === 0) return false;
     for (const specifier of node.specifiers) {
       hasLocalExport = true;
       exported.add(specifier.local.name);

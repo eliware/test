@@ -59,6 +59,19 @@ test("suppresses diagnostics when policy, search budget, or matcher rejects them
     }),
   ).toBe("");
 });
+test("suppresses diagnostics when the secret matcher throws", () => {
+  expect(
+    redactCompleteOutput("diagnostic with secret", {
+      suppressed: false,
+      values: ["secret"],
+      workLimit: 100,
+      findSecretEnds: () => {
+        throw new Error("matcher failed");
+      },
+      trimSuffix: (text) => text,
+    }),
+  ).toBe("");
+});
 test("suppresses complete diagnostics when matcher construction exceeds its budget", () => {
   const values = ["sensitive-token"];
   const output = redactCompleteOutput("command failed: sensitive-token", {

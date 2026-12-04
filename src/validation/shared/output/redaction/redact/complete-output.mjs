@@ -6,7 +6,12 @@ export default function redactCompleteOutput(
 ) {
   const value = String(text);
   if (suppressed || values.length * value.length > workLimit) return "";
-  const matchEnds = findSecretEnds(value);
+  let matchEnds;
+  try {
+    matchEnds = findSecretEnds(value);
+  } catch {
+    return "";
+  }
   if (!hasCompleteSecretMatches(value, values, matchEnds)) return "";
   const redacted = redactMatchedSecrets(value, matchEnds);
   return trimSuffix(redactProcessOutput(redacted, []));

@@ -62,7 +62,11 @@ export default class JestProgressReporter {
         tests: results.numTotalTests ?? 0,
       });
     }
-    this.consoleReport.persist();
+    try {
+      this.consoleReport.persist();
+    } catch {
+      // The validation stage reports a missing or invalid console report after Jest exits.
+    }
   }
   writeProgress(event) {
     this.writeProgressLine(JSON.stringify(event));
