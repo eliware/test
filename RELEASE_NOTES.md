@@ -12,24 +12,27 @@
 
 ### Changed
 
-- Replace the adjacent documentation YAML lookup with an optional SQL repository lookup through the preconfigured `mysql` CLI.
 - Set the package version to 17.0.0 and convention versions to 17.0.
-- Document smoke snapshot limits and the full Git history requirement for release validation.
-- Update `@babel/parser` to 8.1.5, `minimatch` to 11.0.10, and Prettier to 3.10.2.
-- Remove ownership and operations procedures from shared repository guidance.
-- Remove obsolete profile examples from the profile guide.
+- Replace the documentation repository YAML lookup with an optional SQL lookup through the preconfigured `mysql` CLI.
+- Skip the SQL repository lookup when the `mysql` CLI is unavailable.
+- Remove obsolete Docs repository references, ownership guidance, and profile examples.
 - Remove the scaffold version from the environment example comment.
 - Apply YAML line limits to maintained YAML files outside `specs/`.
+- Require complete Git history and all repository tags for release validation.
+- Preserve symbolic links in smoke snapshots and limit each snapshot to 100,000 entries and 256 MiB of file data.
 - Expand smoke error details and cap captured child-command output at one megabyte.
-- Clarify package installation, profile selection, and smoke behavior in the guides.
+- Clarify package installation, profile selection, smoke behavior, and release validation in the guides.
+- Update `@babel/parser` to 8.1.5, `minimatch` to 11.0.10, and Prettier to 3.10.2.
+- Refactor validation policy coordinators, repository root resolution, and smoke restoration.
 
 ### Fixed
 
+- Report validation failures clearly and refresh generated directory contents during inspection.
+- Save smoke recovery data, check parent paths before restoration, and report setup errors.
+- Sanitize saved Jest output after a launch error.
+- Correct packed file allowlist matching and YAML example path matching.
+- Bound validation state and redaction stream buffers.
 - Reject malformed Jest console reports and npm outdated responses with parsing error details.
-- Refresh generated directory contents during each inspection.
-- Preserve consumer files when smoke path inspection fails after `lstat` returns an entry.
-- Report the smoke setup error when target state capture fails.
-- Redact saved Jest output after a launch error.
 
 ## 16.0.0 — 2026-11-30
 
@@ -53,7 +56,7 @@
 - Retry directory reads when a directory changes during a read.
 - Accept reference links to the specifications index and decode local link paths before checking repository containment.
 - Apply bounded YAML parsing when extracting prose.
-- Stop validating centralized repository records against an adjacent schema while preserving package comparisons.
+- Stop validating repository maps against an adjacent schema while preserving package-to-map comparisons.
 - Remove the exemption for withdrawn advisory GHSA-fc5q-39xc-vjpf.
 - Clarify YAML line-count exemption behavior and replace the withdrawn advisory in the waiver example.
 - Update deployment commands and remove NAS from the deployment targets.
@@ -81,7 +84,7 @@
 - Exclude development dependencies from npm audit and apply approved audit exemptions without warnings.
 - Report Jest summaries, process details, and the full log path after test failures.
 - Use a 4096 MB heap when `--detectOpenHandles` runs Jest in-band.
-- Include exemption lists and a source fingerprint in mismatch diagnostics.
+- Include exemption lists, the repository map path, and its SHA-256 hash in mismatch diagnostics.
 - Skip Git-ignored paths and `artifacts/` directories at every depth.
 - Require `.gitignore` to ignore local environment files while allowing `.env.example`.
 - Refactor validation internals into focused modules with mirrored tests.
@@ -211,7 +214,7 @@
 - Add a database profile with database access, backup, certification, and test requirements.
 - Add one profile-combination policy for profile prerequisites, exclusions, and publication limits.
 - Add exact and wildcard path exemptions for individual rules.
-- Add schema checks for exemption and repository metadata records.
+- Add schema checks for exemption data and repository-map records.
 - Add a shared language rule and a CSV dictionary for maintained reader-facing text.
 - Scan prose in Markdown, source, JSON, YAML, and supported plain-text files.
 - Report suggested word alternatives once and state that they are optional examples.
@@ -234,7 +237,7 @@
 - Run Jest in one process with open-handle checks and suite and startup time limits.
 - Put related source modules in nested folders and mirror each move in tests.
 - Use the root `webpack.config.mjs` model with one or more bundles and a shared build command.
-- Prefer centralized repository metadata. Use package metadata when no record exists.
+- Use repository-map data when available and package metadata when it is unavailable.
 - Apply path exemptions to only the named rule and matching repository paths.
 - Limit JavaScript language checks to comments, JSX text, and defined outputs for users.
 - Match consumer publication workflows against bundled files without requiring duplicate consumer specs.
@@ -296,7 +299,7 @@
 ### Added
 
 - Add smoke validation for a packed release candidate and an existing consumer.
-- Check package identity against its centralized repository record when available.
+- Check package identity against the repository map when that map is available.
 - Find tracked file and directory links from Git index mode `120000`.
 - Check package contents against exact profile-based allowlists.
 - Require npm 12. Install `npm@latest` in GitHub workflows.
