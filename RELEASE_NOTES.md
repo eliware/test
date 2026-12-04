@@ -2,19 +2,31 @@
 
 ## 17.0.0 — 2026-12-03
 
+### Breaking changes
+
+- Remove the `documentation` and `mcp-server` profiles and their dedicated checks.
+
+### Added
+
+- Reject empty non-ignored directories and allow `.gitkeep` placeholders.
+
 ### Changed
 
-- Set the package version to 17.0.0 and all YAML specification versions to 17.0.
-- Update @babel/parser to 8.1.5, minimatch to 11.0.10, and Prettier to 3.10.2.
-- Remove outdated guidance from npm publication and infrastructure specifications.
-- Simplify README headings, validation rules, and smoke documentation.
-- Remove the documentation and MCP server profiles and their dedicated checks.
-- Reject empty non-ignored directories and support `.gitkeep` placeholders.
-- Reject malformed validation reports and outdated dependency responses. Preserve deterministic smoke snapshots and complete child-command diagnostics.
-- Apply YAML line limits to maintained YAML files and document the supported timing command.
-- Refresh generated directory entries during each inspection and skip target restoration after smoke setup fails before state capture.
-- Sanitize the saved Jest log when process startup fails after output capture begins.
-- Clarify package installation and lockfile steps in the user guide.
+- Set the package version to 17.0.0 and convention versions to 17.0.
+- Update `@babel/parser` to 8.1.5, `minimatch` to 11.0.10, and Prettier to 3.10.2.
+- Remove ownership and operations procedures from shared repository guidance.
+- Remove the scaffold version from the environment example comment.
+- Apply YAML line limits to maintained YAML files outside `specs/`.
+- Expand smoke error details and cap captured child-command output at one megabyte.
+- Clarify package installation, profile selection, and smoke behavior in the guides.
+
+### Fixed
+
+- Reject malformed Jest console reports and npm outdated responses with parsing error details.
+- Refresh generated directory contents during each inspection.
+- Preserve consumer files when smoke path inspection fails after `lstat` returns an entry.
+- Report the smoke setup error when target state capture fails.
+- Redact saved Jest output after a launch error.
 
 ## 16.0.0 — 2026-11-30
 
@@ -193,7 +205,7 @@
 
 ### Added
 
-- Add a database profile with database access, certification, and test requirements.
+- Add a database profile with database access, backup, certification, and test requirements.
 - Add one profile-combination policy for profile prerequisites, exclusions, and publication limits.
 - Add exact and wildcard path exemptions for individual rules.
 - Add schema checks for exemption data and repository-map records.
@@ -267,7 +279,7 @@
 - Require the canonical README header, badges, section order, Support section, Links section, and License footer.
 - Allow more runtime files in npm packages. Exclude tests, build output, credentials, and untrusted files.
 - Give each check and test module one purpose. Give each source module its own test.
-- Remove a mail address convention and Tasklist integration requirements.
+- Remove the `MAIL_OWNER_ADDRESS` convention and Tasklist integration requirements.
 - Show check counts, test counts, issue counts, stage times, and the exit code in clean aggregate and focused summaries.
 
 ### Fixed
@@ -459,7 +471,7 @@
 - Reject `--runTestsByPath` unless the path uses a standard test or spec pattern.
 - Add optional child environments and keep inherited environments by default.
 - Fail on near-complete annotated coverage and complete parsed arguments.
-- Document coverage freshness, bounded parsing, stable API behavior, and output consistency.
+- Document coverage freshness, bounded parsing, stable API behavior, and output ownership.
 
 ## 2.4.0 — 2026-09-03
 
