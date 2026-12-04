@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import acquireValidationLockFile from "./validation-lock/acquire.mjs";
 import createValidationLockReleaser from "./validation-lock/release.mjs";
-export default async function acquireValidationLock(root, operations = {}) {
+export default async function acquireValidationLock(root, adapters = {}) {
   const lockPath = join(root, "eliware-test.lock");
   const lockId = randomUUID();
   const lockIdentity = await acquireValidationLockFile(
@@ -12,9 +12,9 @@ export default async function acquireValidationLock(root, operations = {}) {
       pid: process.pid,
       startedAt: new Date().toISOString(),
     },
-    operations,
+    adapters,
   );
   return lockIdentity
-    ? createValidationLockReleaser(lockPath, lockId, lockIdentity, operations)
+    ? createValidationLockReleaser(lockPath, lockId, lockIdentity, adapters)
     : null;
 }

@@ -23,7 +23,7 @@ test("returns null when a lock already exists", async () => {
   ).resolves.toBeNull();
 });
 
-test("uses default file operations when no operation object is supplied", async () => {
+test("uses default file methods when no adapter object is supplied", async () => {
   await expect(
     acquireValidationLockFile("/missing-validation-lock-parent/lock", {}),
   ).rejects.toMatchObject({

@@ -3,7 +3,7 @@ description: Defines semantic requirements shared by Eliware repositories.
 directives:
   - id: E-0.1.0.0.0
     dos:
-      - Describe repository purpose, owner, scope, and boundaries from package metadata,
+      - Describe repository purpose, scope, and boundaries from package metadata,
         maintained code, and canonical repository documents.
       - Use package.json keywords for GitHub topic sync.
       - Use each keyword to name a package purpose, platform, protocol, technology, or
@@ -19,8 +19,8 @@ directives:
       - Use matching semantic requirements for each profile-specific heading.
       - Use `README.md` sections for features, runtime needs, setup, usage, development, tests,
         problem solving, and safeguards.
-      - Use `Project` for the repository purpose and owner in `AGENTS.md`.
-      - Use `Scope and boundaries` for repository limits and ownership.
+      - Use `Project` for the repository purpose in `AGENTS.md`.
+      - Use `Scope and boundaries` for repository limits.
       - Use `Layout` for repository paths.
       - Use `Development` for contributor tasks.
       - Use `Validation` for repository checks.
@@ -57,10 +57,8 @@ directives:
   - id: E-0.1.0.0.1
     dos:
       - Keep requirements and canonical procedures authoritative in one location.
-      - Compare each procedure with its owning specification, Operations directive, or
-        role-specific leader skill.
-      - Use documentation for context and links to the authoritative specification or
-        procedure.
+      - Compare each instruction with its specification or role-specific skill.
+      - Use documentation for context and links to the authoritative specification.
       - Limit repository specifications to committed content and repository validation.
     donts:
       - Do not maintain competing normative copies.
@@ -68,29 +66,25 @@ directives:
       - Do not turn AGENTS.md into a second README, implementation specification, or
         release history.
       - Do not add GitHub API calls to local deterministic checks.
-    examples:
-      - "Use the Operations directives for cross-repository procedures."
 
   - id: E-0.1.0.0.2
     dos:
       - Exclude unapproved secrets, credentials, private data, decrypted sensitive
-        payloads, operational backups, production dumps, and runtime data from repository contents.
-      - Distinguish minimal non-sensitive bootstrap data from backups and live database
-        contents.
+        payloads, production dumps, and runtime data from repository contents.
+      - Distinguish minimal non-sensitive bootstrap data from live database contents.
       - Limit internal infrastructure details to users with repository access.
       - Compare tracked files, generated artifacts, and repository access settings for each
         data or access claim.
     donts:
       - Do not expose private access information or machine details through public
         documentation.
-      - Do not store operational backups in repository contents.
 
   - id: E-0.1.0.0.3
     dos:
       - Give each source and test module one cohesive purpose and one cause for change.
       - Split a source or test module when its behavior, tests, or reasons for change show
         more than one responsibility.
-      - Put each split responsibility in a submodule and call it through its owning module.
+      - Put each split responsibility in a submodule and call it through its implementing module.
       - Keep coordinators responsible for their own orchestration.
       - Compare module behavior, mirrored tests, and causes for change to set responsibility
         boundaries.

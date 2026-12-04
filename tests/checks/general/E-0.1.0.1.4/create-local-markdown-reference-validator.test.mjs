@@ -14,7 +14,7 @@ function validator(overrides = {}) {
     ...overrides,
   });
 }
-test("uses default filesystem operations for a local README reference", async () => {
+test("uses default filesystem methods for a local README reference", async () => {
   const validate = createLocalMarkdownReferenceValidator(process.cwd());
   await expect(validate("README.md", "README.md")).resolves.toBeNull();
 });

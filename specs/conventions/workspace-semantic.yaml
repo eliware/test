@@ -3,19 +3,16 @@ description: Lists semantic rules for Eliware workspace repositories.
 directives:
   - id: E-0.1.2.0.0
     dos:
-      - Describe each workspace purpose, owner, and role boundary in its indexed
+      - Describe each workspace purpose and role boundary in its indexed
         documentation.
-      - Give each skill a purpose, owner, scope boundary, prerequisites, ordered instructions,
+      - Give each skill a purpose, scope boundary, prerequisites, ordered instructions,
         and observable results for checks.
       - Include the prerequisites that each skill requires.
       - Verify each action against its observable result.
       - Write skill instructions with the shared language rules.
-      - Include the facts needed to follow a skill or link to authoritative procedures.
-      - Link each workspace skill to each DBA, Operations, or role-specific leader skill it uses.
-      - Link to Operations or role-specific leader skills for contact, escalation,
-        recovery, and change-control procedures.
+      - Include the facts needed to follow a skill or link to authoritative specifications.
       - Keep durable workspace decisions in indexed specifications.
-      - Compare skill instructions and results with linked procedures and role boundaries in
+      - Compare skill instructions and results with role boundaries in
         workspace specifications.
     donts:
       - Do not claim authority that the assigned scope does not grant.

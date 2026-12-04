@@ -5,7 +5,7 @@ directives:
     dos:
       - Keep repository content to documentation, structured records, and tools that
         validate those files.
-      - Describe documentation scope, ownership, authoritative sources, contribution
+      - Describe documentation scope, authoritative sources, contribution
         steps, and documentation-only boundaries.
       - Add an indexed link to each maintained document from the nearest README.md index.
       - Compare each document and index with its authoritative sources, links, and

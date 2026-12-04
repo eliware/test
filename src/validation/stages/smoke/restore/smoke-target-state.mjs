@@ -22,7 +22,7 @@ export default async function restoreSmokeTargetState(state, fs = defaultFs) {
   }
   if (failures.length)
     throw new Error(
-      `Could not fully restore smoke target: ${failures.join("; ")}. Backups remain at ${state.storage}.`,
+      `Could not fully restore smoke target: ${failures.join("; ")}. Snapshots remain at ${state.storage}.`,
     );
   await fs.rm(state.storage, {
     recursive: true,

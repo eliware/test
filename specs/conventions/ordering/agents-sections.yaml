@@ -34,6 +34,5 @@ orders:
     infrastructure: Infrastructure
     workspace: Workspace
     documentation: Documentation
-    npm-published: npm publication
     ghcr-published: GHCR publication
     private: Private distribution

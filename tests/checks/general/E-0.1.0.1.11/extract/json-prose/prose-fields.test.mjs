@@ -6,7 +6,6 @@ test("identifies the configured JSON prose fields", () => {
       "description",
       "title",
       "purpose",
-      "owner",
       "boundaries",
       "prerequisites",
       "steps",

@@ -53,7 +53,7 @@ test("reads code units correctly after repeatedly consuming part of the head chu
     next: "t".charCodeAt(0),
   });
 });
-test("clears chunks and safely handles empty prefix operations", () => {
+test("clears chunks and safely handles empty prefix values", () => {
   const pending = createPendingTextChunks();
   pending.append("");
   expect(pending.takePrefix(0)).toBe("");

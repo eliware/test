@@ -95,7 +95,6 @@ orders:
         - infrastructure
         - workspace
         - documentation
-        - npm-published
         - ghcr-published
         - private
     ci-workflow.yaml:

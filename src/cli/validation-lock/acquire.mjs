@@ -1,8 +1,8 @@
 import { open, unlink } from "node:fs/promises";
 
-export default async function acquireValidationLockFile(lockPath, metadata, operations = {}) {
-  const openFile = operations.open ?? open;
-  const removeFile = operations.unlink ?? unlink;
+export default async function acquireValidationLockFile(lockPath, metadata, adapters = {}) {
+  const openFile = adapters.open ?? open;
+  const removeFile = adapters.unlink ?? unlink;
   let file;
   try {
     file = await openFile(lockPath, "wx");

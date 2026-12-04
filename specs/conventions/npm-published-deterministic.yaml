@@ -4,7 +4,6 @@ directives:
   - id: E-0.1.10.1.0
     dos:
       - Set private false and publishConfig.provenance true.
-      - Add an npm publication section to AGENTS.md.
       - Put the canonical npm badge and public package link in the README header.
       - For consumer repositories, set pack mode to `eliware-test --pack`.
       - Run package validation during aggregate validation.

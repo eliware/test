@@ -29,7 +29,7 @@ test("keeps a replacement lock with a different ID", async () => {
   expect(unlink).not.toHaveBeenCalled();
 });
 
-test("uses default file operations when no operation object is supplied", async () => {
+test("uses default file methods when no adapter object is supplied", async () => {
   await expect(
     createValidationLockReleaser("/missing-validation-lock-parent/lock", "id", {})(),
   ).resolves.toBeUndefined();

@@ -44,7 +44,6 @@ orders:
   profileSections:
     application:
       - Configuration
-      - Operations
     database: []
     cli:
       - Exit codes
@@ -77,7 +76,6 @@ orders:
     workspace:
       - Skills
       - Communication
-      - Recovery
     documentation:
       - Scope
       - Navigation

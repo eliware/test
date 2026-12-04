@@ -12,7 +12,7 @@ export default async function restoreCapturedSmokePath(entry, fs) {
     await fs.chmod(entry.path, entry.mode);
   }
   if (entry.type === "directory")
-    await fs.cp(entry.backup, entry.path, {
+    await fs.cp(entry.snapshot, entry.path, {
       recursive: true,
       verbatimSymlinks: true,
     });

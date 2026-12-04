@@ -37,7 +37,7 @@ test("checks package parents before restoring captured paths", async () => {
   });
   await restoreSmokeTargetState(
     {
-      storage: "backup",
+      storage: "snapshot",
       targetRoot: "consumer",
       packageName: "@eliware/test",
       entries: [
@@ -50,7 +50,7 @@ test("checks package parents before restoring captured paths", async () => {
     fs,
   );
   expect(fs.lstat).toHaveBeenCalledWith(join("consumer", "node_modules"));
-  expect(fs.rm).toHaveBeenCalledWith("backup", {
+  expect(fs.rm).toHaveBeenCalledWith("snapshot", {
     recursive: true,
     force: true,
   });
@@ -75,7 +75,7 @@ test("restores root manifests when package parents block package restoration", a
   await expect(
     restoreSmokeTargetState(
       {
-        storage: "backup",
+        storage: "snapshot",
         targetRoot: "consumer",
         packageName: "@eliware/test",
         entries: [
@@ -88,7 +88,7 @@ test("restores root manifests when package parents block package restoration", a
           {
             path: join("consumer", "node_modules", "@eliware", "test"),
             type: "directory",
-            backup: "backup/package",
+            snapshot: "snapshot/package",
           },
         ],
       },
@@ -97,15 +97,15 @@ test("restores root manifests when package parents block package restoration", a
   ).rejects.toThrow("Cannot safely use a smoke package path through a link");
   expect(fs.writeFile).toHaveBeenCalledWith(join("consumer", "package.json"), "{}");
   expect(fs.cp).not.toHaveBeenCalled();
-  expect(fs.rm).not.toHaveBeenCalledWith("backup", expect.anything());
+  expect(fs.rm).not.toHaveBeenCalledWith("snapshot", expect.anything());
 });
-test("retains backup files and reports restoration failures", async () => {
+test("retains snapshot files and reports restoration failures", async () => {
   const fs = mockFs();
   fs.chmod.mockRejectedValue(new Error("denied"));
   await expect(
     restoreSmokeTargetState(
       {
-        storage: "backup",
+        storage: "snapshot",
         entries: [
           {
             path: "file",
@@ -117,8 +117,8 @@ test("retains backup files and reports restoration failures", async () => {
       },
       fs,
     ),
-  ).rejects.toThrow("Backups remain at backup");
-  expect(fs.rm).not.toHaveBeenCalledWith("backup", expect.anything());
+  ).rejects.toThrow("Snapshots remain at snapshot");
+  expect(fs.rm).not.toHaveBeenCalledWith("snapshot", expect.anything());
   await expect(
     restoreSmokeTargetState(
       {
@@ -134,7 +134,7 @@ test("continues restoring independent captured paths after one path fails", asyn
     if (path === "package") throw new Error("package restore denied");
   });
   const state = {
-    storage: "backup",
+    storage: "snapshot",
     entries: [
       {
         path: "manifest",
@@ -145,13 +145,13 @@ test("continues restoring independent captured paths after one path fails", asyn
       {
         path: "package",
         type: "directory",
-        backup: "backup/package",
+        snapshot: "snapshot/package",
       },
     ],
   };
   await expect(restoreSmokeTargetState(state, fs)).rejects.toThrow("package restore denied");
   expect(fs.writeFile).toHaveBeenCalledWith("manifest", Buffer.from("{}"));
-  expect(fs.rm).not.toHaveBeenCalledWith("backup", {
+  expect(fs.rm).not.toHaveBeenCalledWith("snapshot", {
     recursive: true,
     force: true,
   });
@@ -162,7 +162,7 @@ test("retains recovery data if Windows cannot recreate a captured file symlink",
   await expect(
     restoreSmokeTargetState(
       {
-        storage: "backup",
+        storage: "snapshot",
         entries: [
           {
             path: "shim",
@@ -174,9 +174,9 @@ test("retains recovery data if Windows cannot recreate a captured file symlink",
       },
       fs,
     ),
-  ).rejects.toThrow("Backups remain at backup");
+  ).rejects.toThrow("Snapshots remain at snapshot");
   expect(fs.symlink).toHaveBeenCalledWith("original", "shim", "file");
-  expect(fs.rm).not.toHaveBeenCalledWith("backup", expect.anything());
+  expect(fs.rm).not.toHaveBeenCalledWith("snapshot", expect.anything());
 });
 test("retains recovery data when a captured path cannot be inspected", async () => {
   const fs = mockFs();
@@ -184,7 +184,7 @@ test("retains recovery data when a captured path cannot be inspected", async () 
   await expect(
     restoreSmokeTargetState(
       {
-        storage: "backup",
+        storage: "snapshot",
         entries: [
           {
             path: "inaccessible",
@@ -195,12 +195,12 @@ test("retains recovery data when a captured path cannot be inspected", async () 
       fs,
     ),
   ).rejects.toThrow("inaccessible: permission denied");
-  expect(fs.rm).not.toHaveBeenCalledWith("backup", {
+  expect(fs.rm).not.toHaveBeenCalledWith("snapshot", {
     recursive: true,
     force: true,
   });
 });
-test("uses mocked filesystem defaults when no operation set is supplied", async () => {
+test("uses mocked filesystem defaults when no adapter set is supplied", async () => {
   defaultFs.lstat.mockResolvedValue({
     isDirectory: () => false,
     isSymbolicLink: () => false,

@@ -8,7 +8,7 @@ test("checks target identity, validates package parents, and captures recovery s
   const captureState = jest.fn(async () => {
     order.push("capture");
     return {
-      storage: "backup-root",
+      storage: "snapshot-root",
     };
   });
   const write = jest.fn();
@@ -22,13 +22,13 @@ test("checks target identity, validates package parents, and captures recovery s
       assertTargetIdentity,
       assertPackageParents,
       captureState,
-      backupDirectory: "backup-root",
+      snapshotDirectory: "snapshot-root",
       createDirectory,
       write,
       platform: "test-platform",
     }),
   ).resolves.toEqual({
-    storage: "backup-root",
+    storage: "snapshot-root",
   });
   expect(order).toEqual(["identity", "parents", "directory", "capture"]);
   expect(assertPackageParents).toHaveBeenCalledWith("consumer-root", "@eliware/example");
@@ -38,11 +38,11 @@ test("checks target identity, validates package parents, and captures recovery s
     ["example"],
     undefined,
     "test-platform",
-    "backup-root",
+    "snapshot-root",
   );
-  expect(write).toHaveBeenCalledWith("Target recovery snapshot: backup-root");
+  expect(write).toHaveBeenCalledWith("Target recovery snapshot: snapshot-root");
 });
-test("stops before creating a backup when target identity changes", async () => {
+test("stops before creating a snapshot when target identity changes", async () => {
   const createDirectory = jest.fn();
   const captureState = jest.fn();
   const error = new Error("target changed");
@@ -58,7 +58,7 @@ test("stops before creating a backup when target identity changes", async () => 
       },
       assertPackageParents: jest.fn(),
       captureState,
-      backupDirectory: "backup-root",
+      snapshotDirectory: "snapshot-root",
       createDirectory,
       write: jest.fn(),
       platform: "test-platform",

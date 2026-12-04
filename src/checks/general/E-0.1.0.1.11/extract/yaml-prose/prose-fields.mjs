@@ -2,7 +2,6 @@ const proseFields = new Set([
   "description",
   "title",
   "purpose",
-  "owner",
   "boundaries",
   "prerequisites",
   "steps",

@@ -159,7 +159,7 @@ test("uses default context, dependencies, and file reader", async () => {
   });
 });
 test("requires sections selected by the applied profile", async () => {
-  const sections = [...generalSections, "Configuration", "Operations"];
+  const sections = [...generalSections, "Configuration"];
   const incomplete = createReadme(sections)
     .replace("- [Configuration](#configuration)\n", "")
     .replace("## Configuration\n\nFixture content.\n", "");

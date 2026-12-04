@@ -15,11 +15,10 @@ const badge =
 const repositoryInventory = {
   readText: async (path) => {
     if (path === "README.md") return `# fixture\n\n${badge}\n\n## Features\n`;
-    if (path === "AGENTS.md") return "## npm publication\n";
     return "";
   },
 };
-test("requires canonical npm publication documentation", async () => {
+test("validates the canonical npm badge in README", async () => {
   await expect(
     run({
       packageJson,

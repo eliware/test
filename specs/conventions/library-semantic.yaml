@@ -23,7 +23,7 @@ directives:
   - id: E-0.1.3.0.1
     dos:
       - Test each public contract and workflow result stated in public documentation.
-      - Keep unit assertions with the module that owns the behavior.
+      - Keep unit assertions with the module that implements the behavior.
       - Keep coordinator tests for calls and results across module boundaries.
       - Allow replaceable external dependencies.
       - Keep entrypoints simple.

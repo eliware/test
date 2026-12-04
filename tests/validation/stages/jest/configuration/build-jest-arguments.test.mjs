@@ -64,6 +64,6 @@ test.each([
   ["--no-cache"],
   ["--cache"],
   ["--cacheDirectory", "other"],
-])("rejects forwarded wrapper-owned Jest options: %s", (...args) => {
+])("rejects forwarded wrapper-reserved Jest options: %s", (...args) => {
   expect(() => buildJestArguments(args)).toThrow("controlled by eliware-test");
 });

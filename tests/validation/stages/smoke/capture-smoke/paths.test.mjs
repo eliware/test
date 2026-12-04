@@ -16,7 +16,7 @@ test("captures each state path once for package files, package directory, and bi
     "C:/consumer",
     "@eliware/test",
     ["eliware-test", "eliware-test"],
-    "C:/smoke/backup",
+    "C:/smoke/snapshot",
     fs,
     "win32",
     async (root, name) => parentChecks.push([root, name]),
@@ -56,6 +56,6 @@ test("captures paths when callers do not provide a parent check", async () => {
     },
   };
   await expect(
-    captureSmokePaths("C:/consumer", "@eliware/test", [], "backup", fs, "linux"),
+    captureSmokePaths("C:/consumer", "@eliware/test", [], "snapshot", fs, "linux"),
   ).resolves.toHaveLength(5);
 });

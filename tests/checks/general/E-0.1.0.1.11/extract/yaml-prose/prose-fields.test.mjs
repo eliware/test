@@ -6,7 +6,6 @@ test("identifies configured YAML prose fields and excludes metadata", () => {
       "description",
       "title",
       "purpose",
-      "owner",
       "boundaries",
       "prerequisites",
       "steps",

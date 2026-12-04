@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
 import captureSmokeEntries from "../../../../../src/validation/stages/smoke/capture-smoke/capture-entries.mjs";
 
-test("requires backup storage inside the smoke workspace", async () => {
+test("requires snapshot storage inside the smoke workspace", async () => {
   await expect(
     captureSmokeEntries("C:/consumer", "@eliware/test", [], {}, process.platform),
   ).rejects.toThrow("Smoke state storage must be inside the smoke workspace.");
@@ -23,11 +23,11 @@ test("cleans failed path captures and returns the original error", async () => {
       [],
       fs,
       process.platform,
-      "C:/smoke/backup",
+      "C:/smoke/snapshot",
       async () => {},
     ),
   ).rejects.toBe(failure);
-  expect(fs.rm).toHaveBeenCalledWith("C:/smoke/backup", {
+  expect(fs.rm).toHaveBeenCalledWith("C:/smoke/snapshot", {
     recursive: true,
     force: true,
   });

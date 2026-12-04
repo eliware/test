@@ -29,7 +29,7 @@ test("does not rewrite logs without reporter records", async () => {
   await sanitizeJestLog("coverage/jest.log");
   expect(writeFile).not.toHaveBeenCalled();
 });
-test("uses injected file operations", async () => {
+test("uses injected file methods", async () => {
   const read = jest.fn().mockResolvedValue("[eliware-test-progress] done\n");
   const write = jest.fn().mockResolvedValue(undefined);
   await sanitizeJestLog("coverage/jest.log", {

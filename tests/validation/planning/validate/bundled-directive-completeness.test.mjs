@@ -53,14 +53,14 @@ test("accepts every registered bundled directive", async () => {
     validateBundledDirectiveCompleteness([check("E-0.1"), check("A-0.1.1")], ["general"], catalog),
   ).toBe(true);
 });
-test("accepts a shared check with a registered owner and required profiles", () => {
+test("accepts a shared check with a declared profile and required profiles", () => {
   expect(
     validateBundledDirectiveCompleteness(
       [
         {
           ...check("E-0.1"),
           modulePath: "shared/E-0.1.mjs",
-          ownerProfile: "general",
+          declaringProfile: "general",
           requiredProfiles: ["general", "application"],
         },
       ],
@@ -76,7 +76,7 @@ test("rejects a shared check without declared profile requirements", () => {
         {
           ...check("E-0.1"),
           modulePath: "shared/E-0.1.mjs",
-          ownerProfile: "general",
+          declaringProfile: "general",
         },
       ],
       ["general"],

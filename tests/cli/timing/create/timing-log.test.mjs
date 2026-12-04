@@ -14,7 +14,7 @@ const createTimingLog = (await import("../../../../src/cli/timing/create/timing-
 beforeEach(() => {
   jest.resetAllMocks();
 });
-test("uses mocked default file operations and writes the timestamp and timing output", () => {
+test("uses mocked default file methods and writes the timestamp and timing output", () => {
   const absent = () => {
     throw Object.assign(new Error("missing"), {
       code: "ENOENT",
@@ -38,7 +38,7 @@ test("uses mocked default file operations and writes the timestamp and timing ou
   expect(writeFileSync).toHaveBeenCalledWith(path, "Started: 2026-10-20T12:00:00.000Z\n", "utf8");
   expect(appendFileSync).toHaveBeenCalledWith(path, "[0.000s] Stage: npm prerequisite\n", "utf8");
 });
-test("uses injected operations when the coverage directory and log already exist", () => {
+test("uses injected file methods when the coverage directory and log already exist", () => {
   const fileSystem = {
     append: jest.fn(),
     lstat: jest

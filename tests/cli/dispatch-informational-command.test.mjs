@@ -21,7 +21,7 @@ test("dispatches version and help commands", () => {
 test("returns no result for validation commands", () => {
   expect(dispatchInformationalCommand([], () => {})).toBeNull();
 });
-test("owns informational conflict validation", () => {
+test("handles informational conflict validation", () => {
   expect(() => dispatchInformationalCommand(["--help", "--help"], () => {})).toThrow(
     "cannot be repeated",
   );

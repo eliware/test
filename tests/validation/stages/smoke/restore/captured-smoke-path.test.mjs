@@ -36,7 +36,7 @@ test("restores a file and its original mode", async () => {
   expect(fs.writeFile).toHaveBeenCalledWith("nested/file", data);
   expect(fs.chmod).toHaveBeenCalledWith("nested/file", 420);
 });
-test("restores a directory from its backup", async () => {
+test("restores a directory from its snapshot", async () => {
   const fs = mockFs();
   fs.lstat.mockResolvedValue({
     isSymbolicLink: () => false,
@@ -46,11 +46,11 @@ test("restores a directory from its backup", async () => {
     {
       path: "dir",
       type: "directory",
-      backup: "backup/dir",
+      snapshot: "snapshot/dir",
     },
     fs,
   );
-  expect(fs.cp).toHaveBeenCalledWith("backup/dir", "dir", {
+  expect(fs.cp).toHaveBeenCalledWith("snapshot/dir", "dir", {
     recursive: true,
     verbatimSymlinks: true,
   });

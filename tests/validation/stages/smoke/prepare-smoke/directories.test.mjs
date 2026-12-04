@@ -8,7 +8,7 @@ test("prepares the recovery state and pack directory", async () => {
     "C:/temp/workspace",
     { targetRoot: "C:/repo" },
     async (options) => {
-      calls.push(options.backupDirectory);
+      calls.push(options.snapshotDirectory);
       return { storage: "snapshot" };
     },
     async (path) => calls.push(path),
@@ -17,5 +17,5 @@ test("prepares the recovery state and pack directory", async () => {
     packDirectory: join("C:/temp/workspace", "pack"),
     state: { storage: "snapshot" },
   });
-  expect(calls).toEqual([join("C:/temp/workspace", "backup"), join("C:/temp/workspace", "pack")]);
+  expect(calls).toEqual([join("C:/temp/workspace", "snapshot"), join("C:/temp/workspace", "pack")]);
 });

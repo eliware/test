@@ -41,7 +41,7 @@ directives:
       - Define nonempty lighthouse and screenshots scripts.
     donts:
       - Do not change the required Webpack config values.
-      - Do not add commands or shell operations to scripts.build.
+      - Do not add shell commands to scripts.build.
       - Do not duplicate build in CI.
       - Do not run lighthouse or screenshots during validation.
     examples:

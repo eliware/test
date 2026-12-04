@@ -3,7 +3,7 @@ description: Lists semantic rules for Eliware web applications.
 directives:
   - id: E-0.1.6.0.0
     dos:
-      - Document routes, owners, assets, bundle names, build settings, ports, and output paths from
+      - Document routes, assets, bundle names, build settings, ports, and output paths from
         route code, configuration, and workflow files.
       - Name browser-validation prerequisites, commands, and results shown for each
         documented browser workflow.

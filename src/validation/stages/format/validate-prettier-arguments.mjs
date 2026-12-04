@@ -1,4 +1,4 @@
-const wrapperOwnedOptions = new Set([
+const wrapperReservedOptions = new Set([
   "--write",
   "-w",
   "--check",
@@ -65,23 +65,23 @@ export default function validatePrettierArguments(args) {
     }
     if (!argument.startsWith("-") || argument === "--") {
       failures.push(
-        `Prettier path argument ${argument} conflicts with wrapper-owned file coverage.`,
+        `Prettier path argument ${argument} conflicts with wrapper-reserved file coverage.`,
       );
       continue;
     }
     const option = argument.split("=", 1)[0];
-    if (isWrapperOwnedOption(option) || option.startsWith("--experimental-")) {
+    if (isWrapperReservedOption(option) || option.startsWith("--experimental-")) {
       failures.push(
-        `Prettier argument ${argument} conflicts with wrapper-owned formatting mode, configuration, or file coverage.`,
+        `Prettier argument ${argument} conflicts with wrapper-reserved formatting mode, configuration, or file coverage.`,
       );
     }
   }
   return failures.length ? failures.join("\n") : null;
 }
-function isWrapperOwnedOption(option) {
-  if (wrapperOwnedOptions.has(option)) return true;
+function isWrapperReservedOption(option) {
+  if (wrapperReservedOptions.has(option)) return true;
   if (!option.startsWith("--")) return false;
-  return [...wrapperOwnedOptions].some(
-    (ownedOption) => ownedOption.startsWith("--") && ownedOption.startsWith(option),
+  return [...wrapperReservedOptions].some(
+    (reservedOption) => reservedOption.startsWith("--") && reservedOption.startsWith(option),
   );
 }

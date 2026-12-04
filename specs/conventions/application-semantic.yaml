@@ -30,7 +30,7 @@ directives:
       - Make shutdown repeatable.
       - Test each public input and each workflow result stated in README.md or linked API
         documents.
-      - Keep unit assertions with the module that owns the behavior.
+      - Keep unit assertions with the module that implements the behavior.
       - Keep coordinator tests for calls and results across module boundaries.
       - Allow replacement dependencies.
       - Keep launchers simple.

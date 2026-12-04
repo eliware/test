@@ -21,7 +21,6 @@ test("adds selected profile sections in canonical document order without duplica
     "Troubleshooting",
     "Security",
     "Configuration",
-    "Operations",
     "Commands",
     "Exit codes",
     "Support",
@@ -38,7 +37,7 @@ test.each([
       apply,
     },
   });
-  expect(headings.indexOf("Operations")).toBeLessThan(headings.indexOf("Commands"));
+  expect(headings.indexOf("Configuration")).toBeLessThan(headings.indexOf("Commands"));
   expect(headings.indexOf("Commands")).toBeLessThan(headings.indexOf("Events"));
   expect(headings.indexOf("Events")).toBeLessThan(headings.indexOf("Intents and permissions"));
 });
@@ -48,7 +47,6 @@ test("includes each shared heading once when multiple profiles require it", () =
       apply: ["general", "application", "cli", "discord"],
     },
   });
-  expect(headings.filter((heading) => heading === "Operations")).toHaveLength(1);
   expect(headings.filter((heading) => heading === "Commands")).toHaveLength(1);
 });
 test("adds Documentation headings after Security for documentation repositories", () => {

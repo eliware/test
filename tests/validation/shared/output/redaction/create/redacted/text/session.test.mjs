@@ -46,7 +46,7 @@ test("builds the stream buffer with policy and output controls", () => {
     }),
   );
 });
-test("decodes chunks and owns push and finish lifecycle", () => {
+test("decodes chunks and manages push and finish lifecycle", () => {
   const { addText, decoder, finish, session } = setup();
   expect(session.push("input")).toBe("redacted:decoded");
   expect(decoder.write).toHaveBeenCalledWith(Buffer.from("input"));

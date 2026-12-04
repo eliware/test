@@ -11,7 +11,8 @@ export default function validateAgentsCompositionOrder(content, packageJson = {}
   const applied = new Set(packageJson?.eliware?.apply ?? []);
   const expected = order.profileOrder
     .filter((profile) => applied.has(profile))
-    .map((profile) => order.profileHeadings[profile]);
+    .map((profile) => order.profileHeadings[profile])
+    .filter(Boolean);
   return isSubsequence(actual, expected)
     ? []
     : ["AGENTS.md profile headings must use canonical order after Changes."];

@@ -350,7 +350,7 @@ directives:
       - "Check Markdown, plain-text, YAML, JSON, JavaScript, and JSX files with these
         extensions: `.md`, `.txt`, `.yaml`, `.yml`, `.json`, `.mjs`, `.js`, and `.jsx`."
       - Do not check other file extensions.
-      - "Check these JSON prose fields: `description`, `title`, `purpose`, `owner`,
+      - "Check these JSON prose fields: `description`, `title`, `purpose`,
         `boundaries`, `prerequisites`, `steps`, `prompt`, `message`, `help`, `summary`,
         `note`, `notes`, and `content`."
       - Ignore top-level `examples` subtrees and all other JSON keys.

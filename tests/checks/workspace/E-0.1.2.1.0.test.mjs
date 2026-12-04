@@ -20,7 +20,7 @@ function inventory(files, contents = {}) {
       }
       if (path.endsWith("/SKILL.md")) return skill();
       if (path.endsWith("/agents/openai.yaml")) return agent;
-      if (path === "README.md") return "## Skills\n## Communication\n## Recovery";
+      if (path === "README.md") return "## Skills\n## Communication";
       if (path === "AGENTS.md") return "## Workspace\nFollow the workspace rules.";
       return "";
     },

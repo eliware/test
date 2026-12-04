@@ -22,7 +22,9 @@ export default function validateBundledDirectiveCompleteness(
   const unregistered = manifest.checks.filter(({ ruleId, modulePath }) => {
     const group = modulePath.split("/")[0];
     const profile =
-      group === "shared" ? checks.find((check) => check.ruleId === ruleId)?.ownerProfile : group;
+      group === "shared"
+        ? checks.find((check) => check.ruleId === ruleId)?.declaringProfile
+        : group;
     const requiredProfiles = checks.find((check) => check.ruleId === ruleId)?.requiredProfiles;
     const filename = modulePath
       .split("/")

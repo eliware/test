@@ -4,11 +4,11 @@ export default function createValidationLockReleaser(
   lockPath,
   lockId,
   lockIdentity,
-  operations = {},
+  adapters = {},
 ) {
-  const readText = operations.readFile ?? readFile;
-  const removeFile = operations.unlink ?? unlink;
-  const readStat = operations.lstat ?? lstat;
+  const readText = adapters.readFile ?? readFile;
+  const removeFile = adapters.unlink ?? unlink;
+  const readStat = adapters.lstat ?? lstat;
   return async () => {
     try {
       const lock = JSON.parse(await readText(lockPath, "utf8"));

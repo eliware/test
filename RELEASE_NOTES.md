@@ -6,7 +6,8 @@
 
 - Set the package version to 17.0.0 and all YAML specification versions to 17.0.
 - Update @babel/parser to 8.1.5, minimatch to 11.0.10, and Prettier to 3.10.2.
-- Remove stale Operations references from npm publication and infrastructure guidance.
+- Remove outdated guidance from npm publication and infrastructure specifications.
+- Simplify README headings, validation rules, and smoke documentation.
 
 ## 16.0.0 — 2026-11-30
 
@@ -185,7 +186,7 @@
 
 ### Added
 
-- Add a database profile with database access, backup, certification, and test requirements.
+- Add a database profile with database access, certification, and test requirements.
 - Add one profile-combination policy for profile prerequisites, exclusions, and publication limits.
 - Add exact and wildcard path exemptions for individual rules.
 - Add schema checks for exemption data and repository-map records.
@@ -259,7 +260,7 @@
 - Require the canonical README header, badges, section order, Support section, Links section, and License footer.
 - Allow more runtime files in npm packages. Exclude tests, build output, credentials, and untrusted files.
 - Give each check and test module one purpose. Give each source module its own test.
-- Remove the `MAIL_OWNER_ADDRESS` convention and Tasklist integration requirements.
+- Remove a mail address convention and Tasklist integration requirements.
 - Show check counts, test counts, issue counts, stage times, and the exit code in clean aggregate and focused summaries.
 
 ### Fixed
@@ -451,7 +452,7 @@
 - Reject `--runTestsByPath` unless the path uses a standard test or spec pattern.
 - Add optional child environments and keep inherited environments by default.
 - Fail on near-complete annotated coverage and complete parsed arguments.
-- Document coverage freshness, bounded parsing, stable API behavior, and output ownership.
+- Document coverage freshness, bounded parsing, stable API behavior, and output consistency.
 
 ## 2.4.0 — 2026-09-03
 

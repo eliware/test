@@ -5,7 +5,7 @@ directives:
     dos:
       - Document image purpose, visibility, architectures, access boundaries, and
         deployment use from the image workflow, package settings, and access policy.
-      - Name each build input owner and architecture decision from repository settings and
+      - Name each build input and architecture decision from repository settings and
         workflow files.
       - Do not combine publication and deployment permissions.
       - Check that publication workflows do not start automatic deployments through called

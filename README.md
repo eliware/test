@@ -15,7 +15,6 @@ Shared deterministic repository validation for Eliware projects
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
 - [Configuration](#configuration)
-- [Operations](#operations)
 - [Commands](#commands)
 - [Exit codes](#exit-codes)
 - [Support](#support)
@@ -71,10 +70,6 @@ Read the [troubleshooting guide](docs/troubleshooting.md#share-safe-diagnostics)
 
 Set repository profiles in `package.json.eliware.apply`.
 Read the [profile guide](docs/profiles.md) for profile selection and combinations.
-
-## Operations
-
-Eliware Test validates repositories. It does not publish packages or deploy services.
 
 ## Commands
 

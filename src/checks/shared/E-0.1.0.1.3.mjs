@@ -9,7 +9,7 @@ import validateReadmeLinks from "./E-0.1.0.1.3/validate-readme/links.mjs";
 import validateReadmeCompositionOrder from "./E-0.1.0.1.3/validate-readme/composition-order.mjs";
 import validateReadmeSpecificationsIndex from "./E-0.1.0.1.3/validate-readme/specifications/index.mjs";
 export const ruleId = "E-0.1.0.1.3";
-export const ownerProfile = "general";
+export const declaringProfile = "general";
 export const requiredProfiles = ["general"];
 export default async function run(context = {}, dependencies = {}) {
   const root = context.root ?? process.cwd();

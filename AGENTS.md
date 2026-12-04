@@ -44,7 +44,7 @@ Run focused tests first during development.
 Run one test file with `npm test -- tests/path/to/example.test.mjs`.
 Run multiple test files with `npm test -- tests/path/to/first.test.mjs tests/path/to/second.test.mjs`.
 Prevent repeated full-suite runs during development.
-Run the full `npm test` suite for final validation before a commit, milestone, or release.
+Run the full `npm test` suite for final validation before a commit.
 
 ## CLI
 
@@ -52,8 +52,3 @@ Use `eliware-test --help` to list supported commands.
 Use `eliware-test --version` to print the package version.
 Read [the usage guide](docs/usage.md) for command options.
 Read [the troubleshooting guide](docs/troubleshooting.md#read-exit-codes) for exit codes.
-
-## npm publication
-
-Use `.github/workflows/npm.yaml` for package publication.
-Follow the approved release process before publication.

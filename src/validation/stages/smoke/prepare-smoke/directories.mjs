@@ -7,8 +7,8 @@ export default async function prepareSmokeDirectories(
   createDirectory,
 ) {
   const packDirectory = join(tempRoot, "pack");
-  const backupDirectory = join(tempRoot, "backup");
-  const state = await prepareState({ ...stateOptions, backupDirectory, createDirectory });
+  const snapshotDirectory = join(tempRoot, "snapshot");
+  const state = await prepareState({ ...stateOptions, snapshotDirectory, createDirectory });
   await createDirectory(packDirectory);
   return { packDirectory, state };
 }

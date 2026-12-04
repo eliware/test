@@ -9,7 +9,7 @@ directives:
       - Use synthetic records only.
       - Allow database client access to create, read, update, and delete synthetic records.
       - Allow tests to create and delete their dedicated database or schema.
-      - Mock file system operations, child-command calls, and external effects.
+      - Mock file-system calls, child-command calls, and external effects.
       - Use a fixed clock or fake timers.
       - Allow CI to start a local database server before tests start.
       - Compare test targets, credentials, and cleanup with test code, CI files, and
@@ -34,21 +34,21 @@ directives:
       - Validate other business rules before a write.
       - Test accepted and rejected values for each business rule.
       - Use one transaction when a write can make a stated invariant false.
-      - Test each failure path for a multi-record operation.
-      - Verify that a failed operation stores no records.
+      - Test each failure path for a multi-record write.
+      - Verify that a failed write stores no records.
       - Compare each invariant with schema definitions, write code, and database tests.
       - Require a database constraint or application check for each stated invariant.
     donts:
-      - Do not store records that fail required checks after a failed multi-record operation.
+      - Do not store records that fail required checks after a failed multi-record write.
 
   - id: E-0.1.13.0.2
     dos:
       - Use a stable idempotency key with a unique database constraint, or make repeatable
         calls return one documented database result.
-      - Test the same operation two times with the same input or key.
+      - Test the same write two times with the same input or key.
       - Verify stored records after each call.
       - Mock external effects in repeated-write tests.
-      - Compare repeated-write claims with operation code, database constraints, and tests.
+      - Compare repeated-write claims with write code, database constraints, and tests.
     donts:
       - Do not create duplicate records on the second call.
       - Do not store a different undocumented result after the second call.
@@ -61,10 +61,6 @@ directives:
       - Name the starting and ending schema versions.
       - Name the migration version that changes the schema.
       - Document the application version that uses the resulting schema.
-      - Link to application migration guidance and the DBA procedure selected from the
-        DBA skill index.
-      - Follow Operations directive E-12.4 for release, deployment, rollback, and recovery
-        actions.
       - Compare each schema claim with migration files, schema definitions, application
         version metadata, and linked procedures.
     donts:

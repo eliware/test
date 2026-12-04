@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import { expect, jest, test } from "@jest/globals";
 import wireChildOutput from "../../../../src/validation/shared/process/wire-child-output.mjs";
-test("forwards stdout and stderr to their owning handlers and flushes them", () => {
+test("forwards stdout and stderr to their assigned handlers and flushes them", () => {
   const child = {
     stdout: new EventEmitter(),
     stderr: new EventEmitter(),

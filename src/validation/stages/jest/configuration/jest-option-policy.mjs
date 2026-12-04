@@ -1,4 +1,4 @@
-const wrapperOwnedOptions = [
+const wrapperReservedOptions = [
   "collectCoverage",
   "coverage",
   "coverageDirectory",
@@ -18,15 +18,15 @@ const wrapperOwnedOptions = [
   "cache",
   "cacheDirectory",
 ];
-const wrapperOwnedOptionAliases = new Set(
-  wrapperOwnedOptions.flatMap((option) => {
+const wrapperReservedOptionAliases = new Set(
+  wrapperReservedOptions.flatMap((option) => {
     const kebab = option.replace(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
     return [option, `--${option}`, `--${kebab}`, `--no-${option}`, `--no-${kebab}`];
   }),
 );
-wrapperOwnedOptionAliases.add("-c");
+wrapperReservedOptionAliases.add("-c");
 export default function validateJestOptionPolicy(args) {
   for (const argument of args)
-    if (typeof argument === "string" && wrapperOwnedOptionAliases.has(argument.split("=", 1)[0]))
+    if (typeof argument === "string" && wrapperReservedOptionAliases.has(argument.split("=", 1)[0]))
       throw new Error(`Jest option ${argument.split("=", 1)[0]} is controlled by eliware-test.`);
 }

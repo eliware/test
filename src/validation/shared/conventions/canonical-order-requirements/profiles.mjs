@@ -13,3 +13,6 @@ export const canonicalProfileOrder = [
   "ghcr-published",
   "private",
 ];
+export const canonicalAgentProfileOrder = canonicalProfileOrder.filter(
+  (profile) => profile !== "npm-published",
+);

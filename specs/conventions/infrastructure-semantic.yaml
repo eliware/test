@@ -3,16 +3,14 @@ description: Lists semantic rules for Eliware infrastructure repositories.
 directives:
   - id: E-0.1.9.0.0
     dos:
-      - Define each managed target, environment, owner, target configuration, and
+      - Define each managed target, environment, target configuration, and
         deployment input from maintained configuration and schemas.
       - If the document has target and environment fields, use indexed sections for each field.
       - Define repository-specific paths, schemas, validation, and platform boundaries in
         indexed specifications.
-      - Link to maintained workspace skills for change control, rollback, secret handling,
-        and ownership.
+      - Document secret handling in maintained specifications.
       - Use a SHA-256 digest for each production Kubernetes image identifier.
-      - Keep the committed target configuration canonical in its owning repository.
-      - Link from README.md to canonical operational procedures in the owning workspace.
+      - Keep target configuration canonical in committed repository files.
       - Compare target and platform claims with maintained configuration, schemas,
         validation code, workflows, and linked procedures.
     donts:
@@ -20,4 +18,3 @@ directives:
         one shared target.
       - Do not use a general rule to prove platform-specific behavior.
       - Do not confuse committed inputs with current platform status.
-      - Do not duplicate canonical operational procedures in the repository.

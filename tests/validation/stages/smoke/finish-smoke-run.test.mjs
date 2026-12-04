@@ -11,7 +11,7 @@ const finishSmokeRun = (
 const base = {
   outcome: "Smoke passed.",
   state: {
-    storage: "backup",
+    storage: "snapshot",
   },
   assertTargetIdentity: async () => {},
   restoreState: async () => {},
@@ -45,8 +45,8 @@ test("restores prior state and appends cleanup diagnostics", async () => {
     },
   );
 });
-test("preserves the backup when identity verification prevents restoration", async () => {
-  const cleanup = jest.fn().mockResolvedValue("Backup retained.");
+test("preserves the snapshot when identity verification prevents restoration", async () => {
+  const cleanup = jest.fn().mockResolvedValue("Snapshot retained.");
   const result = await finishSmokeRun({
     ...base,
     assertTargetIdentity: async () => {

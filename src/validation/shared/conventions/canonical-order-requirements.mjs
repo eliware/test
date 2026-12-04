@@ -1,4 +1,4 @@
-import { canonicalProfileOrder } from "./canonical-order-requirements/profiles.mjs";
+import { canonicalAgentProfileOrder } from "./canonical-order-requirements/profiles.mjs";
 import { readmeSectionsRequirements } from "./canonical-order-requirements/readme-sections.mjs";
 export const canonicalOrderRequirements = {
   "agents-sections.yaml": {
@@ -8,7 +8,7 @@ export const canonicalOrderRequirements = {
       profileHeadings: "text-map",
     },
     maps: {
-      profileHeadings: canonicalProfileOrder,
+      profileHeadings: canonicalAgentProfileOrder,
     },
   },
   "ci-workflow.yaml": {

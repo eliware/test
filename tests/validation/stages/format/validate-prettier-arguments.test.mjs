@@ -21,15 +21,17 @@ test.each([
   "--wr=true",
   "--conf=custom.json",
   "--pars=babel",
-])("rejects wrapper-owned or abbreviated option %s", (argument) => {
+])("rejects wrapper-reserved or abbreviated option %s", (argument) => {
   expect(validatePrettierArguments([argument])).toContain(argument);
 });
 test("allows harmless forwarded options and rejects path operands that can narrow coverage", () => {
   expect(validatePrettierArguments(["--log-level=debug"])).toBeNull();
   expect(validatePrettierArguments(["-z"])).toBeNull();
-  expect(validatePrettierArguments(["src/example.mjs"])).toContain("wrapper-owned file coverage");
+  expect(validatePrettierArguments(["src/example.mjs"])).toContain(
+    "wrapper-reserved file coverage",
+  );
   expect(validatePrettierArguments(["--", "src/example.mjs"])).toContain(
-    "wrapper-owned file coverage",
+    "wrapper-reserved file coverage",
   );
 });
 test("rejects malformed argument collections", () => {

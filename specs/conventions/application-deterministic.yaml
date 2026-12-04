@@ -4,7 +4,7 @@ directives:
   - id: E-0.1.4.1.0
     dos:
       - Add an Application section to AGENTS.md.
-      - Add Configuration and Operations sections to README.md.
+      - Add a Configuration section to README.md.
       - When examples/ contains maintained .mjs or .js files, maintain examples/README.md
         linking each JavaScript example.
       - Exclude generated output directories from index discovery.
@@ -14,8 +14,7 @@ directives:
       - Pass one or more test paths to npm test for focused testing.
       - Show valid npm test commands for one test file and multiple test files.
       - Tell developers to prevent repeated full-suite runs during development.
-      - Require the full npm test suite for final validation before a commit, milestone,
-        or release.
+      - Require the full npm test suite for final validation before a commit.
     donts:
       - Do not require examples/ solely because application is selected.
       - Do not omit maintained JavaScript examples from examples/README.md.
@@ -85,7 +84,7 @@ directives:
     dos:
       - Run required Jest tests through eliware-test with the exact configuration shown.
       - Apply test-tool allowances from specs/directives.yaml only to @eliware/test.
-      - Use mocked file-system operations in each test suite.
+      - Use mocked file-system calls in each test suite.
       - Mock file-handle write methods or inject mocked file handles.
       - Allow network requests to localhost only.
       - Use fake timers or injected fixed clocks.

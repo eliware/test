@@ -18,10 +18,7 @@ function createReadme(headings) {
   ].join("\n");
 }
 test("requires all selected sections in canonical order", () => {
-  const reordered = valid.replace(
-    "## Configuration\n## Operations",
-    "## Operations\n## Configuration",
-  );
+  const reordered = valid.replace("## Configuration\n## Support", "## Support\n## Configuration");
   expect(validateReadmeCompositionOrder(reordered, expected)).toContain("complete order");
   expect(
     validateReadmeCompositionOrder(valid.replace("## Configuration\n", ""), expected),

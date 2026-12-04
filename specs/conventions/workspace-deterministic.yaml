@@ -4,7 +4,7 @@ directives:
   - id: E-0.1.2.1.0
     dos:
       - Add a Workspace section to AGENTS.md.
-      - Add Skills, Communication, and Recovery sections to README.md.
+      - Add Skills and Communication sections to README.md.
       - Store each task skill in skills/<skill-name>/SKILL.md.
       - Match each skill folder name to its frontmatter name.
       - Require Markdown instructions after each skill's frontmatter.

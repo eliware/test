@@ -23,11 +23,11 @@ test("coordinates a snapshot of all requested target paths", async () => {
     ["eliware-test"],
     missingFs(),
     process.platform,
-    "C:/smoke/backup",
+    "C:/smoke/snapshot",
   );
   expect(state.entries).toHaveLength(8);
   expect(state.entries.every(({ type }) => type === "missing")).toBe(true);
-  expect(state.storage).toBe("C:/smoke/backup");
+  expect(state.storage).toBe("C:/smoke/snapshot");
   expect(state.targetRoot).toBe("C:/consumer");
   expect(state.packageName).toBe("@eliware/test");
 });
@@ -39,14 +39,14 @@ test("uses default file system dependencies when a local storage path is supplie
       undefined,
       undefined,
       undefined,
-      "C:/smoke/backup",
+      "C:/smoke/snapshot",
     ),
   ).resolves.toMatchObject({
-    storage: "C:/smoke/backup",
+    storage: "C:/smoke/snapshot",
     entries: expect.any(Array),
   });
 });
-test("requires backup storage inside the smoke workspace", async () => {
+test("requires snapshot storage inside the smoke workspace", async () => {
   await expect(
     captureSmokeTargetState("C:/consumer", "@eliware/test", [], missingFs()),
   ).rejects.toThrow("Smoke state storage must be inside the smoke workspace.");
@@ -66,10 +66,10 @@ test("cleans failed snapshots and returns the original filesystem error", async 
       [],
       fs,
       process.platform,
-      "C:/smoke/backup",
+      "C:/smoke/snapshot",
     ),
   ).rejects.toThrow("read denied");
-  expect(fs.rm).toHaveBeenCalledWith("C:/smoke/backup", {
+  expect(fs.rm).toHaveBeenCalledWith("C:/smoke/snapshot", {
     recursive: true,
     force: true,
   });
@@ -98,11 +98,11 @@ test("rechecks package parents before each snapshot path", async () => {
       [],
       fs,
       process.platform,
-      "C:/smoke/backup",
+      "C:/smoke/snapshot",
     ),
   ).rejects.toThrow("Cannot safely use a smoke package path through a link");
 });
-test("reports backup location when failed snapshot cleanup also fails", async () => {
+test("reports snapshot location when failed snapshot cleanup also fails", async () => {
   const failed = {
     ...missingFs(),
     lstat: async () => ({
@@ -125,13 +125,13 @@ test("reports backup location when failed snapshot cleanup also fails", async ()
       [],
       failed,
       process.platform,
-      "C:/smoke/backup",
+      "C:/smoke/snapshot",
     );
   } catch (error) {
     failure = error;
   }
   expect(failure.message).toMatch(
-    /copy denied.*Temporary backup may remain at (.+): cleanup denied/u,
+    /copy denied.*Temporary snapshot may remain at (.+): cleanup denied/u,
   );
-  expect(failure.message).toContain("C:/smoke/backup");
+  expect(failure.message).toContain("C:/smoke/snapshot");
 });

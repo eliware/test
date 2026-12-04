@@ -1,7 +1,7 @@
 # Validation
 
 Eliware Test runs deterministic checks for the selected profiles.
-It does not publish, deploy, release, or change external systems.
+It does not change external systems.
 It does not run semantic reviews.
 
 ## Aggregate validation
@@ -192,6 +192,6 @@ Index each maintained Markdown file in `docs/`, except the index itself.
 Keep `RELEASE_NOTES.md` and link it from the root README `Usage` section.
 Read the General convention files for release-note format and content rules.
 
-Eliware Test runs validation only. It does not change a release or deployment system.
+Eliware Test runs validation only. It does not change external systems.
 
 [Return to documentation](README.md).

@@ -10,12 +10,11 @@ export default async function validateProfileDocumentation(
   const agentsOrder = readOrder("agents-sections.yaml");
   const readmeOrder = readOrder("readme-sections.yaml");
   const errors = [];
-  const agentsError = await validateHeading(
-    inventory,
-    "AGENTS.md",
-    agentsOrder.profileHeadings[profile],
-  );
-  if (agentsError) errors.push(agentsError);
+  const profileHeading = agentsOrder.profileHeadings[profile];
+  if (profileHeading) {
+    const agentsError = await validateHeading(inventory, "AGENTS.md", profileHeading);
+    if (agentsError) errors.push(agentsError);
+  }
   errors.push(...(await validateProfileTestGuidance(profile, inventory)));
   const sections = readmeOrder.profileSections[profile] ?? [];
   if (sections.length) {

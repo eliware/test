@@ -127,7 +127,7 @@ test("rejects forwarded formatter options that can change mode, config, or file 
         runFormatter,
         toolArgs,
       }),
-    ).resolves.toContain("conflicts with wrapper-owned");
+    ).resolves.toContain("conflicts with wrapper-reserved");
   }
   expect(runFormatter).not.toHaveBeenCalled();
 });

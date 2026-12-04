@@ -24,17 +24,17 @@ export default function createBundledCheckManifest(checks) {
       parentRuleId = null,
       enforcementMode = "deterministic",
       modulePath,
-      ownerProfile,
+      declaringProfile,
       requiredProfiles,
     }) => ({
       ruleId,
       parentRuleId,
       enforcementMode,
       modulePath,
-      ...(ownerProfile === undefined
+      ...(declaringProfile === undefined
         ? {}
         : {
-            ownerProfile,
+            declaringProfile,
           }),
       ...(requiredProfiles === undefined
         ? {}

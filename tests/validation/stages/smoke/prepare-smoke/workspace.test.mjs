@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
 import { join } from "node:path";
 import prepareSmokeWorkspace from "../../../../../src/validation/stages/smoke/prepare-smoke/workspace.mjs";
-test("creates pack and backup folders around the recovery snapshot", async () => {
+test("creates pack and snapshot folders around the recovery snapshot", async () => {
   const order = [];
   const createTempWorkspace = jest.fn(async () => {
     order.push("temp");
@@ -10,8 +10,8 @@ test("creates pack and backup folders around the recovery snapshot", async () =>
       identity: "temp-identity",
     };
   });
-  const prepareState = jest.fn(async ({ backupDirectory }) => {
-    order.push(`state:${backupDirectory}`);
+  const prepareState = jest.fn(async ({ snapshotDirectory }) => {
+    order.push(`state:${snapshotDirectory}`);
     return {
       storage: "snapshot",
     };
@@ -40,12 +40,12 @@ test("creates pack and backup folders around the recovery snapshot", async () =>
   });
   expect(order).toEqual([
     "temp",
-    `state:${join("smoke-root", "backup")}`,
+    `state:${join("smoke-root", "snapshot")}`,
     `directory:${join("smoke-root", "pack")}`,
   ]);
   expect(prepareState).toHaveBeenCalledWith({
     targetRoot: "consumer",
-    backupDirectory: join("smoke-root", "backup"),
+    snapshotDirectory: join("smoke-root", "snapshot"),
     createDirectory,
   });
 });

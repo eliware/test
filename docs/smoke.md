@@ -24,28 +24,14 @@ It does not save a dependency or rewrite the lockfile.
 It verifies the installed package name and version.
 It then runs the consumer's `npm test` command.
 
-It creates a temporary pack and backup folder in the Eliware Test checkout.
-It removes that folder after a restore when its identity is unchanged.
-It retains recovery data when it cannot restore the target.
-It leaves the temporary folder untouched when it cannot verify its identity.
-
-## Restore target files
-
-Smoke saves the package files that it will replace.
-It restores the package manifest, lockfiles, installed Eliware Test package, and local executable shims.
-It does not restore other files that consumer tests create.
-On Windows, it creates junctions from captured directory links.
-It rejects captured file links before it changes files.
-It does not change system-wide links or junctions.
-
-If restore fails, the command reports the backup path.
-Use that path to restore the saved files.
-Do not delete the backup until you confirm recovery.
+It creates temporary working files in the Eliware Test checkout.
+It removes those files after smoke completes when their identity is unchanged.
+It leaves them untouched when it cannot verify their identity.
 
 ## Read smoke results
 
 The command prints `Smoke passed` when the package install and consumer test succeed.
 It prints `Tarball consumer smoke failed` when a step fails.
-Smoke success does not publish the package or authorize publication.
+Smoke success means that the consumer test passed.
 
 [Return to documentation](README.md).
