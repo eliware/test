@@ -14,13 +14,10 @@ Install the package with a development dependency in the consumer repository:
 npm install --save-dev @eliware/test
 ```
 
-Install the locked dependencies after you add the package:
+This command updates `package.json` and `package-lock.json` and installs Eliware Test.
+Commit both files with the change.
 
-```text
-npm install
-```
-
-Use `npm ci` in CI when the repository has a lockfile.
+Use `npm ci` in CI to install the locked dependencies.
 Run `npm test` in CI to start aggregate validation.
 Aggregate validation includes lint and format checks.
 Do not add separate CI steps for those checks.
