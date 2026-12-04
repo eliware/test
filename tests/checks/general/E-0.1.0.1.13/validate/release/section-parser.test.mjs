@@ -4,7 +4,7 @@ test("parses entries, sections, and section content", () => {
   expect(
     parseReleaseNoteSections([
       "# Release Notes",
-      "## 15.1.0",
+      "## 14.1.0",
       "### Added",
       "A new feature.",
       "### Fixed",
@@ -13,7 +13,7 @@ test("parses entries, sections, and section content", () => {
   ).toEqual({
     entries: [
       {
-        heading: "## 15.1.0",
+        heading: "## 14.1.0",
         sections: [
           {
             heading: "### Added",

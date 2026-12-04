@@ -1,5 +1,12 @@
 # Release Notes
 
+## 17.0.0 — 2026-12-03
+
+### Changed
+
+- Set the package version to 17.0.0 and all YAML specification versions to 17.0.
+- Update @babel/parser to 8.1.5, minimatch to 11.0.10, and Prettier to 3.10.2.
+
 ## 16.0.0 — 2026-11-30
 
 ### Breaking changes

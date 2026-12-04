@@ -4,7 +4,7 @@ test("returns release headings and skips headings inside Markdown code", () => {
   const content = [
     "# Release Notes",
     "",
-    "## 15.1.0 — 2026-10-31",
+    "## 14.1.0 — 2026-10-31",
     "",
     "```md",
     "## 0.0.0 — example",
@@ -14,12 +14,12 @@ test("returns release headings and skips headings inside Markdown code", () => {
     "## 14.0.0 — 2026-10-20",
   ].join("\n");
   expect(releaseEntryHeadings(content)).toEqual([
-    "## 15.1.0 — 2026-10-31",
+    "## 14.1.0 — 2026-10-31",
     "## 14.0.0 — 2026-10-20",
   ]);
 });
 test("ignores a leading UTF-8 byte-order mark", () => {
-  expect(releaseEntryHeadings("\uFEFF# Release Notes\n\n## 15.1.0 — 2026-10-31")).toEqual([
-    "## 15.1.0 — 2026-10-31",
+  expect(releaseEntryHeadings("\uFEFF# Release Notes\n\n## 14.1.0 — 2026-10-31")).toEqual([
+    "## 14.1.0 — 2026-10-31",
   ]);
 });

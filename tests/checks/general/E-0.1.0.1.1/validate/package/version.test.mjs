@@ -10,7 +10,7 @@ test("accepts the current numeric package version", () => {
     }),
   ).toEqual([]);
 });
-test.each([undefined, "15.1", "15.1.01", "14.0.0", "15.1.0-beta"])(
+test.each([undefined, "14.1", "14.1.01", "13.0.0", "14.1.0-beta"])(
   "rejects invalid package version %s",
   (version) => {
     expect(
