@@ -30,6 +30,17 @@ test("streams output while Jest runs and redacts secrets after close", () => {
   });
   expect(files.get("coverage/jest.log")).toBe("[REDACTED]warning");
 });
+test("reports secret redaction when the secret appears only in stderr", () => {
+  const { files, log } = makeLog();
+  log.start();
+  log.append("stderr", "private-token");
+  expect(log.finish(["private-token"])).toEqual({
+    redacted: true,
+    redactionKinds: ["environment secret"],
+    writeError: false,
+  });
+  expect(files.get("coverage/jest.log")).toBe("[REDACTED]");
+});
 test("removes harness progress records from the final natural Jest log", () => {
   const { files, log } = makeLog();
   log.start();

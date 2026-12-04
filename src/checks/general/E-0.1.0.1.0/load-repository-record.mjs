@@ -48,7 +48,9 @@ export default async function loadRepositoryRecord(root, packageJson, { run = ex
 }
 
 function isUnavailableConnection(stderr) {
-  return /\bERROR\s+200[23]\b/u.test(stderr);
+  return /^ERROR\s+200[23]\s+\([^)]+\):\s+(?:can't|cannot) connect to (?:local )?mysql server\b/imu.test(
+    stderr,
+  );
 }
 
 function isRepositoryRecord(record) {

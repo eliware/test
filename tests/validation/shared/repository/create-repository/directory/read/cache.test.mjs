@@ -38,6 +38,38 @@ test("refreshes a directory listing when its on-disk version changes", async () 
   expect(read.getTrackedDirectories()).toEqual([join(root, "src")]);
   expect(readDirectory).toHaveBeenCalledTimes(2);
 });
+test("refreshes the listing when metadata stays unchanged", async () => {
+  const stat = jest.fn(async () => metadata(1n));
+  const readDirectory = jest.fn().mockResolvedValueOnce(["old"]).mockResolvedValueOnce(["new"]);
+  const read = createRepositoryDirectoryReadCache(root, readDirectory, stat, "linux");
+  await expect(read("src")).resolves.toEqual(["old"]);
+  await expect(read("src", true)).resolves.toEqual(["new"]);
+  expect(read.getRevision()).toBe(1);
+  expect(readDirectory).toHaveBeenCalledTimes(2);
+});
+test("keeps the revision when a forced listing has the same entry types", async () => {
+  const entry = {
+    name: "stable.mjs",
+    isFile: () => true,
+  };
+  const stat = jest.fn(async () => metadata(1n));
+  const readDirectory = jest.fn().mockResolvedValueOnce([entry]).mockResolvedValueOnce([entry]);
+  const read = createRepositoryDirectoryReadCache(root, readDirectory, stat, "linux");
+  await read("src");
+  await expect(read("src", true)).resolves.toEqual([entry]);
+  expect(read.getRevision()).toBe(0);
+});
+test("detects a changed directory entry count with unchanged metadata", async () => {
+  const stat = jest.fn(async () => metadata(1n));
+  const readDirectory = jest
+    .fn()
+    .mockResolvedValueOnce(["old"])
+    .mockResolvedValueOnce(["new", "extra"]);
+  const read = createRepositoryDirectoryReadCache(root, readDirectory, stat, "linux");
+  await read("src");
+  await expect(read("src", true)).resolves.toEqual(["new", "extra"]);
+  expect(read.getRevision()).toBe(1);
+});
 test("uses one stat call to validate an unchanged cached listing", async () => {
   const stat = jest.fn(async () => metadata(1n));
   const readDirectory = jest.fn().mockResolvedValue([]);

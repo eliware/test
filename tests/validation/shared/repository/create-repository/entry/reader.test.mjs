@@ -40,7 +40,7 @@ test("reuses full entries while directory versions stay unchanged", async () => 
   expect(reader.entries()).toBe(refresh);
   await expect(refresh).resolves.toBe(initial);
   expect(findEntries).toHaveBeenCalledTimes(1);
-  expect(readDirectoryCached).toHaveBeenCalledWith("/repo");
+  expect(readDirectoryCached).toHaveBeenCalledWith("/repo", true);
 });
 test("rediscovers when directory versions change", async () => {
   const { reader, findEntries, replaceRecords } = createReaderState();

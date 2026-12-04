@@ -27,6 +27,15 @@ test("rejects child-process imports with and without the node prefix", () => {
     "must mock effect module node:child_process or inject its dependency.",
   ]);
 });
+test("rejects unmocked effect modules re-exported from the test module", () => {
+  const ast = parse('export * from "node:fs"; export { request } from "undici";', {
+    sourceType: "module",
+  });
+  expect(findEffectModuleViolations(ast)).toEqual([
+    "must mock effect module node:fs or inject its dependency.",
+    "must mock effect module undici or inject its dependency.",
+  ]);
+});
 test("accepts explicit Jest mocks for imported effect modules", () => {
   const ast = parse(
     'jest["unstable_mockModule"]("node:fs", () => ({})); const fs = await import("node:fs");',

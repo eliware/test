@@ -56,6 +56,12 @@ export default function createRepositoryDirectoryReadCache(
             if (attempt === 0) continue;
             throw new Error(`Directory changed while reading repository entries: ${key}.`);
           }
+          if (previous && !hasDirectoryEntriesChanged(previous.entries, entries)) {
+            current.version = afterReadVersion;
+            current.entries = entries;
+            current.pending = false;
+            return current.entries;
+          }
           if (previous) revision += 1;
           current.version = afterReadVersion;
           current.entries = entries;
@@ -77,4 +83,32 @@ export default function createRepositoryDirectoryReadCache(
     if (reads.delete(inventoryPath(root, directoryPath))) revision += 1;
   };
   return readDirectoryCached;
+}
+
+function hasDirectoryEntriesChanged(previous, current) {
+  if (!previous || previous.length !== current.length) return true;
+  for (let index = 0; index < previous.length; index += 1) {
+    if (getDirectoryEntrySignature(previous[index]) !== getDirectoryEntrySignature(current[index]))
+      return true;
+  }
+  return false;
+}
+
+function getDirectoryEntrySignature(entry) {
+  if (typeof entry === "string") return entry;
+  const typeMethods = [
+    "isFile",
+    "isDirectory",
+    "isSymbolicLink",
+    "isBlockDevice",
+    "isCharacterDevice",
+    "isFIFO",
+    "isSocket",
+  ];
+  return JSON.stringify([
+    entry?.name,
+    ...typeMethods.map((method) =>
+      typeof entry?.[method] === "function" ? entry[method]() : null,
+    ),
+  ]);
 }

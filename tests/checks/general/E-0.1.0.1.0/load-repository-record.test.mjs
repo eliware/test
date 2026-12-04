@@ -85,6 +85,17 @@ test("reports query and authentication failures", async () => {
     error: "SQL repository lookup failed: spawn denied",
   });
 });
+test("does not skip database failures that only mention a connection error number", async () => {
+  execute.mockResolvedValue({
+    code: 1,
+    stdout: "",
+    stderr: "ERROR 2003 (HY000): invalid response from the connected server",
+  });
+  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toMatchObject({
+    available: true,
+    error: expect.stringContaining("SQL repository lookup failed with exit code 1"),
+  });
+});
 test("rejects malformed SQL output", async () => {
   execute.mockResolvedValue({ code: 0, stdout: "not JSON", stderr: "" });
   await expect(loadRepositoryRecord("repo", packageJson)).resolves.toMatchObject({

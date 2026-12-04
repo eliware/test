@@ -9,7 +9,7 @@ export default async function refreshRepositoryEntries({
   const directoriesExist = await Promise.all(
     readDirectoryCached.getTrackedDirectories().map(async (directory) => {
       try {
-        await readDirectoryCached(directory);
+        await readDirectoryCached(directory, true);
         return true;
       } catch (error) {
         readDirectoryCached.forget?.(directory);
