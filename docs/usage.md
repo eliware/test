@@ -94,9 +94,12 @@ Use `*` to match in one path segment.
 Use `**` to match zero or more path segments.
 The same path rules apply to checks that read the Git index.
 
-When a matching repository entry exists, its ID, description, keywords, profiles, and exemptions must match the package metadata.
-The CLI reads repository-map YAML but does not validate it against an adjacent schema.
-The CLI checks package metadata if no map or matching repository entry exists.
+When the `mysql` CLI is available, the general check reads the preconfigured `repo_map` database.
+The check finds the SQL record by the full repository name derived from `package.json.name`.
+It checks that the record ID, description, keyword set, profile set, and exemptions match package metadata.
+The check skips SQL validation when the `mysql` CLI is unavailable or no SQL record exists.
+It reports a validation error when the client exists but the query or result fails.
+Repositories require no MySQL driver, database credentials, or database settings.
 
 Omit `paths` or use an empty array to skip the rule and its child checks.
 Use forward slashes in paths. Do not use absolute paths or dot navigation segments.

@@ -160,10 +160,17 @@ Read the profile rules for the full `specs/` layout.
 
 ## Package metadata and links
 
-The general check reads `../docs/repo-map.yaml` when that file exists.
-When it finds a matching entry, it compares the repository ID, description, keywords, profiles, and exemptions.
-The general check does not validate the repository map against an adjacent schema.
-Without a map, package metadata supplies the repository ID namespace.
+When the `mysql` CLI exists, the general check queries the preconfigured `repo_map` database.
+It finds a record by the full repository name derived from `package.json.name`.
+It checks the repository ID, description, keyword set, profile set, and exemptions against package metadata.
+
+The SQL ID is an integer. The check adds the `E-` prefix before comparing it with `package.json.eliware.id`.
+The check compares profile order separately through the canonical profile rules.
+When the CLI is unavailable or no record exists, package metadata remains sufficient for validation.
+
+When the CLI exists but a query fails or returns invalid data, the general check reports an error.
+The check uses the configured MySQL client connection. Consumer repositories require no database setup or driver.
+
 The CLI checks local README links and fragments without network access.
 It does not check if an external website responds.
 

@@ -40,11 +40,13 @@ directives:
           - Apply path matches to checks that read the Git index.
           - Give each rule only its own path exclusions.
           - Expose excluded paths to checks that read fixed paths directly.
-          - Read /eliware/docs/repo-map.yaml only when it exists and a convention needs it.
-          - Compare matching repository exemption lists with package exemption lists.
-          - Use an empty map list when the repository record omits exemptions.
-          - Use an empty package list when package metadata omits exemptions.
-          - Ignore object key order when comparing exemption records.
+          - Query the preconfigured repo_map database with the mysql CLI when the CLI exists.
+          - Skip SQL repository checks when the mysql CLI is unavailable.
+          - Match a SQL repository record to the package's full repository name.
+          - Compare SQL identity, description, keywords, profiles, and exemptions to metadata.
+          - Compare SQL keywords and profiles as unordered sets.
+          - Compare exemption lists without relying on database row order.
+          - Do not require a MySQL driver, credentials, or settings in consumer repositories.
         donts:
           - Do not infer profiles from repository contents or runtime behavior.
           - Do not run validation with invalid required settings.
@@ -54,8 +56,9 @@ directives:
           - Do not maintain generated directive copies or a second canonical check
             registry.
           - Do not let checks select profiles or apply exemptions.
-          - Do not require the optional repository map.
-          - Do not use invalid repository map data.
+          - Do not require SQL repository data when the mysql CLI is unavailable.
+          - Do not ignore SQL query failures when the mysql CLI is available.
+          - Do not use invalid SQL repository results.
 
       - id: E-0.0.1
         dos:

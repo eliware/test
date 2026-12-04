@@ -1,6 +1,6 @@
 import { beforeEach, expect, jest, test } from "@jest/globals";
 const validateProfileDocumentPairs = jest.fn();
-const validateRepositoryMap = jest.fn();
+const validateSqlRepositoryRecord = jest.fn();
 jest.unstable_mockModule(
   "../../../src/checks/general/E-0.1.0.1.0/validate/profile-document-pairs.mjs",
   () => ({
@@ -9,10 +9,10 @@ jest.unstable_mockModule(
   }),
 );
 jest.unstable_mockModule(
-  "../../../src/checks/general/E-0.1.0.1.0/validate/repository-map.mjs",
+  "../../../src/checks/general/E-0.1.0.1.0/validate/sql-repository-record.mjs",
   () => ({
-    validateRepositoryMap,
-    default: validateRepositoryMap,
+    validateSqlRepositoryRecord,
+    default: validateSqlRepositoryRecord,
   }),
 );
 const { ruleId } = await import("../../../src/checks/general/E-0.1.0.1.0.mjs"),
@@ -26,7 +26,7 @@ const packageJson = {
 };
 beforeEach(() => {
   validateProfileDocumentPairs.mockReset().mockResolvedValue([]);
-  validateRepositoryMap.mockReset().mockResolvedValue([]);
+  validateSqlRepositoryRecord.mockReset().mockResolvedValue([]);
 });
 test("passes when metadata and optional repository data are valid", async () => {
   await expect(
@@ -39,26 +39,26 @@ test("passes when metadata and optional repository data are valid", async () => 
     status: "pass",
     message: "",
   });
-  expect(validateRepositoryMap).toHaveBeenCalledWith("repo", packageJson);
+  expect(validateSqlRepositoryRecord).toHaveBeenCalledWith("repo", packageJson);
 });
 test("uses the current directory when context has no root", async () => {
   await run({
     packageJson,
   });
-  expect(validateRepositoryMap).toHaveBeenCalledWith(process.cwd(), packageJson);
+  expect(validateSqlRepositoryRecord).toHaveBeenCalledWith(process.cwd(), packageJson);
 });
 test("uses default context values when the rule receives no argument", async () => {
   await run();
-  expect(validateRepositoryMap).toHaveBeenCalledWith(process.cwd(), undefined);
+  expect(validateSqlRepositoryRecord).toHaveBeenCalledWith(process.cwd(), undefined);
 });
-test("reports invalid repository map data and comparison errors", async () => {
-  validateRepositoryMap.mockResolvedValue(["invalid map", "metadata mismatch"]);
+test("reports invalid SQL repository data and comparison errors", async () => {
+  validateSqlRepositoryRecord.mockResolvedValue(["invalid SQL result", "metadata mismatch"]);
   const result = await run({
     root: "repo",
     packageJson,
   });
   expect(result.status).toBe("fail");
-  expect(result.message).toContain("invalid map");
+  expect(result.message).toContain("invalid SQL result");
   expect(result.message).toContain("metadata mismatch");
 });
 test("reports invalid Eliware metadata", async () => {

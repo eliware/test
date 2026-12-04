@@ -12,6 +12,7 @@
 
 ### Changed
 
+- Replace the adjacent documentation YAML lookup with an optional SQL repository lookup through the preconfigured `mysql` CLI.
 - Set the package version to 17.0.0 and convention versions to 17.0.
 - Update `@babel/parser` to 8.1.5, `minimatch` to 11.0.10, and Prettier to 3.10.2.
 - Remove ownership and operations procedures from shared repository guidance.
@@ -50,7 +51,7 @@
 - Retry directory reads when a directory changes during a read.
 - Accept reference links to the specifications index and decode local link paths before checking repository containment.
 - Apply bounded YAML parsing when extracting prose.
-- Stop validating repository maps against an adjacent schema while preserving package-to-map comparisons.
+- Stop validating centralized repository records against an adjacent schema while preserving package comparisons.
 - Remove the exemption for withdrawn advisory GHSA-fc5q-39xc-vjpf.
 - Clarify YAML line-count exemption behavior and replace the withdrawn advisory in the waiver example.
 - Update deployment commands and remove NAS from the deployment targets.
@@ -78,7 +79,7 @@
 - Exclude development dependencies from npm audit and apply approved audit exemptions without warnings.
 - Report Jest summaries, process details, and the full log path after test failures.
 - Use a 4096 MB heap when `--detectOpenHandles` runs Jest in-band.
-- Include exemption lists, the repository map path, and its SHA-256 hash in mismatch diagnostics.
+- Include exemption lists and a source fingerprint in mismatch diagnostics.
 - Skip Git-ignored paths and `artifacts/` directories at every depth.
 - Require `.gitignore` to ignore local environment files while allowing `.env.example`.
 - Refactor validation internals into focused modules with mirrored tests.
@@ -293,7 +294,7 @@
 ### Added
 
 - Add smoke validation for a packed release candidate and an existing consumer.
-- Check package identity against the repository map when that map is available.
+- Check package identity against its centralized repository record when available.
 - Find tracked file and directory links from Git index mode `120000`.
 - Check package contents against exact profile-based allowlists.
 - Require npm 12. Install `npm@latest` in GitHub workflows.

@@ -4,16 +4,22 @@ directives:
   - id: E-0.1.0.1.0
     dos:
       - Set id to the assigned repository E-number.
-      - Allow ../docs/repo-map.yaml to be missing.
-      - When ../docs/repo-map.yaml lists this repository, match package.json eliware.id,
-        description, keywords, and applied profiles.
-      - Match package exemptions to repository map exemptions.
-      - Use an empty map list when the repository record omits exemptions.
+      - When the mysql CLI exists, query the preconfigured repo_map database for this
+        repository's full name.
+      - Skip SQL repository checks when the mysql CLI is unavailable.
+      - When the SQL record exists, match package.json eliware.id, description, keywords,
+        and applied profiles.
+      - Compare SQL keywords and profiles as unordered sets.
+      - Match package exemptions to SQL repository exemptions.
+      - Use an empty exemption list when the SQL record has no exemptions.
       - Use an empty package list when package metadata omits exemptions.
-      - Ignore object key order when exemption records match.
-      - Parse repository-map YAML without validating an adjacent schema.
-      - When no repository entry exists, validate package metadata through the general
-        package rules.
+      - Ignore exemption order and object key order when records match.
+      - Compare approval timestamps by their UTC instant.
+      - Compare exemption paths and advisory IDs as unordered sets.
+      - When no SQL record exists, validate package metadata through the general rules.
+      - Fail when the mysql CLI exists but the SQL query or its response is invalid.
+      - Use the configured mysql CLI connection without repository-specific credentials or
+        settings.
       - Give convention exemptions unique known check IDs, nonempty reasons, approver Eli,
         valid approvalTimestamp, and valid expiry or null.
       - Allow stage:audit exemptions with unique GitHub Advisory IDs and a valid expiry.
@@ -32,8 +38,8 @@ directives:
       - Do not add unknown eliware keys.
       - Do not accept expired or malformed exemptions.
       - Do not use AGENTS.md to supply exemption metadata.
-      - Do not require a repository entry in ../docs/repo-map.yaml.
-      - Do not validate repository maps against an adjacent schema.
+      - Do not require mysql or SQL access when the mysql CLI is unavailable.
+      - Do not add a MySQL driver, credentials, or database settings to consumer repositories.
 
   - id: E-0.1.0.1.1
     dos:
