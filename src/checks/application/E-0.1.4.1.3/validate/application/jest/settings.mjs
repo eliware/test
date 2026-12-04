@@ -1,5 +1,5 @@
-import validateJestSettings from "./settings.mjs";
-import validateJestCoverageThreshold from "./coverage-threshold.mjs";
+import validateJestSettings from "../../jest/settings.mjs";
+import validateJestCoverageThreshold from "../../jest/coverage-threshold.mjs";
 export default function validateJestConfiguration(packageJson) {
   const jest = packageJson.jest;
   if (!jest || typeof jest !== "object" || Array.isArray(jest))

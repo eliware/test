@@ -1,65 +1,74 @@
 import { beforeEach, expect, jest, test } from "@jest/globals";
-import { join } from "node:path";
 import { packageJson } from "../../../../test-fixtures/helpers/smoke-package.mjs";
-const lstat = jest.fn();
-const readFile = jest.fn();
-const rm = jest.fn();
-jest.unstable_mockModule("node:fs/promises", () => ({
-  lstat,
-  readFile,
-  rm,
-}));
+const installSmokePackage = jest.fn();
+const validateInstalledSmokePackage = jest.fn();
+const runSmokeConsumerTest = jest.fn();
+jest.unstable_mockModule(
+  "../../../../src/validation/stages/smoke/install-smoke-candidate/package-install.mjs",
+  () => ({ default: installSmokePackage }),
+);
+jest.unstable_mockModule(
+  "../../../../src/validation/stages/smoke/install-smoke-candidate/installed-package.mjs",
+  () => ({ default: validateInstalledSmokePackage }),
+);
+jest.unstable_mockModule(
+  "../../../../src/validation/stages/smoke/install-smoke-candidate/consumer-test.mjs",
+  () => ({ default: runSmokeConsumerTest }),
+);
 const installSmokeCandidate = (
   await import("../../../../src/validation/stages/smoke/install-smoke-candidate.mjs")
 ).default;
-const targetRoot = "C:/consumer";
-const installedPackage = {
-  name: packageJson.name,
-  version: packageJson.version,
-  bin: packageJson.bin,
-};
-const directory = () => ({
-  isDirectory: () => true,
-  isSymbolicLink: () => false,
-});
-const options = (run, overrides = {}) => ({
-  targetRoot,
-  packageJson,
-  tarball: "candidate.tgz",
-  run,
-  command: "npm",
-  prefix: [],
-  env: {},
-  resolveModule: (specifier) => specifier,
-  ...overrides,
-});
+
+function options(overrides = {}) {
+  return {
+    targetRoot: "C:/consumer",
+    packageJson,
+    tarball: "candidate.tgz",
+    run: jest.fn(),
+    command: "npm",
+    prefix: [],
+    env: {},
+    resolveModule: (specifier) => specifier,
+    ...overrides,
+  };
+}
+
 beforeEach(() => {
-  lstat.mockReset().mockResolvedValue(directory());
-  readFile.mockReset().mockResolvedValue(JSON.stringify(installedPackage));
-  rm.mockReset().mockResolvedValue(undefined);
+  installSmokePackage.mockReset().mockResolvedValue(undefined);
+  validateInstalledSmokePackage.mockReset().mockResolvedValue(undefined);
+  runSmokeConsumerTest.mockReset().mockResolvedValue(undefined);
 });
-test("installs the tarball without changing a lockfile and validates the installed package", async () => {
-  const calls = [];
-  await installSmokeCandidate(
-    options(async (_command, args, runOptions) => {
-      calls.push({
-        args,
-        options: runOptions,
-      });
-      return {
-        code: 0,
-      };
-    }),
+
+test("checks target identity around install, validation, and consumer testing", async () => {
+  const order = [];
+  const assertTargetIdentity = jest.fn(async () => order.push("identity"));
+  installSmokePackage.mockImplementation(async () => order.push("install"));
+  validateInstalledSmokePackage.mockImplementation(async () => order.push("validate"));
+  runSmokeConsumerTest.mockImplementation(async () => order.push("consumer"));
+  await installSmokeCandidate(options({ assertTargetIdentity }));
+  expect(order).toEqual(["identity", "install", "identity", "validate", "consumer"]);
+  expect(installSmokePackage).toHaveBeenCalledWith(
+    expect.objectContaining({ assertTargetIdentity, targetRoot: "C:/consumer" }),
   );
-  expect(calls[0].args[0]).toBe("install");
-  expect(calls[0].args).toEqual(expect.arrayContaining(["--package-lock=false", "--no-save"]));
-  expect(calls[0].options.cwd).toBe(targetRoot);
-  expect(readFile).toHaveBeenCalledWith(
-    join(targetRoot, "node_modules", "@eliware", "test", "package.json"),
-    "utf8",
+  expect(runSmokeConsumerTest).toHaveBeenCalledWith(
+    expect.objectContaining({ assertTargetIdentity, targetRoot: "C:/consumer" }),
   );
-  expect(rm).toHaveBeenCalledWith(join(targetRoot, "node_modules", "@eliware", "test"), {
-    recursive: true,
-    force: true,
-  });
+});
+
+test("propagates install failures and stops later stages", async () => {
+  installSmokePackage.mockRejectedValue(new Error("install failed"));
+  await expect(installSmokeCandidate(options())).rejects.toThrow("install failed");
+  expect(validateInstalledSmokePackage).not.toHaveBeenCalled();
+  expect(runSmokeConsumerTest).not.toHaveBeenCalled();
+});
+
+test("propagates installed-package validation failures before consumer testing", async () => {
+  validateInstalledSmokePackage.mockRejectedValue(new Error("package invalid"));
+  await expect(installSmokeCandidate(options())).rejects.toThrow("package invalid");
+  expect(runSmokeConsumerTest).not.toHaveBeenCalled();
+});
+
+test("propagates consumer test failures", async () => {
+  runSmokeConsumerTest.mockRejectedValue(new Error("consumer test failed"));
+  await expect(installSmokeCandidate(options())).rejects.toThrow("consumer test failed");
 });

@@ -1,4 +1,4 @@
-import isActiveJestTestExpression from "../is/active-jest-test-expression.mjs";
+import isActiveJestTestExpression from "../../is/active-jest-test-expression.mjs";
 export default function findInvalidJestTestAliases(program, names) {
   const invalid = new Set();
   visit(program, (node) => {

@@ -1,16 +1,16 @@
-export default function validateStartCommand(packageJson, entrypoints) {
-  if (packageJson.scripts?.start === undefined) return null;
+export default function validateEntrypointStart(packageJson, targets) {
+  if (packageJson.scripts?.start === undefined) return [];
   const start = packageJson.scripts.start;
-  if (typeof start !== "string") return "package.json start must be a command string.";
+  if (typeof start !== "string") return ["package.json start must be a command string."];
   const tokens = start.match(/(?:"[^"]*"|'[^']*'|[^\s]+)/gu) ?? [];
   const normalized = tokens
     .map(removeOptionalQuotes)
     .filter((token) => token !== null)
     .map(canonicalToken);
-  const declared = entrypoints.filter((target) => typeof target === "string").map(canonicalToken);
+  const declared = targets.filter((target) => typeof target === "string").map(canonicalToken);
   return declared.some((target) => normalized.includes(target))
-    ? null
-    : "package.json start must contain a standalone token for a declared entrypoint.";
+    ? []
+    : ["package.json start must contain a standalone token for a declared entrypoint."];
 }
 function removeOptionalQuotes(token) {
   const first = token[0];

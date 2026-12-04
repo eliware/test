@@ -1,4 +1,4 @@
-import collectJestTestAliases from "./jest/aliases.mjs";
+import collectJestTestAliases from "./aliases.mjs";
 export default function collectExecutableJestTestAliases(program, names, blockedDescribes) {
   let changed = true;
   while (changed) changed = visit(program, names, blockedDescribes);

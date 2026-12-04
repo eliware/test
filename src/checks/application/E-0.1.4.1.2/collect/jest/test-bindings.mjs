@@ -1,7 +1,7 @@
-import findInvalidJestTestAliases from "../../find/invalid-jest-test-aliases.mjs";
+import removeInvalidJestTestAliases from "./remove-invalid-test-aliases.mjs";
 import collectModuleShadowedNames from "../module-shadowed-jest-names.mjs";
 import collectJestDescribeNames from "./describe-names.mjs";
-import collectExecutableJestTestAliases from "../executable-jest-test-aliases.mjs";
+import propagateJestTestAliases from "./propagate-test-aliases.mjs";
 import collectImportedJestTestBindings from "./import-bindings.mjs";
 export default function collectJestTestNames(program) {
   const names = {
@@ -13,7 +13,7 @@ export default function collectJestTestNames(program) {
   names.describes = collectJestDescribeNames(program);
   const moduleBindings = collectModuleShadowedNames(program, names);
   names.shadowedGlobals = moduleBindings.shadowedGlobals;
-  collectExecutableJestTestAliases(program, names, moduleBindings.describes);
-  for (const name of findInvalidJestTestAliases(program, names)) names.callbacks.delete(name);
+  propagateJestTestAliases(program, names, moduleBindings.describes);
+  for (const name of removeInvalidJestTestAliases(program, names)) names.callbacks.delete(name);
   return names;
 }

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import validateJestConfiguration from "../../../../../../src/checks/application/E-0.1.4.1.3/validate/jest/configuration.mjs";
+import validateJestConfiguration from "../../../../../../../src/checks/application/E-0.1.4.1.3/validate/application/jest/settings.mjs";
 test("requires Jest configuration and reports changed settings", () => {
   expect(validateJestConfiguration({})).toEqual(["package.json must define Jest configuration."]);
   const errors = validateJestConfiguration({

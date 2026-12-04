@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
 import { parse } from "@babel/parser";
-import collectExecutableJestTestAliases from "../../../../../src/checks/application/E-0.1.4.1.2/collect/executable-jest-test-aliases.mjs";
+import collectExecutableJestTestAliases from "../../../../../../src/checks/application/E-0.1.4.1.2/collect/jest/propagate-test-aliases.mjs";
 function collect(source, blockedDescribes = new Set()) {
   const program = parse(source, {
     sourceType: "module",
