@@ -1,4 +1,4 @@
-version: "17.0"
+version: "17.1"
 description: Defines order for YAML links and subdirectory indexes in specs README.md files.
 orders:
   directYamlFiles: filename-ascending

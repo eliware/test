@@ -1,4 +1,4 @@
-version: "17.0"
+version: "17.1"
 description: Defines package key order. Put type after version. Put unlisted keys after listed keys.
 orders:
   topLevelKeys:

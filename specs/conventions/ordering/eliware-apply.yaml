@@ -1,4 +1,4 @@
-version: "17.0"
+version: "17.1"
 description: Defines canonical order for package.json.eliware.apply.
 orders:
   profiles:

@@ -1,5 +1,12 @@
 # Release Notes
 
+## 17.1.0 — 2026-12-04
+
+### Changed
+
+- Set the package version to 17.1.0 and all specification versions to 17.1.
+- Refresh the `caniuse-lite` and `electron-to-chromium` lockfile resolutions.
+
 ## 17.0.0 — 2026-12-03
 
 ### Breaking changes
