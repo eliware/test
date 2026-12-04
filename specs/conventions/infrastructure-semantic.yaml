@@ -8,12 +8,11 @@ directives:
       - If the document has target and environment fields, use indexed sections for each field.
       - Define repository-specific paths, schemas, validation, and platform boundaries in
         indexed specifications.
-      - Link to Operations procedures or workspace skills for change control, rollback,
-        secret handling, and ownership.
+      - Link to maintained workspace skills for change control, rollback, secret handling,
+        and ownership.
       - Use a SHA-256 digest for each production Kubernetes image identifier.
       - Keep the committed target configuration canonical in its owning repository.
-      - Link from README.md to canonical operational procedures in Eliware Operations or
-        the owning workspace.
+      - Link from README.md to canonical operational procedures in the owning workspace.
       - Compare target and platform claims with maintained configuration, schemas,
         validation code, workflows, and linked procedures.
     donts:

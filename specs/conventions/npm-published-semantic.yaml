@@ -9,8 +9,8 @@ directives:
         documentation.
       - Include each environment variable declared by code or schemas in package examples.
       - Use placeholder values for each credential and private endpoint in examples.
-      - Describe release authorization from Operations procedures without granting publish
-        authority through repository instructions.
+      - Describe the release procedure in guidance maintained by the owning repository.
+      - Do not grant publish authority through repository instructions.
       - Compare consumer claims with package metadata, entrypoint code, tests, and workflow
         files.
     donts:

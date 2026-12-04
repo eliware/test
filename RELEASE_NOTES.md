@@ -6,6 +6,7 @@
 
 - Set the package version to 17.0.0 and all YAML specification versions to 17.0.
 - Update @babel/parser to 8.1.5, minimatch to 11.0.10, and Prettier to 3.10.2.
+- Remove stale Operations references from npm publication and infrastructure guidance.
 
 ## 16.0.0 — 2026-11-30
 
