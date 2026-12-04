@@ -127,6 +127,35 @@ test("suppresses output when the safety search fails or the bounded buffer fills
   });
   expect(suppress).toHaveBeenCalledTimes(2);
 });
+test("keeps each unsafe search within the remaining buffer capacity", () => {
+  const suppress = jest.fn();
+  let maximumPendingLength = 0;
+  const result = appendRedactedStreamText(
+    options({
+      text: "x".repeat(100),
+      pendingChunks: createPendingTextChunks(),
+      pendingLimit: 20,
+      bufferLimit: 4,
+      findSafeBoundary: {
+        appendText: (_text, pendingLength) => {
+          maximumPendingLength = Math.max(maximumPendingLength, pendingLength);
+          return {
+            boundary: 0,
+            matchEnds: [],
+            suppressed: false,
+          };
+        },
+      },
+      suppress,
+    }),
+  );
+  expect(result).toEqual({
+    output: "",
+    pending: "",
+  });
+  expect(maximumPendingLength).toBe(4);
+  expect(suppress).toHaveBeenCalledTimes(1);
+});
 test("keeps surrogate pairs intact while splitting input and emitted boundaries", () => {
   const text = "A😀B";
   const append = jest.fn((value) => value);

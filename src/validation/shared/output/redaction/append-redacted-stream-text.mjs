@@ -14,13 +14,13 @@ export default function appendRedactedStreamText({
   const output = [];
   for (let start = 0; start < text.length && canContinue();) {
     const pendingLength = pendingChunks ? pendingChunks.length : pending.length;
-    const capacity = bufferLimit - pendingLength;
-    if (capacity <= 0) return suppressStreamBuffer(pendingChunks, suppress);
-    let nextLength = Math.min(pendingLimit, capacity);
+    const remainingBufferCapacity = bufferLimit - pendingLength;
+    if (remainingBufferCapacity <= 0) return suppressStreamBuffer(pendingChunks, suppress);
+    let nextLength = Math.min(pendingLimit, remainingBufferCapacity);
     const nextTextEnd = start + nextLength;
     const nextText = text.slice(start, nextTextEnd);
     if (splitsSurrogatePair(nextText, text.charCodeAt(nextTextEnd))) {
-      if (nextLength < capacity) nextLength += 1;
+      if (nextLength < remainingBufferCapacity) nextLength += 1;
       else return suppressStreamBuffer(pendingChunks, suppress);
     }
     const safeNextText = text.slice(start, start + nextLength);
