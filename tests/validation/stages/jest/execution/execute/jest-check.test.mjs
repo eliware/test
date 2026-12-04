@@ -235,3 +235,20 @@ test("captures timeout diagnostics and launch errors", async () => {
     }),
   });
 });
+test("sanitizes the saved log when Jest throws after it starts", async () => {
+  runJest.mockImplementationOnce(async (_root, _args, _execute, options) => {
+    options.onStart();
+    throw new Error("spawn failed after output capture");
+  });
+  await expect(
+    executeJestCheck({
+      root: ".",
+      jestArgs: [],
+    }),
+  ).resolves.toEqual({
+    error: expect.objectContaining({
+      message: "spawn failed after output capture",
+    }),
+  });
+  expect(sanitizeJestLog).toHaveBeenCalledWith(join(".", "coverage", "jest.log"), undefined);
+});

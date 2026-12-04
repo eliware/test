@@ -51,6 +51,8 @@ export default async function executeJestCheck(context) {
       timeoutDiagnostic,
     };
   } catch (error) {
+    if (startedAt !== undefined)
+      await sanitizeJestLog(join(context.root, "coverage", "jest.log"), context.sanitizeLogFs);
     return {
       error,
     };

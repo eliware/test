@@ -13,6 +13,14 @@ test("accepts one default exported function and private helpers", async () => {
     validateSingleDefaultMethods(repo.files, repo.readText, {}, "repo"),
   ).resolves.toEqual([]);
 });
+test("does not count a private helper in a local multi-binding declaration", async () => {
+  const repo = inventory(
+    "const run = () => {}; const helper = () => {}; export { run as default };",
+  );
+  await expect(
+    validateSingleDefaultMethods(repo.files, repo.readText, {}, "repo"),
+  ).resolves.toEqual([]);
+});
 test("accepts an inline default arrow function", async () => {
   const repo = inventory("export default () => {};");
   await expect(

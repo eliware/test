@@ -13,6 +13,7 @@
 - Reject malformed validation reports and outdated dependency responses. Preserve deterministic smoke snapshots and complete child-command diagnostics.
 - Apply YAML line limits to maintained YAML files and document the supported timing command.
 - Refresh generated directory entries during each inspection and skip target restoration after smoke setup fails before state capture.
+- Sanitize the saved Jest log when process startup fails after output capture begins.
 
 ## 16.0.0 — 2026-11-30
 
