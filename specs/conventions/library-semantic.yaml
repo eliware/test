@@ -30,17 +30,39 @@ directives:
       - Remove superseded compatibility branches, aliases, and fallbacks.
       - Add a direct dependency for each lower-level package that provides a function the
         library uses.
+      - Except for `@eliware/common` itself, import shared utilities from
+        `@eliware/common` when library code uses them.
+      - When library code imports a `@eliware/common` export, add it as a direct dependency.
+      - Use shared redaction and structured logging utilities from `@eliware/common`.
+      - Use ESM-friendly, cross-platform path utilities from `@eliware/common`.
+      - When consumers accept Snowflake IDs, prefer them to UUIDs.
+      - Keep library APIs compatible with consumer application signal handling.
+      - When library resources require cleanup, expose a repeatable shutdown function.
+      - When a consumer application owns signal handling, let its handler call library shutdown.
       - Use functions from existing packages.
       - Import each function from the package that provides it.
       - Test outputs and side effects stated in public contracts.
       - Compare package exports, package metadata, maintained code, tests, and package
         scripts for these requirements.
     donts:
-      - Do not add `@eliware/common` as a dependency.
+      - Do not use the global errors handler in a library.
+      - Do not install process-wide signal handlers in a library.
+      - Do not add dependencies on separate `@eliware/log`, `@eliware/path`, or
+        `@eliware/redact` packages.
       - Do not use a shared function without a direct dependency on its package.
       - Do not add a function that an existing package provides.
       - Do not duplicate helper assertions or preserve obsolete contracts for convenience.
       - Do not hide production behavior through coverage exclusions.
     examples:
-      - '`@eliware/app`: `import { redactText } from "@eliware/common";`'
-      - '`@eliware/library`: `import { redactText } from "@eliware/redact";`'
+      - '`@eliware/library`: `import { redactText } from "@eliware/common/redact";`'
+      - '`@eliware/library`: `redactText(payload, { keys: ["token"] });`'
+      - '`@eliware/library`: `import { createLogger } from "@eliware/common/log";`'
+      - >-
+        `@eliware/library`:
+        `createLogger({ format: "json" }).info("Started", { component: "library" });`
+      - '`@eliware/library`: `import { path } from "@eliware/common/path";`'
+      - '`@eliware/library`: `path(import.meta.url, "../config.json");`'
+      - '`@eliware/library`: `import { snowflake } from "@eliware/common/snowflake";`'
+      - "`@eliware/library`: `const id = snowflake();`"
+      - '`@eliware/app`: `import { registerSignals } from "@eliware/common/signals";`'
+      - "`@eliware/app`: `registerSignals({ shutdownHook: library.shutdown });`"

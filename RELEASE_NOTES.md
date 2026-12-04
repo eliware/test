@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Require libraries and applications to use shared `@eliware/common` utilities and lifecycle handlers.
 - Set the package version to 17.1.0 and all specification versions to 17.1.
 - Refresh the `caniuse-lite` and `electron-to-chromium` lockfile resolutions.
 

@@ -35,9 +35,18 @@ directives:
       - Allow replacement dependencies.
       - Keep launchers simple.
       - Remove superseded compatibility branches, aliases, and fallbacks.
-      - When an application uses a shared function, add `@eliware/common`.
+      - When application code imports a shared export, add `@eliware/common` as a direct dependency.
       - Import logging, redaction, signal, error, path, and Snowflake utilities from
         `@eliware/common`.
+      - Use shared redaction, structured logging, path, and Snowflake utilities from
+        `@eliware/common`.
+      - When the runtime supports process signals, call `registerSignals` from
+        `@eliware/common/signals`.
+      - When the runtime supports process error events, call `registerHandlers` from
+        `@eliware/common/errors`.
+      - When signal handling requires cleanup, connect the signal shutdown callback to
+        repeatable application shutdown.
+      - When consumers accept Snowflake IDs, prefer them to UUIDs.
       - Use functions from `@eliware/common`.
       - Allow the `@eliware/test` repository to use direct dependencies on lower-level
         packages because it is the dependency root.
@@ -49,11 +58,21 @@ directives:
       - Do not omit tests for workflows listed in README.md, linked documents, or package
         metadata.
       - Do not duplicate helper assertions.
-      - Except for `@eliware/test`, do not add direct dependencies on `@eliware/log`,
+      - Except for `@eliware/test`, do not add direct dependencies on separate `@eliware/log`,
         `@eliware/redact`, `@eliware/path`, `@eliware/errors`, `@eliware/signals`, or
-        `@eliware/snowflake`.
+        `@eliware/snowflake` packages.
       - Do not require `@eliware/test` to depend on `@eliware/common`.
       - Do not preserve obsolete contracts or hide behavior through coverage exclusions.
     examples:
-      - '`@eliware/app`: `import { redactText } from "@eliware/common";`'
+      - '`@eliware/app`: `import { redactText } from "@eliware/common/redact";`'
+      - '`@eliware/app`: `import { createLogger } from "@eliware/common/log";`'
+      - '`@eliware/app`: `const log = createLogger({ format: "json" });`'
+      - '`@eliware/app`: `import { path } from "@eliware/common/path";`'
+      - '`@eliware/app`: `const config = path(import.meta.url, "../config.json");`'
+      - '`@eliware/app`: `import { snowflake } from "@eliware/common/snowflake";`'
+      - "`@eliware/app`: `const id = snowflake();`"
+      - '`@eliware/app`: `import { registerSignals } from "@eliware/common/signals";`'
+      - "`@eliware/app`: `registerSignals({ shutdownHook: shutdown });`"
+      - '`@eliware/app`: `import { registerHandlers } from "@eliware/common/errors";`'
+      - "`@eliware/app`: `registerHandlers();`"
       - "`@eliware/test` may use direct dependencies because it is the dependency root."
