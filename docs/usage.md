@@ -97,8 +97,8 @@ The same path rules apply to checks that read the Git index.
 When the `mysql` CLI is available, the general check reads the preconfigured `repo_map` database.
 The check finds the SQL record by the full repository name derived from `package.json.name`.
 It checks that the record ID, description, keyword set, profile set, and exemptions match package metadata.
-The check skips SQL validation when the `mysql` CLI is unavailable or no SQL record exists.
-It reports a validation error when the client exists but the query or result fails.
+The check skips SQL validation when the client or server is unavailable or no SQL record exists.
+It reports a validation error when the connection works but the query or result fails.
 Repositories require no MySQL driver, database credentials, or database settings.
 
 Omit `paths` or use an empty array to skip the rule and its child checks.

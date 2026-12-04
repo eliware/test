@@ -24,6 +24,8 @@ export default async function loadRepositoryRecord(root, packageJson, { run = ex
       error: `SQL repository lookup failed: ${error.message}`,
     };
   }
+  if (result.code !== 0 && isUnavailableConnection(result.stderr))
+    return { available: false, record: null, error: null };
   if (result.code !== 0)
     return {
       available: true,
@@ -43,6 +45,10 @@ export default async function loadRepositoryRecord(root, packageJson, { run = ex
       error: `SQL repository lookup returned invalid JSON: ${error.message}`,
     };
   }
+}
+
+function isUnavailableConnection(stderr) {
+  return /\bERROR\s+200[23]\b/u.test(stderr);
 }
 
 function isRepositoryRecord(record) {

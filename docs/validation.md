@@ -166,9 +166,9 @@ It checks the repository ID, description, keyword set, profile set, and exemptio
 
 The SQL ID is an integer. The check adds the `E-` prefix before comparing it with `package.json.eliware.id`.
 The check compares profile order separately through the canonical profile rules.
-When the CLI is unavailable or no record exists, package metadata remains sufficient for validation.
+When the client or server is unavailable, or no record exists, package metadata remains sufficient for validation.
 
-When the CLI exists but a query fails or returns invalid data, the general check reports an error.
+When the connection works but a query fails or returns invalid data, the general check reports an error.
 The check uses the configured MySQL client connection. Consumer repositories require no database setup or driver.
 
 The CLI checks local README links and fragments without network access.

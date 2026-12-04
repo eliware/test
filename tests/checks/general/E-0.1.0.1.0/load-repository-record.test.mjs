@@ -53,7 +53,27 @@ test("accepts a missing database record", async () => {
     error: null,
   });
 });
-test("reports database connection and query failures", async () => {
+test("skips SQL comparison when the database connection is unavailable", async () => {
+  execute.mockResolvedValue({
+    code: 1,
+    stdout: "",
+    stderr: "ERROR 2002 (HY000): Cannot connect to local MySQL server",
+  });
+  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toEqual({
+    available: false,
+    record: null,
+    error: null,
+  });
+  execute.mockResolvedValueOnce({
+    code: 1,
+    stdout: "",
+    stderr: "ERROR 2003 (HY000): Cannot connect to MySQL server",
+  });
+  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toMatchObject({
+    available: false,
+  });
+});
+test("reports query and authentication failures", async () => {
   execute.mockResolvedValue({ code: 1, stdout: "", stderr: "access denied" });
   await expect(loadRepositoryRecord("repo", packageJson)).resolves.toMatchObject({
     available: true,

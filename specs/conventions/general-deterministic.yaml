@@ -7,6 +7,7 @@ directives:
       - When the mysql CLI exists, query the preconfigured repo_map database for this
         repository's full name.
       - Skip SQL repository checks when the mysql CLI is unavailable.
+      - Skip SQL repository checks when the client cannot connect to a database server.
       - When the SQL record exists, match package.json eliware.id, description, keywords,
         and applied profiles.
       - Compare SQL keywords and profiles as unordered sets.
@@ -17,7 +18,7 @@ directives:
       - Compare approval timestamps by their UTC instant.
       - Compare exemption paths and advisory IDs as unordered sets.
       - When no SQL record exists, validate package metadata through the general rules.
-      - Fail when the mysql CLI exists but the SQL query or its response is invalid.
+      - Fail when a working SQL connection returns an invalid query result or response.
       - Use the configured mysql CLI connection without repository-specific credentials or
         settings.
       - Give convention exemptions unique known check IDs, nonempty reasons, approver Eli,

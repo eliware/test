@@ -42,6 +42,7 @@ directives:
           - Expose excluded paths to checks that read fixed paths directly.
           - Query the preconfigured repo_map database with the mysql CLI when the CLI exists.
           - Skip SQL repository checks when the mysql CLI is unavailable.
+          - Skip SQL repository checks when the client cannot connect to a database server.
           - Match a SQL repository record to the package's full repository name.
           - Compare SQL identity, description, keywords, profiles, and exemptions to metadata.
           - Compare SQL keywords and profiles as unordered sets.
@@ -57,7 +58,7 @@ directives:
             registry.
           - Do not let checks select profiles or apply exemptions.
           - Do not require SQL repository data when the mysql CLI is unavailable.
-          - Do not ignore SQL query failures when the mysql CLI is available.
+          - Do not ignore query failures after a SQL connection succeeds.
           - Do not use invalid SQL repository results.
 
       - id: E-0.0.1
