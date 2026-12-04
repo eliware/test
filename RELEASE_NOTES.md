@@ -209,7 +209,7 @@
 - Add a database profile with database access, backup, certification, and test requirements.
 - Add one profile-combination policy for profile prerequisites, exclusions, and publication limits.
 - Add exact and wildcard path exemptions for individual rules.
-- Add schema checks for exemption data and repository-map records.
+- Add schema checks for exemption and repository metadata records.
 - Add a shared language rule and a CSV dictionary for maintained reader-facing text.
 - Scan prose in Markdown, source, JSON, YAML, and supported plain-text files.
 - Report suggested word alternatives once and state that they are optional examples.
@@ -232,7 +232,7 @@
 - Run Jest in one process with open-handle checks and suite and startup time limits.
 - Put related source modules in nested folders and mirror each move in tests.
 - Use the root `webpack.config.mjs` model with one or more bundles and a shared build command.
-- Use repository-map data when available and package metadata when it is unavailable.
+- Prefer centralized repository metadata. Use package metadata when no record exists.
 - Apply path exemptions to only the named rule and matching repository paths.
 - Limit JavaScript language checks to comments, JSX text, and defined outputs for users.
 - Match consumer publication workflows against bundled files without requiring duplicate consumer specs.

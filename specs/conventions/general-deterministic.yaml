@@ -136,7 +136,6 @@ directives:
       - Use Links labels and targets from ordering/readme-sections.yaml.
       - Include npm in Links only when package.json.eliware.apply includes npm-published.
       - Keep the Links section to canonical links in order.
-      - Do not link to the private Eliware Docs repository.
     donts:
       - Do not include the title or Table of Contents in its own section list.
       - Do not add unlisted level-two sections.
