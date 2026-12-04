@@ -18,6 +18,9 @@ test("E-0.1.0.1.13 accepts valid notes and a README link", async () => {
       packageJson: {
         version: packageVersion,
       },
+      runGit: async (_command, args) => ({
+        stdout: args.includes("--is-shallow-repository") ? "false" : "",
+      }),
       repositoryInventory: inventory,
     }),
   ).resolves.toEqual({

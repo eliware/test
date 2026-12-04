@@ -17,7 +17,6 @@ export default async function validateReleaseTagVersions(
         .filter((version) => version && version !== packageVersion),
     ),
   ];
-  if (!historicalVersions.length) return [];
   const result = await readReleaseTags(root, runGit);
   if (result.error) return [result.error];
   return historicalVersions

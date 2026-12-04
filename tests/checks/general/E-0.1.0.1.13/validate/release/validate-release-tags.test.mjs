@@ -45,10 +45,12 @@ test("requires complete Git history", async () => {
   ).resolves.toEqual(["Full Git tag history is required for release-note validation."]);
   expect(runGit).toHaveBeenCalledTimes(1);
 });
-test("does not read tags when the only entry is the current package version", async () => {
-  const runGit = jest.fn();
+test("requires complete tag history with only the current package version listed", async () => {
+  const runGit = jest.fn(async (_command, args) => ({
+    stdout: args.includes("--is-shallow-repository") ? "true" : "",
+  }));
   await expect(
     validateReleaseTagVersions("repo", [entries[0]], packageVersion, runGit),
-  ).resolves.toEqual([]);
-  expect(runGit).not.toHaveBeenCalled();
+  ).resolves.toEqual(["Full Git tag history is required for release-note validation."]);
+  expect(runGit).toHaveBeenCalledTimes(1);
 });

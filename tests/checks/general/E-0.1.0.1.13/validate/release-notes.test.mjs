@@ -35,8 +35,10 @@ test("reports an unreadable README as a missing release notes link", async () =>
     }),
   ).resolves.toContain("README.md Usage must contain a link to RELEASE_NOTES.md.");
 });
-test("accepts the current release without querying historical tags", async () => {
-  const runGit = jest.fn();
+test("accepts the current release after verifying full Git tag history", async () => {
+  const runGit = jest.fn(async (_command, args) => ({
+    stdout: args.includes("--is-shallow-repository") ? "false" : "",
+  }));
   const repositoryInventory = {
     readText: async (path) =>
       path.endsWith("RELEASE_NOTES.md")
@@ -56,10 +58,12 @@ test("accepts the current release without querying historical tags", async () =>
       },
     ),
   ).resolves.toEqual([]);
-  expect(runGit).not.toHaveBeenCalled();
+  expect(runGit).toHaveBeenCalledTimes(2);
 });
-test("uses a context Git runner when the context provides one", async () => {
-  const runGit = jest.fn();
+test("uses a context Git runner to verify full tag history", async () => {
+  const runGit = jest.fn(async (_command, args) => ({
+    stdout: args.includes("--is-shallow-repository") ? "false" : "",
+  }));
   const repositoryInventory = {
     readText: async (path) =>
       path.endsWith("RELEASE_NOTES.md")
@@ -75,7 +79,7 @@ test("uses a context Git runner when the context provides one", async () => {
       runGit,
     }),
   ).resolves.toEqual([]);
-  expect(runGit).not.toHaveBeenCalled();
+  expect(runGit).toHaveBeenCalledTimes(2);
 });
 test("requires package metadata without a context", async () => {
   await expect(validateReleaseNotes()).resolves.toContain(
