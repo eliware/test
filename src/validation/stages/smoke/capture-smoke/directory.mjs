@@ -9,6 +9,7 @@ export default async function captureSmokeDirectory(path, storage, fs) {
   let byteCount = 0;
   await fs.cp(path, snapshot, {
     recursive: true,
+    dereference: false,
     verbatimSymlinks: true,
     filter: async (source) => {
       const info = await fs.lstat(source);

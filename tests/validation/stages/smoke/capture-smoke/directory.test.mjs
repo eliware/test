@@ -18,6 +18,7 @@ test("copies a directory into the supplied smoke snapshot storage", async () => 
   expect(result.snapshot.endsWith("-directory")).toBe(true);
   expect(fs.cp).toHaveBeenCalledWith("C:/consumer/package", result.snapshot, {
     recursive: true,
+    dereference: false,
     verbatimSymlinks: true,
     filter: expect.any(Function),
   });
