@@ -1,6 +1,6 @@
 import { readFile, readdir, stat as statPath } from "node:fs/promises";
-import { posix, win32 } from "node:path";
 import findRepositoryEntries from "../find-repository-files.mjs";
+import resolveRepositoryRoot from "./resolve-root.mjs";
 import createRepositoryDiscovery from "./inventory/discovery.mjs";
 import createRepositoryInventoryCapabilities from "./inventory/capabilities.mjs";
 import createRepositoryContentCache from "./inventory/content.mjs";
@@ -9,13 +9,7 @@ export default function createRepositoryInventory(
   options = {},
   currentPlatform = process.platform,
 ) {
-  if (typeof root !== "string" || !root.trim())
-    throw new TypeError("Repository inventory root must be a non-empty path string.");
-  const windowsRoot = /^(?:[A-Za-z]:[\\/]|\\\\)/u.test(root);
-  if (windowsRoot && currentPlatform !== "win32")
-    throw new Error("Windows repository inventory roots require a Windows host.");
-  const paths = currentPlatform === "win32" ? win32 : posix;
-  if (!paths.isAbsolute(root)) root = paths.resolve(root);
+  root = resolveRepositoryRoot(root, currentPlatform);
   const {
     focusedScope = null,
     findEntries = findRepositoryEntries,
