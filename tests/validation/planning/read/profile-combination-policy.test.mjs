@@ -13,10 +13,8 @@ test("loads one validated policy for every bundled profile", () => {
       "cli",
       "web",
       "discord",
-      "mcp-server",
       "database",
       "workspace",
-      "documentation",
       "infrastructure",
       "npm-published",
       "ghcr-published",
@@ -61,7 +59,7 @@ test("keeps canonical order out of the combination policy", () => {
   expect(policy.profiles["ghcr-published"]).toEqual({
     requires: ["general"],
     requiresAny: [],
-    prohibits: ["library", "workspace", "documentation", "infrastructure", "npm-published"],
+    prohibits: ["library", "workspace", "infrastructure", "npm-published"],
   });
   expect(policy.profiles.private.prohibits).toEqual(["library", "npm-published"]);
   expect(policy.profiles.library.prohibits).toContain("private");

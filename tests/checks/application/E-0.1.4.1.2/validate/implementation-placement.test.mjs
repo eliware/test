@@ -23,12 +23,9 @@ test("allows only package-script validators under scripts/", () => {
     }),
   ).toEqual(["lib/validate.mjs is an implementation module outside its allowed root."]);
 });
-test("allows Discord and MCP discovery modules for their profiles", () => {
+test("allows Discord discovery modules for its profile", () => {
   expect(
-    validateImplementationPlacement(
-      ["commands/start.mjs", "events/ready.mjs", "tools/echo.mjs"],
-      ["discord", "mcp-server"],
-    ),
+    validateImplementationPlacement(["commands/start.mjs", "events/ready.mjs"], ["discord"]),
   ).toEqual([]);
 });
 test("does not allow discovery modules without their profiles", () => {

@@ -63,7 +63,7 @@ test("keeps the complete selected plan when no focused path is supplied", async 
     readProfileCombinationPolicy: jest.fn(() => readProfileCombinationPolicy()),
     loadValidationTarget: jest.fn(async () => ({
       eliware: {
-        apply: ["general", "documentation", "private"],
+        apply: ["general", "private"],
       },
     })),
     discoverAllChecks: jest.fn(async () => checks),

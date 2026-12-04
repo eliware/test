@@ -14,12 +14,10 @@ orders:
     - database
     - cli
     - discord
-    - mcp-server
     - web
     - library
     - infrastructure
     - workspace
-    - documentation
     - npm-published
     - ghcr-published
     - private
@@ -28,11 +26,9 @@ orders:
     database: Database
     cli: CLI
     discord: Discord
-    mcp-server: MCP server
     web: Web
     library: Library
     infrastructure: Infrastructure
     workspace: Workspace
-    documentation: Documentation
     ghcr-published: GHCR publication
     private: Private distribution

@@ -4,7 +4,6 @@ import { conventionVersion } from "../../../../test-fixtures/helpers/project-ver
 test("reads structured canonical order data", () => {
   expect(readCanonicalOrder("eliware-apply.yaml").profiles).toEqual([
     "general",
-    "documentation",
     "workspace",
     "library",
     "application",
@@ -12,7 +11,6 @@ test("reads structured canonical order data", () => {
     "cli",
     "web",
     "discord",
-    "mcp-server",
     "infrastructure",
     "npm-published",
     "ghcr-published",

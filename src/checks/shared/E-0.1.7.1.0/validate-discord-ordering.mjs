@@ -1,12 +1,12 @@
 import readCanonicalOrder from "../../../validation/shared/conventions/read-canonical-order.mjs";
-const profileOrder = ["application", "database", "cli", "discord", "mcp-server"];
+const profileOrder = ["application", "database", "cli", "discord"];
 const discordSections = ["Events", "Intents and permissions"];
 export default function validateDiscordOrdering(readOrder = readCanonicalOrder) {
   const agents = readOrder("agents-sections.yaml");
   const readme = readOrder("readme-sections.yaml");
   const errors = [];
   if (agents?.profileHeadings?.discord !== "Discord" || !hasOrderedProfiles(agents.profileOrder))
-    errors.push("Canonical AGENTS.md ordering must put Discord after CLI and before MCP server.");
+    errors.push("Canonical AGENTS.md ordering must put Discord after CLI.");
   if (
     !hasOrderedProfiles(readme?.profileOrder) ||
     JSON.stringify(readme.profileSections?.discord) !== JSON.stringify(discordSections) ||

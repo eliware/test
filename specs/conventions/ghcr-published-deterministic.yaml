@@ -34,5 +34,4 @@ directives:
     examples:
       - /eliware/application-template/.github/workflows/ghcr.yaml
       - /eliware/discord-template/.github/workflows/ghcr.yaml
-      - /eliware/mcp-server-template/.github/workflows/ghcr.yaml
       - /eliware/web-template/.github/workflows/ghcr.yaml

@@ -4,7 +4,6 @@ const generatedPath = /(?:^|\/)(?:\.git|node_modules|coverage|dist|build)(?:\/|$
 export default function createImplementationPlacementPolicy(profiles, packageJson) {
   const discoveryRoots = [];
   if (profiles.includes("discord")) discoveryRoots.push("commands", "events");
-  if (profiles.includes("mcp-server")) discoveryRoots.push("tools");
   const validatorPaths = new Set(findPackageScriptValidatorPaths(packageJson));
   const allowedRootFiles = profiles.includes("web") ? new Set(["webpack.config.mjs"]) : new Set();
   const allowedDiscoveryPath = new RegExp(`^(?:${discoveryRoots.join("|")})/`, "u");

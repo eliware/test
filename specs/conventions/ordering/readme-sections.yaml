@@ -32,12 +32,10 @@ orders:
     - database
     - cli
     - discord
-    - mcp-server
     - web
     - library
     - infrastructure
     - workspace
-    - documentation
     - npm-published
     - ghcr-published
     - private
@@ -50,13 +48,6 @@ orders:
     discord:
       - Events
       - Intents and permissions
-    mcp-server:
-      - Tools
-      - Resources
-      - Prompts
-      - Transport
-      - Authentication
-      - Schemas
     web:
       - Routes
       - Assets
@@ -76,11 +67,6 @@ orders:
     workspace:
       - Skills
       - Communication
-    documentation:
-      - Scope
-      - Navigation
-      - Contribution
-      - Documentation validation
     npm-published: []
     ghcr-published: []
     private: []

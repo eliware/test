@@ -4,7 +4,7 @@ test.each([
   [true, ["general", "application"], true],
   [true, ["general", "library"], true],
   [true, ["general", "web"], false],
-  [true, ["general", "documentation", "private"], false],
+  [true, ["general", "private"], false],
   [true, ["general", "workspace", "private"], false],
   [true, ["general", "infrastructure", "private"], false],
   [false, ["application"], false],

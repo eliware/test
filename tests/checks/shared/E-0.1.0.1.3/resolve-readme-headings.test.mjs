@@ -49,16 +49,11 @@ test("includes each shared heading once when multiple profiles require it", () =
   });
   expect(headings.filter((heading) => heading === "Commands")).toHaveLength(1);
 });
-test("adds Documentation headings after Security for documentation repositories", () => {
+test("does not add profile-specific Documentation headings", () => {
   const headings = resolveReadmeHeadings({
     eliware: {
-      apply: ["general", "documentation", "private"],
+      apply: ["general", "private"],
     },
   });
-  expect(headings.slice(headings.indexOf("Security") + 1, -3)).toEqual([
-    "Scope",
-    "Navigation",
-    "Contribution",
-    "Documentation validation",
-  ]);
+  expect(headings.slice(headings.indexOf("Security") + 1, -3)).toEqual([]);
 });

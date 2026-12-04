@@ -13,8 +13,7 @@ test("allows profile roots, package validators, and generated paths", () => {
   expect(isAllowed("lib/main.mjs")).toBe(false);
 });
 test("selects discovery and root-file allowances for active profiles", () => {
-  const isAllowed = createImplementationPlacementPolicy(["discord", "mcp-server", "web"], {});
+  const isAllowed = createImplementationPlacementPolicy(["discord", "web"], {});
   expect(isAllowed("commands/start.mjs")).toBe(true);
-  expect(isAllowed("tools/echo.mjs")).toBe(true);
   expect(isAllowed("webpack.config.mjs")).toBe(true);
 });

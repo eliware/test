@@ -42,6 +42,12 @@ test("keeps profile order separate from profile combination policy", () => {
 });
 test("rejects unknown profiles", () => {
   expect(validate(["general", "unknown"])).toBe("Unknown convention group: unknown.");
+  expect(validate(["general", "documentation"])).toBe("Unknown convention group: documentation.");
+  expect(validate(["general", "mcp-server"])).toBe("Unknown convention group: mcp-server.");
+});
+test("accepts the General profile for documentation and MCP application repositories", () => {
+  expect(validate(["general", "private"])).toBeNull();
+  expect(validate(["general", "application", "cli"])).toBeNull();
 });
 test("requires every profile listed in the central policy", () => {
   const failures = [];
@@ -81,9 +87,7 @@ test("rejects library and private in either profile order", () => {
 });
 test("allows application child profiles to combine", () => {
   expect(
-    validate(
-      canonical(["general", "application", "cli", "web", "discord", "mcp-server", "database"]),
-    ),
+    validate(canonical(["general", "application", "cli", "web", "discord", "database"])),
   ).toBeNull();
 });
 test("allows GHCR publication without application and with private", () => {

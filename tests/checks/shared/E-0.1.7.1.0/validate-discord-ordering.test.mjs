@@ -1,13 +1,13 @@
 import { expect, jest, test } from "@jest/globals";
 import validateDiscordOrdering from "../../../../src/checks/shared/E-0.1.7.1.0/validate-discord-ordering.mjs";
 const agentsOrder = {
-  profileOrder: ["application", "database", "cli", "discord", "mcp-server", "web"],
+  profileOrder: ["application", "database", "cli", "discord", "web"],
   profileHeadings: {
     discord: "Discord",
   },
 };
 const readmeOrder = {
-  profileOrder: ["application", "database", "cli", "discord", "mcp-server", "web"],
+  profileOrder: ["application", "database", "cli", "discord", "web"],
   profileSections: {
     discord: ["Events", "Intents and permissions"],
   },
@@ -24,6 +24,9 @@ test("reads canonical files and accepts the Discord section order", () => {
   expect(validateDiscordOrdering(readCanonicalOrder)).toEqual([]);
   expect(readCanonicalOrder).toHaveBeenCalledWith("agents-sections.yaml");
   expect(readCanonicalOrder).toHaveBeenCalledWith("readme-sections.yaml");
+});
+test("uses the canonical order files by default", () => {
+  expect(validateDiscordOrdering()).toEqual([]);
 });
 test("rejects incorrect Discord heading and section order", () => {
   expect(
@@ -43,7 +46,7 @@ test("rejects incorrect Discord heading and section order", () => {
           },
     ),
   ).toEqual([
-    "Canonical AGENTS.md ordering must put Discord after CLI and before MCP server.",
+    "Canonical AGENTS.md ordering must put Discord after CLI.",
     "Canonical README.md ordering must list the Discord sections in the required order.",
   ]);
 });
@@ -63,5 +66,5 @@ test("rejects missing and malformed profile order lists", () => {
           }
         : readmeOrder,
     ),
-  ).toContain("Canonical AGENTS.md ordering must put Discord after CLI and before MCP server.");
+  ).toContain("Canonical AGENTS.md ordering must put Discord after CLI.");
 });

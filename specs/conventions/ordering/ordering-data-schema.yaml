@@ -89,12 +89,10 @@ orders:
         - database
         - cli
         - discord
-        - mcp-server
         - web
         - library
         - infrastructure
         - workspace
-        - documentation
         - ghcr-published
         - private
     ci-workflow.yaml:
@@ -142,12 +140,10 @@ orders:
         - database
         - cli
         - discord
-        - mcp-server
         - web
         - library
         - infrastructure
         - workspace
-        - documentation
         - npm-published
         - ghcr-published
         - private

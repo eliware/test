@@ -26,7 +26,7 @@ test("selects checks only from explicitly applied profiles", async () => {
   ).resolves.toEqual(checks);
   expect(discoverChecks).toHaveBeenCalledWith(["general", "application", "shared"]);
 });
-test.each(["documentation", "workspace", "infrastructure"])(
+test.each(["private", "workspace", "infrastructure"])(
   "keeps general lint and formatter checks selected for %s repositories",
   async (profile) => {
     const checks = await selectConventionChecks(
