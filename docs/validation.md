@@ -157,6 +157,9 @@ It checks each `specs/` index against YAML files in its folder and child indexes
 The YAML line-count rule checks every repository YAML file and reports under `E-0.1.0.1.4.0`.
 An exemption for that rule does not skip YAML parsing or other checks.
 Read the profile rules for the full `specs/` layout.
+Release-note validation requires a full Git history and all repository tags.
+It checks that each prior release entry has a matching `v<version>` tag.
+Set `fetch-depth: 0` on `actions/checkout` in GitHub Actions.
 
 ## Package metadata and links
 

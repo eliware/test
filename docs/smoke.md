@@ -28,6 +28,19 @@ It creates temporary working files in the Eliware Test checkout.
 It removes those files after smoke completes when their identity is unchanged.
 It leaves them untouched when it cannot verify their identity.
 
+## Recovery snapshots
+
+Smoke saves each target directory before it changes the installed package.
+Each captured directory has a limit of 100,000 entries and 256 MiB of file data.
+Smoke copies symbolic links as links and does not copy their targets.
+Smoke stops before package installation if a snapshot exceeds one limit.
+Smoke removes recovery data when capture fails.
+If cleanup also fails, the error reports the snapshot path.
+
+Before restoration, smoke checks existing parent paths from the target root to each captured path.
+It stops restoration when a parent path is a symbolic link or is not a directory.
+If identity checks or restoration fail, smoke retains recovery data and reports its location.
+
 ## Read smoke results
 
 The command prints `Smoke passed` when the package install and consumer test succeed.

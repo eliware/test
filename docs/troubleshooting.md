@@ -30,6 +30,12 @@ Read the full directive that the CLI prints.
 Check `package.json.eliware.apply` and the matching profile convention file.
 Use only approved exemptions in `package.json.eliware.exempt`.
 
+### Release-note validation reports incomplete Git history
+
+Release-note validation requires the full Git history and all repository tags.
+Set `fetch-depth: 0` on `actions/checkout` in GitHub Actions.
+If `git rev-parse --is-shallow-repository` prints `true`, run `git fetch --unshallow --tags`.
+
 ### A local environment file fails a path check
 
 Add `.env*`, `!.env.example`, and `!**/.env.example` to the root `.gitignore` file.
