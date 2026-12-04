@@ -61,7 +61,6 @@ The package check runs only when `npm-published` applies.
 
 Apply `private` to identify a private repository.
 Read the [central policy](../specs/conventions/ordering/profile-combinations.yaml) to confirm when this profile is required.
-Documentation repositories can apply `private`.
 Read the central policy to confirm that `private` can combine with the selected profiles.
 
 ## Use canonical order
@@ -88,12 +87,6 @@ Use `general` first.
 List each required profile before the profile that requires it.
 
 ## Example profile lists
-
-A documentation repository can use this list:
-
-```json
-["general", "private"]
-```
 
 A private workspace can use this list:
 

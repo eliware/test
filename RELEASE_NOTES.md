@@ -16,6 +16,7 @@
 - Set the package version to 17.0.0 and convention versions to 17.0.
 - Update `@babel/parser` to 8.1.5, `minimatch` to 11.0.10, and Prettier to 3.10.2.
 - Remove ownership and operations procedures from shared repository guidance.
+- Remove obsolete profile examples from the profile guide.
 - Remove the scaffold version from the environment example comment.
 - Apply YAML line limits to maintained YAML files outside `specs/`.
 - Expand smoke error details and cap captured child-command output at one megabyte.
