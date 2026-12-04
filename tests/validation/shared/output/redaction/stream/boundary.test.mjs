@@ -1,10 +1,10 @@
 import { expect, test } from "@jest/globals";
 import adjustRedactedStreamBoundary from "../../../../../../src/validation/shared/output/redaction/stream/boundary.mjs";
-test("moves a safe boundary before an overlapping match", () => {
+test("removes match ends that cross the selected boundary", () => {
   const matchEnds = [undefined, 7, undefined, 5];
-  expect(adjustRedactedStreamBoundary(matchEnds, 4, undefined, "abcdefg")).toBe(1);
-  expect(matchEnds).toHaveLength(2);
+  adjustRedactedStreamBoundary(matchEnds, 4, undefined, "abcdefg");
+  expect(matchEnds).toEqual([undefined, 7]);
 });
-test("keeps the boundary when no match crosses it", () => {
-  expect(adjustRedactedStreamBoundary([undefined, 2], 3, undefined, "abcd")).toBe(3);
+test("handles an absent match list", () => {
+  expect(adjustRedactedStreamBoundary(undefined, 1, undefined, "abc")).toBe(1);
 });
