@@ -35,7 +35,7 @@ function createDependencies(overrides = {}) {
     },
   };
 }
-test("resolves the default and injected dependency registries", () => {
+test("resolves the shared and injected dependency registries", () => {
   const injected = {};
   expect(resolveValidationDependencies()).toBe(validationDependencies);
   expect(resolveValidationDependencies(injected)).toBe(injected);

@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
 import { requiredIgnoreCases } from "../../../../../../../src/checks/general/E-0.1.0.1.8/validate/ignore-patterns.mjs";
 import validateGitIgnoreProbes from "../../../../../../../src/checks/general/E-0.1.0.1.8/validate/git/ignore/probes.mjs";
-test("checks all ignore probes in one Git call", async () => {
+test("checks ignored and non-ignored paths through the Git probe helper", async () => {
   const runGit = jest.fn(async () => ({
     stdout: Buffer.from(
       requiredIgnoreCases
