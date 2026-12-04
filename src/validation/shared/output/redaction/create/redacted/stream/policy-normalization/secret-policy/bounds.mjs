@@ -1,5 +1,6 @@
 import normalizeSecretValues from "./values.mjs";
 import resolveSecretLimits from "./limits.mjs";
+import createNormalizedPolicyInput from "./normalized-policy-input.mjs";
 export default function normalizeRedactedStreamSecretBounds(
   secrets,
   outputLimit,
@@ -13,9 +14,5 @@ export default function normalizeRedactedStreamSecretBounds(
     maxSearchWorkPerChunk,
     maxPendingLength,
   );
-  return {
-    values,
-    maximumSecretLength,
-    bounds,
-  };
+  return createNormalizedPolicyInput(values, maximumSecretLength, bounds);
 }

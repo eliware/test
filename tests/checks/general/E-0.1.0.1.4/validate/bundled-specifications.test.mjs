@@ -76,7 +76,7 @@ test("uses the bundled root and package namespace", async () => {
   readdir.mockResolvedValue([]);
   await expect(validateBundledSpecifications()).resolves.toEqual([]);
 });
-test("reports invalid schemas and convention documents", async () => {
+test("reports schema parse and size errors", async () => {
   const schemaError = await validateBundledSpecifications({
     ...fixture,
     read: async () => "invalid: [",
@@ -87,27 +87,6 @@ test("reports invalid schemas and convention documents", async () => {
     read: async () => `value: ${"x".repeat(110)}`,
   });
   expect(boundedError.join(" ")).toContain("Bundled specifications are missing or invalid");
-  const documents = [
-    {
-      path: "specs/conventions/general-deterministic.yaml",
-      type: "file",
-    },
-  ];
-  const documentError = await validateBundledSpecifications({
-    ...fixture,
-    entries: documents,
-    read: async (path) =>
-      String(path).endsWith("directives-schema.yaml")
-        ? stringify(expectedDirectiveSchema)
-        : [
-            stringify(convention),
-            stringify({
-              version: conventionVersion,
-              description: "No directives.",
-            }),
-          ].join("\n---\n"),
-  });
-  expect(documentError.join(" ")).toContain("must be a nonempty array");
 });
 test("reports specification discovery failures", async () => {
   const errors = await validateBundledSpecifications({

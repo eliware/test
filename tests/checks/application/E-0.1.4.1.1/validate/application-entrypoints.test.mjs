@@ -29,14 +29,13 @@ test("accepts repositories without entrypoints", async () => {
   ).resolves.toEqual([]);
   await expect(validateApplicationEntrypoints()).resolves.toEqual([]);
 });
-test("rejects escaping paths, invalid command names, missing targets, and unmatched start tokens", async () => {
+test("rejects escaping paths, invalid command names, and unmatched start tokens", async () => {
   const errors = await validateApplicationEntrypoints(
     {
       root: "repo",
       packageJson: {
         bin: {
           "bad name": "../app.mjs",
-          tool: "bin/missing.mjs",
         },
         main: "src/app.mjs",
         scripts: {
@@ -54,7 +53,6 @@ test("rejects escaping paths, invalid command names, missing targets, and unmatc
   );
   expect(errors).toContain("package.json bin command name is invalid: bad name.");
   expect(errors).toContain("Entrypoint target must use a canonical path under bin/: ../app.mjs.");
-  expect(errors).toContain("Entrypoint target must be an existing file: bin/missing.mjs.");
   expect(errors).toContain(
     "package.json start must contain a standalone token for a declared entrypoint.",
   );

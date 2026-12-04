@@ -1,9 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
-import validateBundledConventionDocuments from "./bundled/convention/documents.mjs";
 import loadBundledConventionDocuments from "./bundled/convention/loader.mjs";
-import validateBundledDirectiveSchema from "./bundled/directive-schema.mjs";
+import validateBundledSpecificationsContent from "./bundled/validate.mjs";
 import parseBundledYamlDocuments from "./specification/parse-bundled-yaml-documents.mjs";
 const suiteRoot = fileURLToPath(new URL("../../../../../", import.meta.url));
 export default async function validateBundledSpecifications({
@@ -30,8 +29,5 @@ export default async function validateBundledSpecifications({
   } catch (error) {
     return [`Bundled specifications are missing or invalid: ${error.message}`];
   }
-  return [
-    ...validateBundledDirectiveSchema(schema),
-    ...validateBundledConventionDocuments(documents, packageJson?.eliware?.id),
-  ];
+  return validateBundledSpecificationsContent(schema, documents, packageJson?.eliware?.id);
 }
