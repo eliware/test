@@ -1,3 +1,3 @@
 export default function isYamlExamplePath(path) {
-  return path.includes("examples");
+  return path.some((segment) => segment === "examples");
 }
