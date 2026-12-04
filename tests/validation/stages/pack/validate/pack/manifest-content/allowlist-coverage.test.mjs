@@ -28,6 +28,14 @@ test("rejects packed files outside package.json.files", () => {
 test("allows package.json and paths covered by file entries", () => {
   expect(validatePackManifestUnexpectedPaths(packed, ["src/", "README.md"])).toBeNull();
 });
+test("does not treat descendants of a packed file as allowlisted", () => {
+  expect(
+    validatePackManifestUnexpectedPaths(
+      [{ path: "package.json" }, { path: "README.md" }, { path: "README.md/extra" }],
+      ["README.md"],
+    ),
+  ).toBe("npm pack included files outside package.json.files: README.md/extra.");
+});
 test("reports allowlist entries that do not match packed files", () => {
   expect(validatePackManifestUnusedAllowlistEntries(packed, ["src/", "examples/"])).toBe(
     "package.json.files entries do not match packed files: examples/.",
