@@ -79,6 +79,16 @@ directives:
       - Do not use CommonJS package entrypoints or exports.
       - /eliware/workspace-template/package.json
 
+  - id: E-0.1.0.1.16
+    dos:
+      - Prevent empty directories in repositories.
+      - Add a `.gitkeep` file when a directory needs a placeholder before it has tracked files.
+      - Count a directory as empty if it has no non-ignored entries.
+      - Skip paths ignored by Git, `.git`, and `node_modules`.
+    donts:
+      - Do not report a directory that contains a non-ignored file or subdirectory.
+      - Do not require `.gitkeep` after a directory contains tracked content.
+
   - id: E-0.1.0.1.2
     dos:
       - Start AGENTS.md with the exact title shown in the example.

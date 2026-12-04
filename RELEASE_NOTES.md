@@ -8,6 +8,7 @@
 - Update @babel/parser to 8.1.5, minimatch to 11.0.10, and Prettier to 3.10.2.
 - Remove outdated guidance from npm publication and infrastructure specifications.
 - Simplify README headings, validation rules, and smoke documentation.
+- Reject empty non-ignored directories and support `.gitkeep` placeholders.
 
 ## 16.0.0 — 2026-11-30
 

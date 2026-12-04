@@ -192,6 +192,9 @@ Index each maintained Markdown file in `docs/`, except the index itself.
 Keep `RELEASE_NOTES.md` and link it from the root README `Usage` section.
 Read the General convention files for release-note format and content rules.
 
+The General profile rejects empty directories outside ignored paths.
+Add `.gitkeep` when a directory needs a tracked placeholder.
+
 Eliware Test runs validation only. It does not change external systems.
 
 [Return to documentation](README.md).
