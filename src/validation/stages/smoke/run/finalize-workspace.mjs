@@ -13,6 +13,7 @@ export default async function finalizeNpmConsumerSmokeWorkspace({
 }) {
   const { targetRoot, assertTargetIdentity } = context;
   const { tempRoot, tempIdentity, state } = workspace;
+  const skipRestoration = Boolean(workspace.error && !state);
   let outcome;
   try {
     outcome = await outcomeFormatter(packageJson, async () => {
@@ -29,6 +30,7 @@ export default async function finalizeNpmConsumerSmokeWorkspace({
         restoreState,
         tempRoot,
         tempIdentity,
+        skipRestoration,
       });
     } catch (error) {
       outcome = formatFailure(outcome, error, tempRoot);

@@ -9,7 +9,7 @@ export default async function readGeneratedDirectoryEntries({
   statDirectory,
   readDirectory,
 }) {
-  if (!base || children.length || !prunedDirectory) return children;
+  if (!base || !prunedDirectory) return children;
   let current = prunedDirectory;
   while (true) {
     const metadata = await statDirectory(join(root, current), {

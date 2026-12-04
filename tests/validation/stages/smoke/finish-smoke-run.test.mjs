@@ -132,3 +132,21 @@ test("retains the default temporary directory when no snapshot exists", async ()
   expect(result).toContain(`Recovery data retained at ${tempRoot}.`);
   expect(rm).not.toHaveBeenCalled();
 });
+test("skips target restoration when workspace setup failed before capture", async () => {
+  const assertTargetIdentity = jest.fn();
+  const restoreState = jest.fn();
+  const cleanup = jest.fn().mockResolvedValue("");
+  await expect(
+    finishSmokeRun({
+      ...base,
+      state: undefined,
+      assertTargetIdentity,
+      restoreState,
+      cleanup,
+      skipRestoration: true,
+    }),
+  ).resolves.toBe("Smoke passed.");
+  expect(assertTargetIdentity).not.toHaveBeenCalled();
+  expect(restoreState).not.toHaveBeenCalled();
+  expect(cleanup).toHaveBeenCalledWith("temporary", {}, { preserve: false });
+});

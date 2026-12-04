@@ -10,12 +10,11 @@ export default async function finishSmokeRun({
   tempRoot,
   tempIdentity,
   cleanup = cleanupSmokeTempRoot,
+  skipRestoration = false,
 }) {
-  const restoration = await attemptSmokeTargetRestoration(
-    state,
-    assertTargetIdentity,
-    restoreState,
-  );
+  const restoration = skipRestoration
+    ? { restored: true }
+    : await attemptSmokeTargetRestoration(state, assertTargetIdentity, restoreState);
   let cleanupMessage;
   try {
     cleanupMessage = await cleanup(tempRoot, tempIdentity, {
@@ -24,5 +23,6 @@ export default async function finishSmokeRun({
   } catch (error) {
     cleanupMessage = formatSmokeCleanupFailure(error);
   }
+  if (skipRestoration) return [outcome, cleanupMessage].filter(Boolean).join(" ");
   return formatSmokeFinishResult(outcome, restoration.error, cleanupMessage);
 }

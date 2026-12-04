@@ -203,6 +203,7 @@ test("finalizes the temporary workspace when snapshot preparation fails", async 
     expect.objectContaining({
       outcome: "Tarball consumer smoke failed: snapshot failed",
       state: undefined,
+      skipRestoration: true,
       tempRoot: "temp-root",
       tempIdentity: "temp-identity",
     }),

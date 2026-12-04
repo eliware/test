@@ -46,8 +46,8 @@ test("rejects generated paths that are files", async () => {
     code: "ENOTDIR",
   });
 });
-test("does not read generated descendants when indexed children exist", async () => {
-  const statDirectory = jest.fn();
+test("refreshes generated descendants when indexed children exist", async () => {
+  const statDirectory = jest.fn(async () => ({ isDirectory: () => true }));
   const children = [
     {
       path: "dist/reports/current",
@@ -60,6 +60,6 @@ test("does not read generated descendants when indexed children exist", async ()
       children,
       statDirectory,
     }),
-  ).resolves.toBe(children);
-  expect(statDirectory).not.toHaveBeenCalled();
+  ).resolves.toMatchObject([{ path: "dist/reports/report.json", type: "file" }]);
+  expect(statDirectory).toHaveBeenCalled();
 });

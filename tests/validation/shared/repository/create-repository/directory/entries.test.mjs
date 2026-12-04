@@ -143,6 +143,29 @@ test("reads direct descendants of discovered generated directories", async () =>
     bigint: true,
   });
 });
+test("refreshes generated directory entries after indexed discovery", async () => {
+  const readDirectory = jest
+    .fn()
+    .mockResolvedValueOnce([fileEntry("old.js")])
+    .mockResolvedValueOnce([fileEntry("new.js")]);
+  const directoryEntries = createRepositoryDirectoryEntries({
+    root: "/repo",
+    entries: jest.fn(async () => [
+      { path: "dist", type: "directory" },
+      { path: "dist/old.js", type: "file" },
+    ]),
+    entriesUnder: jest.fn(),
+    readDirectory,
+    statDirectory: jest.fn(async () => ({ isDirectory: () => true })),
+    hasFullDiscovery: () => true,
+  });
+  await expect(directoryEntries("/repo/dist")).resolves.toMatchObject([
+    { name: "old.js", path: "dist/old.js" },
+  ]);
+  await expect(directoryEntries("/repo/dist")).resolves.toMatchObject([
+    { name: "new.js", path: "dist/new.js" },
+  ]);
+});
 test("reads nested real directories beneath a pruned generated ancestor", async () => {
   const readDirectory = jest.fn(async () => [fileEntry("report.json")]);
   const directoryEntries = createRepositoryDirectoryEntries({
