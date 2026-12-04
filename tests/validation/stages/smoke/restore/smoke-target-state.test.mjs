@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 const defaultFs = Object.fromEntries(
   ["cp", "mkdir", "rm", "symlink", "writeFile", "chmod", "lstat", "unlink"].map((name) => [
     name,
@@ -127,6 +127,34 @@ test("retains snapshot files and reports restoration failures", async () => {
       fs,
     ),
   ).rejects.toThrow("capture failed");
+});
+test("refuses restoration when a target root becomes a symbolic link", async () => {
+  const fs = mockFs();
+  const targetRoot = resolve("consumer");
+  fs.lstat.mockImplementation(async (path) => ({
+    isSymbolicLink: () => path === targetRoot,
+    isDirectory: () => path !== targetRoot,
+  }));
+  await expect(
+    restoreSmokeTargetState(
+      {
+        storage: "snapshot",
+        targetRoot,
+        packageName: "@eliware/test",
+        entries: [
+          {
+            path: join(targetRoot, "package.json"),
+            type: "file",
+            data: "{}",
+            mode: 420,
+          },
+        ],
+      },
+      fs,
+    ),
+  ).rejects.toThrow(`Cannot safely restore a smoke path through a link: ${targetRoot}.`);
+  expect(fs.writeFile).not.toHaveBeenCalled();
+  expect(fs.rm).not.toHaveBeenCalledWith("snapshot", expect.anything());
 });
 test("continues restoring independent captured paths after one path fails", async () => {
   const fs = mockFs();

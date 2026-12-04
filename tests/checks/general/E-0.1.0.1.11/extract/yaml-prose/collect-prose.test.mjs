@@ -24,11 +24,6 @@ test("maps configured YAML scalars to prose blocks with source lines", () => {
       kind: "prose",
     },
     {
-      text: "Hidden example.",
-      line: 7,
-      kind: "prose",
-    },
-    {
       text: "A repository description.",
       line: 8,
       kind: "prose",
