@@ -138,7 +138,7 @@ test("reads direct descendants of discovered generated directories", async () =>
       path: "src/coverage/reports/app.js",
     },
   ]);
-  expect(readDirectory).toHaveBeenCalledWith("src/coverage/reports");
+  expect(readDirectory).toHaveBeenCalledWith(join("/repo", "src/coverage/reports"));
   expect(statDirectory).toHaveBeenCalledWith(join("/repo", "src/coverage/reports"), {
     bigint: true,
   });
@@ -166,7 +166,7 @@ test("reads nested real directories beneath a pruned generated ancestor", async 
       path: "dist/reports/current/report.json",
     },
   ]);
-  expect(readDirectory).toHaveBeenCalledWith("dist/reports/current");
+  expect(readDirectory).toHaveBeenCalledWith(join("/repo", "dist/reports/current"));
 });
 test("stats missing generated descendants and rejects them before readdir", async () => {
   const missingError = Object.assign(new Error("missing generated descendant"), {

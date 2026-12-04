@@ -165,6 +165,7 @@ test("prepares, runs, and finishes the package consumer workflow", async () => {
         ...targetContext.childEnv,
         npm_config_cache: join("temp-root", "npm-cache"),
       },
+      maxOutputLength: 1_000_000,
     }),
   );
   expect(write).toHaveBeenCalledWith("Target recovery snapshot: snapshot-root");

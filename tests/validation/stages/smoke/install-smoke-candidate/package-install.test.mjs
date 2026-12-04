@@ -55,6 +55,7 @@ test("removes the installed package before installing the tarball", async () => 
     {
       cwd: targetRoot,
       env: {},
+      maxOutputLength: 1_000_000,
     },
   );
   expect(input.inspect).toHaveBeenCalled();

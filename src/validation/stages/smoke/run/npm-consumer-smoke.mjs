@@ -57,6 +57,7 @@ export default async function runNpmConsumerSmoke({
           ...childEnv,
           npm_config_cache: join(workspace.tempRoot, "npm-cache"),
         },
+        maxOutputLength: 1_000_000,
       });
     },
   });

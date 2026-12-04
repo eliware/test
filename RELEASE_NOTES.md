@@ -10,6 +10,8 @@
 - Simplify README headings, validation rules, and smoke documentation.
 - Remove the documentation and MCP server profiles and their dedicated checks.
 - Reject empty non-ignored directories and support `.gitkeep` placeholders.
+- Reject malformed validation reports and outdated dependency responses. Preserve deterministic smoke snapshots and complete child-command diagnostics.
+- Apply YAML line limits to maintained YAML files and document the supported timing command.
 
 ## 16.0.0 — 2026-11-30
 

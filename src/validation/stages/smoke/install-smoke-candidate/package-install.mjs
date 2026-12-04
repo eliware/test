@@ -34,6 +34,7 @@ export default async function installSmokePackage({
     {
       cwd: targetRoot,
       env,
+      maxOutputLength: 1_000_000,
     },
   );
   if (result.code !== 0)

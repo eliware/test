@@ -4,7 +4,9 @@ const prepared = {
   consoleReportFile: "console.json",
 };
 test("attaches the parsed console report", async () => {
-  const readReport = jest.fn().mockResolvedValueOnce('["console output"]');
+  const readReport = jest
+    .fn()
+    .mockResolvedValueOnce('[{"testFilePath":"test.mjs","type":"log","message":"console output"}]');
   const result = await attachJestConsoleOutput(
     prepared,
     {
@@ -14,9 +16,20 @@ test("attaches the parsed console report", async () => {
   );
   expect(result).toEqual({
     code: 0,
-    consoleOutput: ["console output"],
+    consoleOutput: [
+      {
+        testFilePath: "test.mjs",
+        type: "log",
+        message: "console output",
+      },
+    ],
   });
   expect(readReport).toHaveBeenCalledWith("console.json", "utf8");
+});
+test("turns a valid JSON value with an invalid report shape into a diagnostic", async () => {
+  const result = await attachJestConsoleOutput(prepared, { code: 0 }, async () => "null");
+  expect(result.code).toBe(1);
+  expect(result.consoleReportError).toContain("must contain an array of console records");
 });
 test("turns console report read and parse errors into diagnostics", async () => {
   const result = await attachJestConsoleOutput(

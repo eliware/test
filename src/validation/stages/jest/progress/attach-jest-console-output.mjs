@@ -6,6 +6,18 @@ export default async function attachJestConsoleOutput(
 ) {
   try {
     const consoleOutput = JSON.parse(await readConsoleReport(prepared.consoleReportFile, "utf8"));
+    if (
+      !Array.isArray(consoleOutput) ||
+      consoleOutput.some(
+        (entry) =>
+          !entry ||
+          typeof entry !== "object" ||
+          typeof entry.testFilePath !== "string" ||
+          typeof entry.type !== "string" ||
+          typeof entry.message !== "string",
+      )
+    )
+      throw new TypeError("Jest console output report must contain an array of console records.");
     return {
       ...result,
       consoleOutput,

@@ -16,6 +16,9 @@ test("enforces YAML limits before extracting specification prose", () => {
   expect(() => extractYamlDocumentsProse(source, "specs/example.yaml")).toThrow(
     "specs/example.yaml line 1 has",
   );
+  expect(() => extractYamlDocumentsProse(source, "docs/example.yaml")).toThrow(
+    "docs/example.yaml line 1 has",
+  );
 });
 test("skips malformed YAML documents", () => {
   expect(extractYamlDocumentsProse("description: [unclosed", "specs/example.yaml")).toEqual([]);

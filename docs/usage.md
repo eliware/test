@@ -131,10 +131,10 @@ Use `--help` for command syntax and `--version` for the CLI version.
 Use `--debug-timing` alone or before a focused path or tool mode.
 Do not combine informational commands or validation modes.
 
-Pass `--debug-timing` through the test script when you use npm:
+Run the CLI directly to show timing details:
 
 ```text
-npm test -- --debug-timing
+eliware-test --debug-timing
 ```
 
 ## Use tool modes

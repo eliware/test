@@ -24,5 +24,5 @@ export default async function readGeneratedDirectoryEntries({
     const next = base.slice(current.length + 1).split("/")[0];
     current = `${current}/${next}`;
   }
-  return readGeneratedDirectoryRecords(base, readDirectory);
+  return readGeneratedDirectoryRecords(base, (path) => readDirectory(join(root, path)));
 }

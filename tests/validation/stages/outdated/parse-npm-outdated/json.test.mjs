@@ -10,3 +10,7 @@ test("parses npm outdated JSON", () => {
 test("throws when npm outdated returns invalid JSON", () => {
   expect(() => parseNpmOutdatedJson("not-json")).toThrow(SyntaxError);
 });
+test("rejects valid JSON values that are not dependency maps", () => {
+  expect(() => parseNpmOutdatedJson("null")).toThrow("must be a JSON object");
+  expect(() => parseNpmOutdatedJson("[]")).toThrow("must be a JSON object");
+});

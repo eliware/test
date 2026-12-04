@@ -22,6 +22,7 @@ test("runs consumer npm test with the smoke candidate marker", async () => {
       PATH: "path",
       ELIWARE_TEST_SMOKE_CANDIDATE: packageJson.name,
     },
+    maxOutputLength: 1_000_000,
   });
 });
 test("rejects a changed target before running consumer npm test", async () => {
