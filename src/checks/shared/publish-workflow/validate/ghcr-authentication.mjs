@@ -1,4 +1,4 @@
-const loginAction = "docker/login-action@v3";
+const loginAction = "docker/login-action@v4";
 const imageAction = "docker/build-push-action@v7";
 export default function validateGhcrAuthentication(workflow, path = "specs/workflows/ghcr.yaml") {
   if (typeof workflow === "string") workflow = parseBoundedYamlValue(workflow, path);

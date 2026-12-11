@@ -3,7 +3,7 @@ import validateCanonicalPublisherWorkflow from "../../../../../src/checks/shared
 const workflowPath = ".github/workflows/npm.yaml";
 const canonicalPath = new URL("../../../../../specs/workflows/npm.yaml", import.meta.url);
 const npmWorkflow = `jobs:\n  validate:\n    permissions:\n      contents: read\n  publish:\n    permissions:\n      contents: read\n      id-token: write\n`;
-const ghcrWorkflow = `jobs:\n  publish:\n    permissions:\n      packages: write\n    steps:\n      - uses: docker/login-action@v3\n        with:\n          registry: ghcr.io\n          username: \${{ github.actor }}\n          password: \${{ secrets.GITHUB_TOKEN }}\n      - uses: docker/build-push-action@v7\n`;
+const ghcrWorkflow = `jobs:\n  publish:\n    permissions:\n      packages: write\n    steps:\n      - uses: docker/login-action@v4\n        with:\n          registry: ghcr.io\n          username: \${{ github.actor }}\n          password: \${{ secrets.GITHUB_TOKEN }}\n      - uses: docker/build-push-action@v7\n`;
 function inventory({ files = [workflowPath], text = npmWorkflow } = {}) {
   return {
     files: async () => files,
@@ -66,7 +66,7 @@ test("rejects a GHCR canonical workflow without registry authentication", async 
     ),
   ).resolves.toEqual([
     "specs/workflows/ghcr.yaml publish job must grant packages: write.",
-    "specs/workflows/ghcr.yaml publish job must log in with docker/login-action@v3.",
+    "specs/workflows/ghcr.yaml publish job must log in with docker/login-action@v4.",
   ]);
 });
 test("reports missing files, unavailable inventories, and read errors", async () => {

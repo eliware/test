@@ -1,4 +1,4 @@
-version: "17.1"
+version: "18.0"
 description: Defines deterministic requirements shared by Eliware repositories.
 directives:
   - id: E-0.1.0.1.0
@@ -53,8 +53,8 @@ directives:
         metadata shown in the example.
       - Set package.json.bugs.url to the matching GitHub repository issues URL.
       - Use numeric `MAJOR.MINOR.PATCH` matching the applied convention version.
-      - Keep each Node.js dependency at its latest available release. The outdated stage
-        must report no newer release.
+      - Keep each Node.js dependency current. The outdated stage must report newer releases
+        without failing validation.
       - Use the MIT license text with Copyright (c) 2026 Eliware.
     donts:
       - Do not use prerelease or build suffixes, alternative identity metadata, or

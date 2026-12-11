@@ -1,12 +1,20 @@
 # Release Notes
 
-## 17.1.0 — 2026-12-04
+## 18.0.0 — 2026-12-11
+
+### Breaking changes
+
+- Require libraries and applications to import shared utilities directly from `@eliware/common`.
+- Require applications to install signal and error handlers when the runtime supports them.
+- Remove references to separate logging, path, and redaction packages.
 
 ### Changed
 
-- Require libraries and applications to use shared `@eliware/common` utilities and lifecycle handlers.
-- Set the package version to 17.1.0 and all specification versions to 17.1.
-- Refresh the `caniuse-lite` and `electron-to-chromium` lockfile resolutions.
+- Read repository metadata from the preconfigured MySQL client when it is available.
+- Use major-version tags for GitHub Actions.
+- Report newer npm dependency releases without failing validation.
+- Update Node.js dependencies to their latest available releases.
+- Set the package version to 18.0.0 and specification versions to 18.0.
 
 ## 17.0.0 — 2026-12-03
 

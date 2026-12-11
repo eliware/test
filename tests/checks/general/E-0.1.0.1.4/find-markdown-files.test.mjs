@@ -47,9 +47,7 @@ test("skips Git-ignored folders at nested levels", async () => {
   ).resolves.toEqual(["docs/guide.md"]);
 });
 test("limits traversal depth and entry count", async () => {
-  let depth = 0;
   readdir.mockImplementation(async () => {
-    depth += 1;
     return [directory("nested")];
   });
   await expect(findMarkdownFiles(root)).rejects.toThrow("128-level depth limit");

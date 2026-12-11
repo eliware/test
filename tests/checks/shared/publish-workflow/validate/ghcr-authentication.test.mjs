@@ -1,7 +1,7 @@
 import { expect, test } from "@jest/globals";
 import validateGhcrAuthentication from "../../../../../src/checks/shared/publish-workflow/validate/ghcr-authentication.mjs";
 const login = {
-  uses: "docker/login-action@v3",
+  uses: "docker/login-action@v4",
   with: {
     registry: "ghcr.io",
     username: "${{ github.actor }}",
@@ -24,13 +24,33 @@ const workflow = {
 test("accepts GHCR login before the image push", () => {
   expect(validateGhcrAuthentication(workflow)).toEqual([]);
 });
+test("rejects docker/login-action@v3", () => {
+  expect(
+    validateGhcrAuthentication({
+      jobs: {
+        publish: {
+          permissions: {
+            packages: "write",
+          },
+          steps: [
+            {
+              ...login,
+              uses: "docker/login-action@v3",
+            },
+            image,
+          ],
+        },
+      },
+    }),
+  ).toContain("specs/workflows/ghcr.yaml publish job must log in with docker/login-action@v4.");
+});
 test("parses workflow text before applying authentication policy", () => {
   expect(
     validateGhcrAuthentication(
       "jobs: { publish: { permissions: { packages: write }, steps: [] } }",
       "workflow.yaml",
     ),
-  ).toContain("workflow.yaml publish job must log in with docker/login-action@v3.");
+  ).toContain("workflow.yaml publish job must log in with docker/login-action@v4.");
 });
 test("validates the last GHCR login before the image push", () => {
   expect(
@@ -80,10 +100,10 @@ test("reports a missing steps list", () => {
         },
       },
     }),
-  ).toContain("specs/workflows/ghcr.yaml publish job must log in with docker/login-action@v3.");
+  ).toContain("specs/workflows/ghcr.yaml publish job must log in with docker/login-action@v4.");
 });
 test.each([
-  [[], "specs/workflows/ghcr.yaml publish job must log in with docker/login-action@v3."],
+  [[], "specs/workflows/ghcr.yaml publish job must log in with docker/login-action@v4."],
   [
     [
       {

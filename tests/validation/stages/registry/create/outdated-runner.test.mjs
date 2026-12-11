@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 import createOutdatedRunner from "../../../../../src/validation/stages/registry/create/outdated-runner.mjs";
-test("caches dependency data and maps clean or outdated results", async () => {
+test("caches dependency data and warns without failing when packages are outdated", async () => {
   const value = {
     dependencies: {
       alpha: {
@@ -17,7 +17,7 @@ test("caches dependency data and maps clean or outdated results", async () => {
   };
   await expect(run(context)).resolves.toMatchObject({
     stage: "outdated",
-    code: 8,
+    code: 0,
     message: "Outdated packages: alpha@2.",
     output: value,
   });
