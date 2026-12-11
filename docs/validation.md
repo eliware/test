@@ -31,6 +31,10 @@ The CLI runs these stages at the same time:
 3. npm audit.
 4. npm outdated.
 
+The outdated stage reports packages when newer releases exist.
+These findings do not fail validation.
+If the command cannot run or its output is invalid, validation fails with exit code 8.
+
 The CLI waits until all four stages complete.
 If any stage fails, the CLI skips the remaining checks and Jest.
 

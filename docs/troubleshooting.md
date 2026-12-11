@@ -74,21 +74,21 @@ Read [Smoke test](smoke.md) for command details and results.
 
 ## Read exit codes
 
-| Code | Meaning                                             |
-| ---- | --------------------------------------------------- |
-| `0`  | Validation passed.                                  |
-| `1`  | CLI input, configuration, or an unclassified error. |
-| `2`  | Jest failed.                                        |
-| `3`  | Jest produced unexpected output.                    |
-| `4`  | Coverage does not satisfy its required threshold.   |
-| `5`  | Lint failed.                                        |
-| `6`  | Formatting failed.                                  |
-| `7`  | npm audit failed.                                   |
-| `8`  | A dependency is outdated.                           |
-| `9`  | Package validation failed.                          |
-| `10` | Typecheck failed.                                   |
-| `11` | Build failed.                                       |
-| `12` | A convention check failed.                          |
+| Code | Meaning                                                     |
+| ---- | ----------------------------------------------------------- |
+| `0`  | Validation passed.                                          |
+| `1`  | CLI input, configuration, or an unclassified error.         |
+| `2`  | Jest failed.                                                |
+| `3`  | Jest produced unexpected output.                            |
+| `4`  | Coverage does not satisfy its required threshold.           |
+| `5`  | Lint failed.                                                |
+| `6`  | Formatting failed.                                          |
+| `7`  | npm audit failed.                                           |
+| `8`  | The npm outdated command failed or returned invalid output. |
+| `9`  | Package validation failed.                                  |
+| `10` | Typecheck failed.                                           |
+| `11` | Build failed.                                               |
+| `12` | A convention check failed.                                  |
 
 When multiple checks fail, the CLI returns the highest code.
 

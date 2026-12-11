@@ -15,6 +15,7 @@
 - Report newer npm dependency releases without failing validation.
 - Update Node.js dependencies to their latest available releases.
 - Set the package version to 18.0.0 and specification versions to 18.0.
+- Clarify that outdated dependency findings do not fail validation.
 
 ## 17.0.0 — 2026-12-03
 
