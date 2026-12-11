@@ -4,18 +4,17 @@
 
 ### Breaking changes
 
-- Require libraries and applications to import shared utilities directly from `@eliware/common`.
-- Require applications to install signal and error handlers when the runtime supports them.
-- Remove references to separate logging, path, and redaction packages.
+- Require libraries to import shared redaction, structured logging, path, Snowflake, and signal utilities from `@eliware/common`.
+- Require libraries with cleanup needs to expose repeatable shutdown functions.
+- Libraries must not use process-wide signal handlers or the global errors handler.
+- Require applications to use `@eliware/common` utilities and install signal and error handlers when the runtime supports them.
+- Remove separate logging, path, and redaction packages from library requirements.
 
 ### Changed
 
-- Read repository metadata from the preconfigured MySQL client when it is available.
-- Use major-version tags for GitHub Actions.
-- Report newer npm dependency releases without failing validation.
-- Update Node.js dependencies to their latest available releases.
-- Set the package version to 18.0.0 and specification versions to 18.0.
-- Clarify that outdated dependency findings do not fail validation.
+- Report newer npm dependency releases without failing validation. Fail with exit code 8 when the command fails or its output is invalid.
+- Update the canonical GHCR workflow to use `docker/login-action@v4`.
+- Add outdated dependency findings and exit code 8 to the user guides.
 
 ## 17.0.0 — 2026-12-03
 
