@@ -15,6 +15,7 @@
 - Report newer npm dependency releases without failing validation. Fail with exit code 8 when the command fails or its output is invalid.
 - Update the canonical GHCR workflow to use `docker/login-action@v4`.
 - Add outdated dependency findings and exit code 8 to the user guides.
+- Align package description and keywords with the repo-map record.
 
 ## 17.0.0 — 2026-12-03
 

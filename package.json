@@ -2,15 +2,16 @@
   "name": "@eliware/test",
   "version": "18.0.0",
   "type": "module",
-  "description": "Shared deterministic repository validation for Eliware projects",
+  "description": "Runs profile-based checks for Eliware repositories. It covers lint, formatting, dependency audits, package validation, and smoke tests.",
   "keywords": [
-    "eliware",
-    "testing",
-    "validation",
-    "jest",
-    "oxlint",
-    "prettier",
-    "cli"
+    "dependency-audit",
+    "formatting",
+    "lint",
+    "nodejs",
+    "package-validation",
+    "repository-validation",
+    "smoke-testing",
+    "validation-profiles"
   ],
   "private": false,
   "publishConfig": {
