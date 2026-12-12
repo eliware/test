@@ -28,7 +28,12 @@ test("queries the preconfigured SQL client and parses a repository record", asyn
   });
   expect(execute).toHaveBeenCalledWith(
     "mysql",
-    expect.arrayContaining(["-D", "repo_map", "-e", expect.stringContaining("eliware/example")]),
+    expect.arrayContaining([
+      "-D",
+      "repo_map",
+      "-e",
+      expect.stringContaining("X'656c69776172652f6578616d706c65'"),
+    ]),
     {
       cwd: "/workspace/example",
       maxOutputLength: 1_000_000,
@@ -36,6 +41,19 @@ test("queries the preconfigured SQL client and parses a repository record", asyn
   );
   const [, args] = execute.mock.calls[0];
   expect(args.join(" ")).not.toMatch(/password|credential|host=/iu);
+});
+test("encodes SQL metacharacters in the repository name as a hex string literal", async () => {
+  const name = "@eliware/example\\' ; DROP TABLE repositories; --";
+  execute.mockResolvedValue({ code: 0, stdout: "", stderr: "" });
+  await loadRepositoryRecord("/workspace/example", { name });
+  const [, args] = execute.mock.calls[0];
+  const query = args[args.indexOf("-e") + 1];
+  const encodedName = Buffer.from(
+    "eliware/example\\' ; DROP TABLE repositories; --",
+    "utf8",
+  ).toString("hex");
+  expect(query).toContain(`X'${encodedName}'`);
+  expect(query).not.toContain("DROP TABLE");
 });
 test("skips SQL comparison when the mysql command is unavailable", async () => {
   execute.mockRejectedValue(Object.assign(new Error("not found"), { code: "ENOENT" }));

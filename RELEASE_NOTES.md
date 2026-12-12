@@ -2,6 +2,10 @@
 
 ## 19.0.0 — 2026-12-11
 
+### Security
+
+- Encode SQL repository names as UTF-8 hex literals before querying the MySQL client.
+
 ### Changed
 
 - Align the package description and keywords with the approved repo-map metadata.

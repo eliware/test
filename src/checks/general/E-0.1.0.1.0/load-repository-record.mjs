@@ -4,8 +4,8 @@ export default async function loadRepositoryRecord(root, packageJson, { run = ex
   const match = /^@eliware\/([^/]+)$/u.exec(packageJson?.name ?? "");
   if (!match) return { available: true, record: null, error: null };
   const repository = `eliware/${match[1]}`;
-  const sqlRepository = repository.replaceAll("'", "''");
-  const query = `SET time_zone = '+00:00'; ${recordQuery(sqlRepository)}`;
+  const repositoryHex = Buffer.from(repository, "utf8").toString("hex");
+  const query = `SET time_zone = '+00:00'; ${recordQuery(repositoryHex)}`;
   let result;
   try {
     result = await run(
@@ -66,7 +66,7 @@ function isRepositoryRecord(record) {
   );
 }
 
-function recordQuery(repository) {
+function recordQuery(repositoryHex) {
   return `SELECT JSON_OBJECT(
   'id', CONCAT('E-', r.id),
   'repository', r.repository,
@@ -92,5 +92,5 @@ function recordQuery(repository) {
       )
     )
   ) FROM exemptions e WHERE e.repository_id = r.id), JSON_ARRAY())
-) FROM repositories r WHERE r.repository = '${repository}';`;
+) FROM repositories r WHERE r.repository = CONVERT(X'${repositoryHex}' USING utf8mb4);`;
 }
