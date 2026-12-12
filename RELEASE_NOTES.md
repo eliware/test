@@ -1,5 +1,11 @@
 # Release Notes
 
+## 19.0.0 — 2026-12-11
+
+### Changed
+
+- Align the package description and keywords with the approved repo-map metadata.
+
 ## 18.0.0 — 2026-12-11
 
 ### Breaking changes

@@ -1,4 +1,4 @@
-version: "18.0"
+version: "19.0"
 description: >-
   Defines README section order. Profile sections follow profileOrder. Shared sections come
   before sections of the first matching profile.

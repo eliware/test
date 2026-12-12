@@ -1,4 +1,4 @@
-version: "18.0"
+version: "19.0"
 description: Defines cross-profile section order in AGENTS.md.
 orders:
   baseSections:
