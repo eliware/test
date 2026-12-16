@@ -32,6 +32,7 @@ The CLI runs these stages at the same time:
 4. npm outdated.
 
 The outdated stage reports packages when newer releases exist.
+The aggregate output lists these packages in one warning.
 These findings do not fail validation.
 If the command cannot run or its output is invalid, validation fails with exit code 8.
 
