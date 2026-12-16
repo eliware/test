@@ -10,7 +10,7 @@ export default function resolvePackageOverride(
   for (const name of [...names].reverse()) {
     const rule = overrides[name];
     if (rule && typeof rule === "object" && !Array.isArray(rule)) {
-      scoped = overrideValue(rule, dependencyName);
+      scoped = overrideValue(rule[dependencyName], ".");
       if (scoped !== undefined) break;
     }
   }

@@ -81,3 +81,15 @@ test("does not apply a direct parent override to the parent's dependencies", () 
     ),
   ).toBeUndefined();
 });
+
+test("resolves the package value in a scoped override object", () => {
+  expect(resolvePackageOverride({ foo: { bar: { ".": "2.0.0" } } }, "foo", "bar", ["foo"])).toBe(
+    "2.0.0",
+  );
+});
+
+test("ignores a scoped object without a package value", () => {
+  expect(
+    resolvePackageOverride({ foo: { bar: { baz: "2" } } }, "foo", "bar", ["foo"]),
+  ).toBeUndefined();
+});

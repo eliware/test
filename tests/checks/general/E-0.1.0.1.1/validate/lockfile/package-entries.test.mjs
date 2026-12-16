@@ -53,3 +53,14 @@ test("applies ancestor overrides through hoisted dependencies without leaking to
     "node_modules/runner dependency glob does not satisfy its range.",
   );
 });
+
+test("rejects a locked version that violates a scoped override object", () => {
+  const packages = {
+    "": { dependencies: { foo: "1" } },
+    "node_modules/foo": { version: "1.0.0", dependencies: { bar: "^1" } },
+    "node_modules/bar": { version: "1.0.0" },
+  };
+  expect(validateLockfilePackageEntries(packages, { foo: { bar: { ".": "2.0.0" } } })).toContain(
+    "node_modules/bar version does not satisfy root override 2.0.0.",
+  );
+});

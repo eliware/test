@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Enforce package values in scoped override objects.
+
 - Apply scoped lockfile overrides through dependency ancestors for hoisted packages.
 
 ### Security
