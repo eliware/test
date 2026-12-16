@@ -18,7 +18,8 @@ test("caches dependency data and warns without failing when packages are outdate
   await expect(run(context)).resolves.toMatchObject({
     stage: "outdated",
     code: 0,
-    message: "Outdated packages: alpha@2.",
+    status: "warning",
+    message: "WARNING: Outdated packages: alpha@2.",
     output: value,
   });
   expect(context.outdatedDependencies).toBe(value.dependencies);
@@ -51,4 +52,8 @@ test("maps outdated command failures to a failed stage", async () => {
     code: 8,
     message: "registry failed",
   });
+});
+
+test("creates the default outdated runner", () => {
+  expect(createOutdatedRunner()).toEqual(expect.any(Function));
 });

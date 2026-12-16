@@ -8,9 +8,11 @@ export default function createOutdatedRunner(runOutdated = runNpmOutdated) {
       });
       context.outdatedDependencies = value.dependencies;
       const message = value.outdated.length
-        ? `Outdated packages: ${value.outdated.join(", ")}.`
+        ? `WARNING: Outdated packages: ${value.outdated.join(", ")}.`
         : "";
-      return createValidationStageResult("outdated", 0, message, value);
+      const result = createValidationStageResult("outdated", 0, message, value);
+      if (message) result.status = "warning";
+      return result;
     } catch (error) {
       return createValidationStageResult("outdated", 8, error.message);
     }

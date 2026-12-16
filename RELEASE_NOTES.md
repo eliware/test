@@ -1,5 +1,11 @@
 # Release Notes
 
+## 19.2.0 — 2026-12-16
+
+### Fixed
+
+- Report outdated dependencies once in aggregate output without changing the exit code.
+
 ## 19.1.0 — 2026-12-16
 
 ### Fixed

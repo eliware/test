@@ -1,3 +1,5 @@
+import createOutdatedRunner from "../../../src/validation/stages/registry/create/outdated-runner.mjs";
+import runConventionStage from "../../../src/validation/check-execution/run-convention-stage.mjs";
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
 import writeValidationResults from "../../../src/cli/write/validation-results.mjs";
 beforeEach(() =>
@@ -224,4 +226,20 @@ test("writes timing output when timing is enabled", () => {
   expect(write).not.toHaveBeenCalledWith("timing line");
   expect(write).toHaveBeenCalledWith(expect.stringMatching(/^Validation time:/));
   expect(write.mock.calls.join(" ")).not.toContain("Timing report");
+});
+
+test.each([
+  [[], false],
+  [["alpha@2"], true],
+])("reports outdated dependencies in aggregate output", async (outdated, shouldWarn) => {
+  const runner = createOutdatedRunner(async () => ({ dependencies: {}, outdated }));
+  const stage = await runner({ root: ".", env: {} });
+  const result = await runConventionStage(async () => (stage.status === "warning" ? [stage] : []));
+  const write = jest.fn();
+  writeValidationResults(result, write, false, 0);
+  const output = write.mock.calls.map(([line]) => line).join("\n");
+  expect(result.code).toBe(0);
+  expect(output).toContain("Aggregate validation passed.");
+  expect(output.match(/WARNING: Outdated packages:/gu) ?? []).toHaveLength(shouldWarn ? 1 : 0);
+  if (shouldWarn) expect(output).toContain("alpha@2");
 });
