@@ -3,7 +3,7 @@ import validatePackageContract from "../../../../../../src/checks/general/E-0.1.
 
 test("combines package metadata and canonical key order diagnostics", () => {
   const errors = validatePackageContract({
-    version: "19.0.0",
+    version: "19.1.0",
     name: "fixture",
   });
   expect(errors).toContain("package.json.name must be a scoped @eliware name.");
