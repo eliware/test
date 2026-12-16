@@ -110,6 +110,7 @@
     "apply": [
       "general",
       "application",
+      "database",
       "cli",
       "npm-published"
     ]
