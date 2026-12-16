@@ -2,6 +2,10 @@
 
 ## 19.1.0 — 2026-12-15
 
+### Fixed
+
+- Apply scoped lockfile overrides through dependency ancestors for hoisted packages.
+
 ### Security
 
 - Update locked `glob` and `minimatch` copies to patched versions.
@@ -11,6 +15,10 @@
 - Update Babel Parser to 8.1.8, Minimatch to 11.0.13, Oxlint to 1.98.0, and Prettier to 3.10.3.
 
 ## 19.0.0 — 2026-12-12
+
+### Fixed
+
+- Apply scoped lockfile overrides through dependency ancestors for hoisted packages.
 
 ### Security
 

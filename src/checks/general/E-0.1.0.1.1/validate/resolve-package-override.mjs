@@ -1,10 +1,19 @@
-export default function resolvePackageOverride(overrides, parentName, dependencyName) {
+export default function resolvePackageOverride(
+  overrides,
+  parentName,
+  dependencyName,
+  scopes = undefined,
+) {
   if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) return undefined;
-  const parentRule = parentName ? overrides[parentName] : undefined;
-  const scoped =
-    parentRule && typeof parentRule === "object" && !Array.isArray(parentRule)
-      ? overrideValue(parentRule, dependencyName)
-      : undefined;
+  const names = scopes ?? (parentName ? [parentName] : []);
+  let scoped;
+  for (const name of [...names].reverse()) {
+    const rule = overrides[name];
+    if (rule && typeof rule === "object" && !Array.isArray(rule)) {
+      scoped = overrideValue(rule, dependencyName);
+      if (scoped !== undefined) break;
+    }
+  }
   return scoped ?? overrideValue(overrides[dependencyName], ".");
 }
 function overrideValue(rule, key) {

@@ -11,6 +11,7 @@ export default function validateLockfileDependencyReferences(
   packages,
   overrides = {},
   fields = dependencyFields,
+  scopes = undefined,
 ) {
   const errors = [];
   for (const field of fields) {
@@ -20,11 +21,20 @@ export default function validateLockfileDependencyReferences(
       continue;
     }
     for (const name of Object.keys(entry[field]))
-      validateDependencyReference(path, entry, packages, overrides, field, name, errors);
+      validateDependencyReference(path, entry, packages, overrides, field, name, errors, scopes);
   }
   return errors;
 }
-function validateDependencyReference(path, entry, packages, overrides, field, name, errors) {
+function validateDependencyReference(
+  path,
+  entry,
+  packages,
+  overrides,
+  field,
+  name,
+  errors,
+  scopes,
+) {
   if (!isValidLockfileDependencyName(name)) {
     errors.push(`package-lock.json entry ${path} has an invalid ${field} package name ${name}.`);
     return;
@@ -41,18 +51,29 @@ function validateDependencyReference(path, entry, packages, overrides, field, na
     errors.push(`package-lock.json entry ${path} references missing dependency ${name}.`);
     return;
   }
-  validateLockedVersion(
-    path,
-    name,
-    targetPath,
-    packages[targetPath]?.version,
-    range,
-    overrides,
-    errors,
-  );
+  for (const scope of scopes ?? [undefined])
+    validateLockedVersion(
+      path,
+      name,
+      targetPath,
+      packages[targetPath]?.version,
+      range,
+      overrides,
+      errors,
+      scope,
+    );
 }
-function validateLockedVersion(path, name, targetPath, lockedVersion, range, overrides, errors) {
-  const overrideSpec = resolvePackageOverride(overrides, packageName(path), name);
+function validateLockedVersion(
+  path,
+  name,
+  targetPath,
+  lockedVersion,
+  range,
+  overrides,
+  errors,
+  scope,
+) {
+  const overrideSpec = resolvePackageOverride(overrides, packageName(path), name, scope);
   const overrideRange = toSemverRange(overrideSpec);
   const satisfiesOverride =
     overrideRange &&

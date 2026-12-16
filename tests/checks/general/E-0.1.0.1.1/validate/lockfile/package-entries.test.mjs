@@ -33,3 +33,23 @@ test("reports invalid entry shapes and dependency reference errors", () => {
   expect(errors).toContain("has invalid optionalDependencies");
   expect(errors).toContain("references missing dependency absent");
 });
+
+test("applies ancestor overrides through hoisted dependencies without leaking to other paths", () => {
+  const packages = {
+    "": { devDependencies: { harness: "1", other: "1" } },
+    "node_modules/harness": { version: "1.0.0", dependencies: { runner: "1" } },
+    "node_modules/runner": { version: "1.0.0", dependencies: { glob: "^10" } },
+    "node_modules/other": { version: "1.0.0", dependencies: { glob: "^14" } },
+    "node_modules/glob": { version: "14.0.9" },
+  };
+  const overrides = { harness: { glob: "14.0.9" } };
+  expect(validateLockfilePackageEntries(packages, overrides)).toBeNull();
+  packages["node_modules/other"].dependencies.glob = "^10";
+  expect(validateLockfilePackageEntries(packages, overrides)).toContain(
+    "node_modules/other dependency glob does not satisfy its range.",
+  );
+  packages["node_modules/other"].dependencies = { runner: "1" };
+  expect(validateLockfilePackageEntries(packages, overrides)).toContain(
+    "node_modules/runner dependency glob does not satisfy its range.",
+  );
+});
