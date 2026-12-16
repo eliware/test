@@ -111,6 +111,8 @@ On failure, the CLI shows the failed suite and its assertion or error details.
 
 The package lock check accepts a transitive version outside its parent range when a root override selects that version.
 It checks that the locked version satisfies the override.
+Scoped overrides follow dependency paths when npm hoists packages.
+When a package has multiple paths, the check evaluates each applicable scope.
 It keeps the parent range check when no root override applies.
 
 The CLI leaves `coverage/eliware-test.log` after each validation run.
