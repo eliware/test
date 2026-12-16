@@ -26,3 +26,13 @@ test("accepts missing overrides and null override maps", () => {
   expect(findOverrideScopes(packages).get("node_modules/alpha")).toEqual([[]]);
   expect(findOverrideScopes(packages, null).get("node_modules/alpha")).toEqual([[]]);
 });
+
+test("starts a root scope when an ancestor has no matching rule", () => {
+  const packages = {
+    "": { dependencies: { foo: "1" } },
+    "node_modules/foo": { dependencies: { bar: "1" } },
+    "node_modules/bar": {},
+  };
+  const scopes = findOverrideScopes(packages, { foo: { baz: "2" }, bar: { baz: "3" } });
+  expect(scopes.get("node_modules/bar")).toEqual([["bar"]]);
+});

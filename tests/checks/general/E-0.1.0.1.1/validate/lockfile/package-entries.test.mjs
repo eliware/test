@@ -64,3 +64,21 @@ test("rejects a locked version that violates a scoped override object", () => {
     "node_modules/bar version does not satisfy root override 2.0.0.",
   );
 });
+
+test("applies nested override objects only along their dependency paths", () => {
+  const packages = {
+    "": { dependencies: { foo: "1", other: "1" } },
+    "node_modules/foo": { version: "1.0.0", dependencies: { bar: "1" } },
+    "node_modules/bar": { version: "1.0.0", dependencies: { baz: "^1" } },
+    "node_modules/baz": { version: "1.0.0" },
+    "node_modules/other": { version: "1.0.0", dependencies: { baz: "^1" } },
+  };
+  const overrides = { foo: { bar: { baz: "2.0.0" } } };
+  expect(validateLockfilePackageEntries(packages, overrides)).toContain(
+    "node_modules/baz version does not satisfy root override 2.0.0.",
+  );
+  packages["node_modules/baz"].version = "2.0.0";
+  expect(validateLockfilePackageEntries(packages, overrides)).toContain(
+    "node_modules/other dependency baz does not satisfy its range.",
+  );
+});

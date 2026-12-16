@@ -1,4 +1,5 @@
 import findLockfileDependencyEntry from "../find-lockfile-dependency-entry.mjs";
+import getOverrideScope from "../get-override-scope.mjs";
 
 export default function findOverrideScopes(packages, overrides = {}) {
   const scopes = new Map();
@@ -24,9 +25,16 @@ export default function findOverrideScopes(packages, overrides = {}) {
       for (const name of Object.keys(dependencies)) {
         const target = findLockfileDependencyEntry(packages, path, name);
         if (!target) continue;
-        const rule = Object.hasOwn(overrides ?? {}, name) ? overrides[name] : undefined;
+        const parentRule = getOverrideScope(overrides, ancestors);
+        const nested = parentRule?.[name];
+        const rule = nested ?? overrides?.[name];
         const scoped = rule && typeof rule === "object" && !Array.isArray(rule);
-        const next = scoped && !ancestors.includes(name) ? [...ancestors, name] : ancestors;
+        const next =
+          scoped && !ancestors.includes(name)
+            ? nested === undefined
+              ? [name]
+              : [...ancestors, name]
+            : ancestors;
         pending.push({ path: target, ancestors: next });
       }
     }
