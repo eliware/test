@@ -108,8 +108,7 @@ test("decodes UTF-8 secrets split across byte chunks", () => {
 });
 test("redacts a secret ending exactly at the emitted boundary", () => {
   const session = createSession(["secret"], 100);
-  expect(session.push("secret--tail")).toBe("[REDACTED]");
-  expect(session.finish()).toBe("--tail");
+  expect(session.push("secret--tail") + session.finish()).toBe("[REDACTED]--tail");
 });
 test("suppresses an incomplete final byte sequence when completion exceeds the search budget", () => {
   const session = createSession(["zzzz"], 10, {

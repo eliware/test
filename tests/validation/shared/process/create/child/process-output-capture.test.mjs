@@ -113,7 +113,7 @@ test("ignores later chunks without encoding after the capture budget is exhauste
     [],
     1,
   );
-  capture.push("stdout", "x");
+  capture.push("stdout", "!");
   capture.push("stderr", {
     toString() {
       encoded = true;
@@ -122,7 +122,7 @@ test("ignores later chunks without encoding after the capture budget is exhauste
   });
   expect(encoded).toBe(false);
   expect(capture.finish()).toEqual({
-    stdout: "x",
+    stdout: "!",
     stderr: "",
   });
 });

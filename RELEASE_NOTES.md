@@ -2,6 +2,10 @@
 
 ## 20.0.0 — 2026-12-17
 
+### Security
+
+- Redact SQL URL credentials, credential assignments, and PEM blocks across output chunks.
+
 ### Breaking changes
 
 - Use a local `~/.test/.env` file for optional repository-map access. The general check uses `mysql2` for SQL access.

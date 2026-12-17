@@ -18,3 +18,12 @@ test("redacts URL user information before query and fragment delimiters", () => 
     "https://[REDACTED]@example.test?token=[REDACTED]#section",
   );
 });
+
+test.each(["mysql", "mariadb", "postgres", "postgresql", "mssql", "sqlserver"])(
+  "redacts user information in %s URLs",
+  (scheme) => {
+    expect(redactUrlCredentials(`${scheme}://alice:example-password@localhost/db`)).toBe(
+      `${scheme}://[REDACTED]@localhost/db`,
+    );
+  },
+);
