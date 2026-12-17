@@ -1,3 +1,5 @@
+import isProcessMember from "./launcher/process-member.mjs";
+import isValue from "./launcher/value.mjs";
 import { parse } from "@babel/parser";
 import { posix } from "node:path";
 
@@ -53,37 +55,4 @@ export default function validateWorkspaceLauncher(text, path, sources) {
     } else return false;
   }
   return state.called;
-}
-
-function isProcessMember(node, name) {
-  return (
-    node?.type === "MemberExpression" &&
-    !node.computed &&
-    node.object.type === "Identifier" &&
-    node.object.name === "process" &&
-    node.property.type === "Identifier" &&
-    node.property.name === name
-  );
-}
-
-function isValue(node, imports, bindings, state) {
-  if (node.type === "AwaitExpression") return isValue(node.argument, imports, bindings, state);
-  if (["StringLiteral", "NumericLiteral", "BooleanLiteral", "NullLiteral"].includes(node.type))
-    return true;
-  if (node.type === "Identifier") return bindings.has(node.name);
-  if (isProcessMember(node, "argv")) return true;
-  if (node.type === "MemberExpression" && node.computed && isProcessMember(node.object, "argv"))
-    return node.property.type === "NumericLiteral";
-  if (node.type !== "CallExpression") return false;
-  const imported = node.callee.type === "Identifier" && imports.has(node.callee.name);
-  const argvSlice =
-    node.callee.type === "MemberExpression" &&
-    !node.callee.computed &&
-    isProcessMember(node.callee.object, "argv") &&
-    node.callee.property.name === "slice";
-  if (!imported && !argvSlice) return false;
-  if (!node.arguments.every((argument) => isValue(argument, imports, bindings, state)))
-    return false;
-  if (imported) state.called = true;
-  return true;
 }
