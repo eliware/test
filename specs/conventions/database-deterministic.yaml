@@ -10,6 +10,7 @@ directives:
       - Use the same names in every repository.
       - For Cloudflare D1, use the configured binding without MySQL credentials.
       - Declare each referenced connection variable in .env.example.
+      - Declare each MySQL connection variable once.
       - Use empty values for credentials in .env.example.
       - Check static environment names in src/, bin/, and scripts/.
       - Check names in .env.example when the file exists.

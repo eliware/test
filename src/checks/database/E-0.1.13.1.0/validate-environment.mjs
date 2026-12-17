@@ -27,7 +27,12 @@ export default async function validateDatabaseEnvironment(context = {}) {
       const text = await inventory.readText(join(root, ".env.example"));
       for (const line of text.split(/\r?\n/u)) {
         const match = /^\s*(?:export\s+)?([A-Z][A-Z0-9_]*)\s*=(.*)$/u.exec(line);
-        if (match) example.set(match[1], match[2].trim());
+        if (match) {
+          const key = match[1];
+          if (example.has(key) && classifyConnectionKey(key))
+            errors.push(`.env.example declares database setting ${key} more than once.`);
+          example.set(key, match[2].trim());
+        }
       }
     } catch {
       errors.push(".env.example could not be inspected for database settings.");

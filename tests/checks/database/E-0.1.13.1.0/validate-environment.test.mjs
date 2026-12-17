@@ -63,3 +63,13 @@ test("reports unreadable or invalid files and missing inventory", async () => {
     ),
   ).toHaveLength(3);
 });
+
+test("rejects duplicate connection variables without exposing values", async () => {
+  const errors = await validate(
+    context({
+      ".env.example": "MYSQL_PASSWORD=sample-secret\nMYSQL_PASSWORD=",
+    }),
+  );
+  expect(errors).toEqual([".env.example declares database setting MYSQL_PASSWORD more than once."]);
+  expect(await validate(context({ ".env.example": "PORT=1\nPORT=2" }))).toEqual([]);
+});
