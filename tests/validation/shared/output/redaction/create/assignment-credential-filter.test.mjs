@@ -1,5 +1,6 @@
 import { expect, test } from "@jest/globals";
 import createAssignmentCredentialFilter from "../../../../../../src/validation/shared/output/redaction/create/assignment-credential-filter.mjs";
+import readPackManifest from "../../../../../../src/validation/stages/pack/read-pack-manifest.mjs";
 
 test("redacts split assignments and resumes after their values", () => {
   const filter = createAssignmentCredentialFilter();
@@ -55,4 +56,24 @@ test("preserves long text without assignments", () => {
   const filter = createAssignmentCredentialFilter();
   const text = "a-".repeat(10000) + "!";
   expect(filter.push(text) + filter.finish()).toBe(text);
+});
+
+test("preserves scoped package keys while redacting actual credentials", () => {
+  const manifest = JSON.stringify({
+    "@eliware/discord-webhook": { name: "@eliware/discord-webhook", files: [] },
+    password: "example-password",
+  });
+  for (let split = 0; split <= manifest.length; split += 1) {
+    const filter = createAssignmentCredentialFilter();
+    const output =
+      filter.push(manifest.slice(0, split)) + filter.push(manifest.slice(split)) + filter.finish();
+    expect(output).toContain(
+      '"@eliware/discord-webhook":{"name":"@eliware/discord-webhook","files":[]}',
+    );
+    expect(output).toContain("[REDACTED]");
+    expect(output).not.toContain("example-password");
+  }
+  expect(readPackManifest("{broken", "@eliware/discord-webhook").error).toBe(
+    "npm pack returned invalid JSON manifest.",
+  );
 });

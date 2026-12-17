@@ -1,4 +1,4 @@
-version: "20.0"
+version: "20.1"
 # Requirements and prohibitions apply in both directions across selected profiles.
 # GHCR publication may stand alone with general or private. It grants no deployment permission.
 # Database workspaces require private. Database applications require application.

@@ -1,4 +1,4 @@
-version: "20.0"
+version: "20.1"
 # General and npm-published add no AGENTS.md headings. Merge shared headings once.
 description: Defines AGENTS.md section order independently of package profile order.
 orders:

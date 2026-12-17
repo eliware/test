@@ -1,5 +1,12 @@
 # Release Notes
 
+## 20.1.0 — 2026-12-17
+
+### Fixed
+
+- Preserve scoped package names in npm pack output while redacting credentials.
+- Normalize redacted integrity metadata before parsing pack manifests.
+
 ## 20.0.0 — 2026-12-17
 
 ### Security

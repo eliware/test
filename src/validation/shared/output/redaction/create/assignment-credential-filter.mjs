@@ -41,7 +41,8 @@ const names = [
   "x-auth-token",
   "x-access-token",
 ];
-const assignmentPattern = /(?<![A-Za-z0-9_-])(["']?[A-Za-z0-9_-]+["']?[ \t]*[=:][ \t]*)/gu;
+const assignmentPattern =
+  /(?<![A-Za-z0-9_/@.-])(["']?(?:@[A-Za-z0-9_-]+\/)?[A-Za-z0-9_-]+["']?[ \t]*[=:][ \t]*)/gu;
 const credentialSuffix = new RegExp(
   `(?:^["']?|[_-])(?:${credentialKeyPattern}|authorization|x-api-key|x-auth-token|x-access-token)["']?[ \t]*[=:][ \t]*$`,
   "iu",
@@ -50,7 +51,7 @@ const credentialSuffix = new RegExp(
 function findAssignment(input) {
   assignmentPattern.lastIndex = 0;
   for (const match of input.matchAll(assignmentPattern))
-    if (credentialSuffix.test(match[0])) return match;
+    if (!match[0].includes("/") && credentialSuffix.test(match[0])) return match;
   return null;
 }
 
@@ -107,6 +108,12 @@ export default function createAssignmentCredentialFilter() {
       }
       let retained = 0;
       if (!final) {
+        const scopedTail = /["']?@[A-Za-z0-9_-]*(?:\/[A-Za-z0-9_-]*)?["']?[ \t]*$/u.exec(input);
+        if (scopedTail) {
+          output += input.slice(0, scopedTail.index);
+          pending = scopedTail[0];
+          break;
+        }
         const tail = /(?<![A-Za-z0-9_-])(["']?[A-Za-z0-9_-]+["']?[ \t]*)$/u.exec(input);
         if (tail) {
           const candidate = tail[0].replace(/^["']|["' \t]+$/gu, "").toLowerCase();
