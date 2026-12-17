@@ -7,8 +7,9 @@ directives:
         route code, configuration, and workflow files.
       - Name browser-validation prerequisites, commands, and results shown for each
         documented browser workflow.
+      - Examine browser scripts separately from proof of browser execution.
       - Keep public assets to files listed by route code or static asset configuration.
-      - Set "Not used" for Routes, Assets, Development server, Build, or Deployment
+      - Set "Not used" for Routes, Assets, Development server, or Deployment
         sections that do not apply.
       - Compare route, asset, bundle, and build claims with maintained code, configuration,
         tests, and browser workflow files.

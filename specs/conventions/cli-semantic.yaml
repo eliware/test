@@ -11,6 +11,11 @@ directives:
       - Label all other platform claims untested compatibility claims.
       - List the files, services, or records that each destructive command can change.
       - Keep --help and --version commands read-only.
+      - Accept the package version as text in --version output.
+      - When a JSON version mode exists, compare its version field with package.json.version.
+      - Compare output streams and exit codes with documented command behavior.
+      - Run informational commands without live credentials.
+      - Examine destructive commands for safe targets and explicit approval.
       - Compare help output and examples with the CLI implementation, parser, tests, and
         platform workflow files.
       - Keep secrets and credentials out of output.

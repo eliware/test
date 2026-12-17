@@ -48,11 +48,13 @@ directives:
       - Allow package-script validator files under scripts/.
       - Put tests in tests/, fixtures in test-fixtures/, and examples in
         examples/.
+      - Apply source and test rules to shared modules and executable code.
+      - Keep application launchers in bin/ and workspace launchers in scripts/.
       - Mirror each src/ .mjs file with exactly one same-path tests/ .test.mjs file.
       - Export no more than one method from each implementation module.
       - Use a default export for that method.
       - Keep helper methods private to the implementation module.
-      - Do not apply the single-method limit to public pure export barrels and re-export modules.
+      - Allow public barrels only in libraries under E-0.1.3.1.2.
       - Normalize barrel paths before matching package.json targets.
       - Mark barrels public only when their paths match package.json targets.
       - Limit public barrel paths to main, bin, or exports targets.
@@ -91,6 +93,8 @@ directives:
       - Mock child-command calls and other external effects.
       - Use Istanbul coverage for production .mjs files in src/.
       - Require 100 percent coverage for statements, branches, functions, and lines.
+      - Include every src/ .mjs file in coverage when tests do not import it.
+      - Check test syntax, configuration, and detectable tool use.
       - Keep passing test runs without console or child-command output.
     donts:
       - Do not modify files in tests.
@@ -102,5 +106,6 @@ directives:
       - Do not use a different coverage engine.
       - Do not add more Jest configuration.
       - Do not use production coverage exclusions or Istanbul ignore directives.
+      - Require a human reviewer to verify side-effect isolation.
     examples:
       - /eliware/application-template/package.json

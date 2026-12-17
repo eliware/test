@@ -14,10 +14,12 @@ export default async function validateWorkspaceLayout(context) {
   if (!sources.length) errors.push("Workspace code requires source files in src/.");
   if (!tests.length) errors.push("Workspace code requires test files in tests/.");
   for (const [name, command] of Object.entries(context.packageJson?.scripts ?? {})) {
-    if (isWorkspaceValidationScript(name, command)) continue;
+    if (isWorkspaceValidationScript(name, command, context.packageJson)) continue;
     const target =
       typeof command === "string" && !/[;&|<>]/u.test(command)
-        ? /^node\s+["']?(?:\.\/)?(scripts\/[\w./-]+\.m?js)["']?(?:\s|$)/u.exec(command)?.[1]
+        ? /^node\s+["']?(?:\.\/)?(scripts\/[\w./-]+\.m?js)["']?(?:\s+[\w./:=+-]+)*$/u.exec(
+            command,
+          )?.[1]
         : undefined;
     if (!target || !files.includes(target))
       errors.push(`Package script ${name} must invoke a workspace launcher in scripts/.`);

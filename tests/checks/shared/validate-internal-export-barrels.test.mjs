@@ -15,6 +15,7 @@ test("rejects internal pure export barrels and permits declared public exports",
         },
       },
       "repo",
+      { library: true },
     ),
   ).resolves.toEqual(["src/internal.mjs is an internal pure export barrel."]);
 });
@@ -42,6 +43,7 @@ test("finds public targets in arrays", async () => {
         exports: ["./src/public.mjs"],
       },
       "repo",
+      { library: true },
     ),
   ).resolves.toEqual([]);
 });
@@ -62,6 +64,7 @@ test("accepts bare repository-relative main and bin targets", async () => {
         },
       },
       "repo",
+      { library: true },
     ),
   ).resolves.toEqual([]);
 });
@@ -77,6 +80,7 @@ test("ignores package aliases as bare runtime targets", async () => {
         },
       },
       "repo",
+      { library: true },
     ),
   ).resolves.toEqual(["src/internal.mjs is an internal pure export barrel."]);
 });
@@ -93,11 +97,35 @@ test("does not count a types-only export condition as a runtime public target", 
         },
       },
       "repo",
+      { library: true },
     ),
   ).resolves.toEqual(["src/internal.mjs is an internal pure export barrel."]);
+});
+
+test("recognizes declarations beside library implementations", async () => {
+  await expect(
+    validateInternalExportBarrels(
+      ["src/index.mjs"],
+      async () => 'export { value } from "./value.mjs";',
+      { types: "./src/index.d.ts", exports: { types: ["./src/index.d.ts", "./src/index.mjs"] } },
+      "repo",
+      { library: true },
+    ),
+  ).resolves.toEqual([]);
 });
 test("uses default options", async () => {
   await expect(
     validateInternalExportBarrels([], async () => "", {}, "repo", null),
   ).resolves.toEqual([]);
+});
+
+test("rejects public export barrels outside the library profile", async () => {
+  await expect(
+    validateInternalExportBarrels(
+      ["src/index.mjs"],
+      async () => 'export { value } from "./value.mjs";',
+      { main: "./src/index.mjs", exports: "./src/index.mjs" },
+      "repo",
+    ),
+  ).resolves.toEqual(["src/index.mjs is an internal pure export barrel."]);
 });

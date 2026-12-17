@@ -27,7 +27,7 @@ directives:
       - Put each command handler in src/commands/<name>.mjs.
       - Use a type 1 command definition with valid names and descriptions.
       - Define localized command names and descriptions for each supported locale.
-      - Use the supported locale list in this directive for locale records and command
+      - Use the supported locale list in the examples for locale records and command
         localization.
       - Put each locale record in locales/<locale>.json.
       - Include each supported locale in this list.
@@ -43,8 +43,12 @@ directives:
       - Do not add an unsupported locale record.
       - Do not add locale keys that are missing from locales/en-US.json.
       - Do not require optional Discord event adapters.
+      - Require a matching handler for each optional event adapter.
       - Do not import or execute repository handlers during validation.
     examples:
+      - >-
+        Supported locales are bg, cs, da, de, el, en-GB, en-US, es-419, es-ES, fi, fr, hi, hr,
+        hu, id, it, ja, ko, lt, nl, no, pl, pt-BR, ro, ru, sv-SE, th, tr, uk, vi, zh-CN, and zh-TW.
       - /eliware/discord-template/commands/help.json
       - /eliware/discord-template/commands/help.mjs
       - /eliware/discord-template/src/commands/help.mjs

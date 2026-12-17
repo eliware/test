@@ -11,6 +11,7 @@ directives:
       - Use placeholder values for each credential and private endpoint in examples.
       - Compare consumer claims with package metadata, entrypoint code, tests, and workflow
         files.
+      - Examine installed consumer behavior separately from declared and packed files.
     donts:
       - Do not omit runtime assets.
       - Do not publish sensitive content.

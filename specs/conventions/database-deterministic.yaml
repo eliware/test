@@ -1,0 +1,26 @@
+version: "20.0"
+description: Defines deterministic rules for MySQL environment settings.
+directives:
+  - id: E-0.1.13.1.0
+    dos:
+      - Use MYSQL_HOST, MYSQL_PORT, MYSQL_USER, MYSQL_PASSWORD, and MYSQL_DATABASE for MySQL
+        connections.
+      - Use MYSQL_SSL and MYSQL_TLS_CA_FILE for optional TLS settings.
+      - Use MYSQL_READHOST and MYSQL_READPORT for an optional read replica.
+      - Use the same names in every repository.
+      - For Cloudflare D1, use the configured binding without MySQL credentials.
+      - Declare each referenced connection variable in .env.example.
+      - Use empty values for credentials in .env.example.
+      - Check static environment names in src/, bin/, and scripts/.
+      - Check names in .env.example when the file exists.
+    donts:
+      - Do not use database connection URLs or connection strings in environment settings.
+      - Do not use other names for these settings.
+      - Do not add repository or application names to MySQL connection variables.
+      - Do not require database settings when code has no MySQL settings.
+      - Do not store credentials in .env.example.
+    examples:
+      - "Pass: MYSQL_HOST, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE."
+      - "Fail: MYSQL_HOSTNAME, MYSQL_USERNAME, MYSQL_URL, or DB_HOST."
+      - "Fail: REPO_MAP_DB_HOST or SERVICE_MYSQL_PASSWORD."
+      - "Pass: a D1 binding such as EVENTS_DB without MySQL settings."

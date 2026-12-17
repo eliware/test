@@ -28,6 +28,9 @@ directives:
     dos:
       - Validate configuration before opening connections.
       - Make shutdown repeatable.
+      - Examine startup failures after each resource opens.
+      - Examine cleanup when initialization fails and shutdown repeats.
+      - Examine tests for isolation of file, process, network, and database effects.
       - Test each public input and each workflow result stated in README.md or linked API
         documents.
       - Keep unit assertions with the module that implements the behavior.

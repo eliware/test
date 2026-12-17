@@ -21,20 +21,27 @@ directives:
     dos:
       - Keep executable launchers in scripts/ and implementation modules in src/.
       - Limit launchers to calls to source modules and passing inputs, results, and exit status.
-      - Apply the application module rules to workspace source and test files.
-      - Mirror each src/ .mjs file with exactly one same-path tests/ .test.mjs file.
-      - Require an executable Jest test in each test file.
-      - Limit source files to 150 lines and test files to 300 lines.
-      - Allow workspaces without scripts or code to omit src/ and tests/.
+      - Apply E-0.1.4.1.2 to workspace source and test files.
+      - Use imports from src/ and calls that forward inputs, results, or exit status.
+      - Allow tool-only aliases without src/ or tests/.
+      - Recognize direct eliware-test commands and tools named for declared dependencies.
+      - Accept only static arguments in tool aliases and local launcher commands.
+      - Require source and test files when local launchers exist.
+      - Reject missing counterparts and orphan tests, and mismatched paths.
     donts:
       - Do not put implementation logic in scripts/.
       - Do not accept missing source or test files when scripts exist.
       - Do not accept orphan tests or unmatched source files.
+    examples:
+      - "Pass: a skills-only workspace with no local scripts, src/, or tests/."
+      - "Pass: a launcher imports a tested source function and forwards process.argv."
+      - "Fail: a launcher contains business logic or a source module has no test."
 
   - id: E-0.1.2.1.2
     dos:
       - Run Jest through eliware-test when a workspace contains code.
-      - Use the application Jest configuration and test tool rules for workspaces with code.
+      - Apply E-0.1.4.1.3 to workspaces with code.
+      - Include unimported src/ modules in coverage.
       - Require 100 percent statement, branch, function, and line coverage.
       - Skip Jest for workspaces without scripts or code.
     donts:

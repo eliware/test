@@ -8,6 +8,12 @@
 
 ### Changed
 
+- Check database profile environment names and reject database connection URLs.
+
+- Clarify shared convention rules, profile combinations, and reviewer responsibilities.
+
+- Allow workspace tool aliases without source trees. Allow public export barrels only in libraries.
+
 - Allow the database profile with private workspaces. Keep database test isolation rules.
 
 - Read repository map settings from `~/.test/.env` and query with `mysql2`. Skip SQL checks when access fails.

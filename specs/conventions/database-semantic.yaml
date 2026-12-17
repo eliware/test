@@ -3,68 +3,51 @@ description: Lists semantic rules for Eliware repositories with database code.
 directives:
   - id: E-0.1.13.0.0
     dos:
-      - Use a dedicated disposable database on localhost, 127.0.0.1, or ::1.
-      - Create the database for one test run.
-      - Delete the database when the run succeeds or fails.
-      - Use synthetic records only.
-      - Allow database client access to create, read, update, and delete synthetic records.
-      - Allow tests to create and delete their dedicated database or schema.
-      - Mock file-system calls, child-command calls, and external effects.
-      - Use a fixed clock or fake timers.
-      - Allow CI to start a local database server before tests start.
-      - Compare test targets, credentials, and cleanup with test code, CI files, and
-        database configuration.
+      - Apply these rules to repositories with database access or schema ownership.
+      - Mock database boundaries in unit tests.
+      - Use a dedicated disposable local database for integration tests.
+      - Use localhost, 127.0.0.1, or ::1 with synthetic records.
+      - Create and delete the test database for each integration run.
+      - Delete the test database after failures too.
+      - Allow CI to start a local database server.
+      - Compare test targets, credentials, and cleanup with code and CI.
     donts:
       - Do not use production endpoints, records, or credentials in tests or CI.
-      - Do not connect tests to a host other than localhost, 127.0.0.1, or ::1.
-      - Do not change files, launch processes, or invoke command-line tools in tests.
-      - Do not wait for wall-clock time or use uncontrolled timers in tests.
-      - Do not skip database tests from the test side-effect rules.
-      - Do not call mysql, Docker, or external commands from test code.
-    examples:
-      - "Use localhost with synthetic data. Delete the test database after each run."
+      - Do not connect tests to remote database hosts.
+      - Do not launch commands or modify files in unit tests.
+      - Do not use uncontrolled timers in tests.
 
   - id: E-0.1.13.0.1
     dos:
-      - Document persisted record invariants in schema or application documentation.
-      - Enforce unique identifiers with primary-key or unique constraints.
-      - Enforce required values with NOT NULL constraints.
-      - Enforce record references with foreign-key constraints.
-      - Enforce value limits with CHECK constraints when the database supports them.
-      - Validate other business rules before a write.
-      - Test accepted and rejected values for each business rule.
-      - Use one transaction when a write can make a stated invariant false.
-      - Test each failure path for a multi-record write.
-      - Verify that a failed write stores no records.
-      - Compare each invariant with schema definitions, write code, and database tests.
-      - Require a database constraint or application check for each stated invariant.
+      - Document the records and invariants that the repository reads.
+      - For writers, enforce required values, unique identifiers, and record references.
+      - For schema owners, compare invariants with schema constraints.
+      - Validate business rules before writes.
+      - Test accepted and rejected values for each write rule.
+      - Use a transaction when an incomplete write can violate an invariant.
+      - Verify that a failed write leaves no incomplete records.
     donts:
-      - Do not store records that fail required checks after a failed multi-record write.
+      - Do not require write or schema rules from read-only consumers.
 
   - id: E-0.1.13.0.2
     dos:
-      - Use a stable idempotency key with a unique database constraint, or make repeatable
-        calls return one documented database result.
-      - Test the same write two times with the same input or key.
+      - For repeatable writes, use a stable idempotency key or documented database behavior.
+      - Test two calls with the same input or key.
       - Verify stored records after each call.
-      - Mock external effects in repeated-write tests.
-      - Compare repeated-write claims with write code, database constraints, and tests.
+      - Compare repeated-write claims with code, constraints, and tests.
     donts:
       - Do not create duplicate records on the second call.
-      - Do not store a different undocumented result after the second call.
+      - Do not require write tests for read-only consumers.
       - Do not define connection retry or failover behavior in this rule.
 
   - id: E-0.1.13.0.3
     dos:
-      - Store each schema change in a tracked migration file.
+      - For schema changes, store each migration in a tracked file.
       - Give each migration a unique, ordered version.
       - Name the starting and ending schema versions.
-      - Name the migration version that changes the schema.
-      - Document the application version that uses the resulting schema.
-      - Compare each schema claim with migration files, schema definitions, application
-        version metadata, and linked procedures.
+      - Name the migration and application versions.
+      - Compare schema claims with migrations, definitions, and procedures.
     donts:
+      - Do not require migrations from repositories that do not own the schema.
       - Do not require concurrent use of previous and new application versions.
-      - Do not change schema without a tracked migration, starting and ending schema versions,
-        migration version, and application version.
       - Do not require an undocumented manual step.

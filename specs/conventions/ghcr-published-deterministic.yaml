@@ -26,6 +26,7 @@ directives:
         specs/workflows/ghcr.yaml."
       - Include line endings and the final newline in each match.
       - Keep specs/workflows/ghcr.yaml in the Eliware Test package.
+      - Compare workflow content locally without publishing an image.
     donts:
       - Do not use .github/workflows/publish.yaml for GHCR publication.
       - Do not create specs/workflows/ in a consumer repository.

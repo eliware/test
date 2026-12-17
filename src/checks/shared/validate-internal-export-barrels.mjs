@@ -26,9 +26,12 @@ export default async function validateInternalExportBarrels(
 }
 function collectPublicTargets(packageJson, options) {
   const library = options?.library ?? false;
-  const declarationTargets = library
-    ? [packageJson.types, packageJson.typings, ...collectDeclarationExports(packageJson.exports)]
-    : [];
+  if (!library) return new Set();
+  const declarationTargets = [
+    packageJson.types,
+    packageJson.typings,
+    ...collectDeclarationExports(packageJson.exports),
+  ];
   const targets = new Set();
   const visit = (value, allowBarePath, skipTypesCondition = false) => {
     if (typeof value === "string") {

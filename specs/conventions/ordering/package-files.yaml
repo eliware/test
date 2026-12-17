@@ -1,5 +1,5 @@
 version: "20.0"
-description: Defines required package.json.files order for npm packages.
+description: Defines required package.json.files entries and profile order for npm packages.
 orders:
   baseEntries:
     - src/

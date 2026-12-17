@@ -1,5 +1,5 @@
 version: "20.0"
-description: Defines canonical order for package.json.eliware.apply.
+description: Defines package.json.eliware.apply order independently of documentation sections.
 orders:
   profiles:
     - general

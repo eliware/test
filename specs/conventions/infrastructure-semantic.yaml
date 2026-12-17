@@ -10,6 +10,8 @@ directives:
         indexed specifications.
       - Document secret handling in maintained specifications.
       - Use a SHA-256 digest for each production Kubernetes image identifier.
+      - Verify deployed image identity from approved live records when available.
+      - Report unavailable live records without claiming deployment verification.
       - Keep target configuration canonical in committed repository files.
       - Compare target and platform claims with maintained configuration, schemas,
         validation code, workflows, and linked procedures.

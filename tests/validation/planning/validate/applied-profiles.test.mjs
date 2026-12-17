@@ -105,3 +105,22 @@ test("allows GHCR publication without application and with private", () => {
   expect(validate(["general", "ghcr-published", "private"])).toBeNull();
   expect(validate(["general", "application", "ghcr-published", "private"])).toBeNull();
 });
+
+test("checks every profile subset against the combination policy", () => {
+  const failures = [];
+  for (let mask = 0; mask < 2 ** order.length; mask++) {
+    const selected = order.filter((_, index) => Boolean(mask & (1 << index)));
+    const expected =
+      selected.includes("general") &&
+      selected.every((name) => {
+        const rule = policy.profiles[name];
+        return (
+          rule.requires.every((required) => selected.includes(required)) &&
+          (!rule.requiresAny.length || rule.requiresAny.some((item) => selected.includes(item))) &&
+          !rule.prohibits.some((item) => selected.includes(item))
+        );
+      });
+    if ((validate(selected) === null) !== expected) failures.push(selected);
+  }
+  expect(failures).toEqual([]);
+});

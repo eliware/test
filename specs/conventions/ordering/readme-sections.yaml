@@ -1,7 +1,8 @@
 version: "20.0"
+# Database, publication and private profiles add no standalone content sections.
 description: >-
   Defines README section order. Profile sections follow profileOrder. Shared sections come
-  before sections of the first matching profile.
+  before sections of the first matching profile. Merge shared headings once.
 orders:
   header:
     - brand

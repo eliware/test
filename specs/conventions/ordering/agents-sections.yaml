@@ -1,5 +1,6 @@
 version: "20.0"
-description: Defines cross-profile section order in AGENTS.md.
+# General and npm-published add no AGENTS.md headings. Merge shared headings once.
+description: Defines AGENTS.md section order independently of package profile order.
 orders:
   baseSections:
     - Project

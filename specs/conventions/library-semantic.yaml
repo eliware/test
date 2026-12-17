@@ -27,6 +27,8 @@ directives:
       - Keep coordinator tests for calls and results across module boundaries.
       - Allow replaceable external dependencies.
       - Keep entrypoints simple.
+      - Examine public compatibility and side effects against the documented contract.
+      - Examine test isolation for file, process, network, and database effects.
       - Remove superseded compatibility branches, aliases, and fallbacks.
       - Add a direct dependency for each lower-level package that provides a function the
         library uses.

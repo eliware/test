@@ -8,6 +8,7 @@ directives:
       - Describe each command and event purpose and result shown by handler code and
         tests.
       - Compare localized message meaning across locale files and the en-US.json source.
+      - Examine translation meaning, required intents, and permission sufficiency.
       - Use placeholder bot credentials and name a test bot and test server in each
         copyable connection command.
       - Mark each command that connects a live bot or exposes a live bot.

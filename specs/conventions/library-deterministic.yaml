@@ -38,53 +38,22 @@ directives:
 
   - id: E-0.1.3.1.2
     dos:
-      - Mirror each src/ .mjs file with exactly one same-path tests/ .test.mjs file.
+      - Apply the source, test, and line rules in E-0.1.4.1.2.
       - Keep library implementation in src/.
-      - Export no more than one method from each implementation module.
-      - Use a default export for that method.
-      - Keep helper methods private to the implementation module.
-      - Do not apply the single-method limit to public pure export barrels and re-export modules.
-      - Do not apply the single-method limit to the library main export module.
-      - Allow pure export barrels only for primary public entrypoints or indexes.
-      - Give each test file a matching source path and an executable Jest test callback.
-      - Keep unmatched fixtures, snapshots, generators, and test support in root
-        test-fixtures/.
-      - Keep generated test output in ignored artifacts/.
-      - Limit each src/ .mjs file to 150 physical lines and each tests/ .test.mjs file to 300.
-      - Include empty lines, comments, and the final unterminated line in counts.
+      - Allow pure export barrels for primary public entrypoints or indexes.
+      - Allow the library main export module to expose multiple methods.
     donts:
-      - Do not exclude source files from mirroring or line limits for coverage exclusions.
-      - Do not put generated output or unmatched tests and support files in src/ or
-        tests/.
-      - Do not count skipped, todo, or describe-only declarations in executable test totals.
+      - Do not use internal convenience barrels.
     examples:
       - /eliware/library-template/src/create-greeting.mjs
       - /eliware/library-template/tests/create-greeting.test.mjs
 
   - id: E-0.1.3.1.3
     dos:
-      - Run required Jest tests through eliware-test with the exact configuration shown.
-      - Apply test-tool allowances from specs/directives.yaml only to @eliware/test.
-      - Use mocked file-system calls in each test suite.
-      - Mock file-handle write methods or inject mocked file handles.
-      - Allow network requests to localhost only.
-      - Use fake timers or injected fixed clocks.
-      - Mock child-command calls and other external effects.
-      - Use Istanbul coverage for production .mjs files in src/.
-      - Require 100 percent statements, branches, functions, and lines with zero uncovered
-        lines.
-      - Allow coverage exclusions only in the exact primary public entrypoint.
-      - Allow Istanbul ignore directives there only when it is a pure export barrel.
-      - Keep console and child-command output out of passing test runs.
+      - Apply the Jest and coverage rules in E-0.1.4.1.3.
+      - Allow coverage exclusions only in the primary public export barrel.
+      - Allow Istanbul ignore directives there only for pure exports.
     donts:
-      - Do not modify files in tests.
-      - Do not access external network services in tests.
-      - Do not launch OS commands or command-line tools in tests.
-      - Do not use wall-clock waits, sleeps, or uncontrolled timers in tests.
-      - Do not invoke Jest or coverage tools directly in consumer repositories.
-      - Do not use a second test runner.
-      - Do not use a second coverage engine.
-      - Do not add second Jest configuration.
-      - Do not ignore coverage in other production modules.
+      - Do not exclude library source modules from mirroring or line limits.
     examples:
       - /eliware/library-template/package.json

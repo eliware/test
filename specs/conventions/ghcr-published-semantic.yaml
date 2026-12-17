@@ -10,7 +10,7 @@ directives:
       - Do not combine publication and deployment permissions.
       - Check that publication workflows do not start automatic deployments through called
         workflows or external services.
-      - Use latest only for a mutable convenience alias.
+      - Use a mutable latest alias only when publication policy allows it.
       - Compare image claims with workflow files, build definitions, package metadata, and
         deployment documentation.
     donts:

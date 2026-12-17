@@ -20,6 +20,7 @@ directives:
       - When no SQL record exists, validate package metadata through the general rules.
       - Fail when a completed query returns an invalid result or response.
       - Read connection settings from the current user's .test/.env file.
+      - Apply the database profile only when repository code needs database rules.
       - Honor the configured TLS options.
       - Use parameterized queries and close each connection.
       - Give convention exemptions unique known check IDs, nonempty reasons, approver Eli,
@@ -27,6 +28,10 @@ directives:
       - Allow stage:audit exemptions with unique GitHub Advisory IDs and a valid expiry.
       - Allow an optional unique paths array of repository-relative paths in each exemption.
       - Allow advisory IDs only for stage:audit exemptions.
+      - Require advisory IDs and omit paths for stage:audit exemptions.
+      - Allow only listed advisories in audit findings with high severity or above.
+      - Count an expiry date as valid through the end of that UTC day.
+      - Reject the exemption after its expiry date.
       - Match a path exactly when it has no wildcard.
       - Let * match in one path segment.
       - Let ** match zero or more path segments.
@@ -36,12 +41,19 @@ directives:
       - Skip listed paths only in the named rule's check.
     examples:
       - '{"id":"E-38","apply":["general"],"exempt":[]}'
+      - >-
+        Narrow: {"ruleId":"E-0.1.4.1.3","paths":["src/legacy.mjs"],"reason":"Migration",
+        "approver":"Eli","approvalTimestamp":"2026-01-01T00:00:00Z","expiry":null}
+      - >-
+        Whole rule: {"ruleId":"E-0.1.4.1.3","paths":[],"reason":"Migration",
+        "approver":"Eli","approvalTimestamp":"2026-01-01T00:00:00Z","expiry":null}
     donts:
       - Do not add unknown eliware keys.
       - Do not accept expired or malformed exemptions.
       - Do not use AGENTS.md to supply exemption metadata.
       - Do not require SQL access when the connection or query fails.
       - Do not store database credentials or settings in consumer repositories.
+      - Do not require the database profile for the harness repository lookup.
 
   - id: E-0.1.0.1.1
     dos:
@@ -193,6 +205,8 @@ directives:
       - Run `npm test` for aggregate validation with lint and format checks.
       - Give other scripts nonempty commands.
       - Put local validator files called by package scripts under scripts/.
+      - For workspaces, use scripts/ for local launchers under E-0.1.2.1.1.
+      - Allow tool-only aliases without src/ or tests/ in workspaces.
       - Name local validator entry files with validate, validator, check, preflight, verify,
         or audit.
       - Allow package scripts to call installed tools directly.
@@ -210,8 +224,12 @@ directives:
       - Do not add standalone Prettier configuration or a .prettierignore file.
       - Do not add publication commands to package scripts.
       - Do not create or upload GitHub releases from package scripts.
-      - Do not inspect files under scripts/ differently from other repository files.
+      - Do not allow inline workspace logic to bypass source and test rules.
       - Do not parse shell wrappers or command chains to find script paths.
+    examples:
+      - 'Pass: "report": "node scripts/report.mjs" with a tested source module.'
+      - 'Pass: "report": "installed-tool --help" for a tool-only alias.'
+      - 'Fail: "report": "node -e runBusinessLogic()" in a workspace.'
 
   - id: E-0.1.0.1.6
     dos:

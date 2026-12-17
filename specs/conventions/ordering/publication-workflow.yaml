@@ -1,5 +1,5 @@
 version: "20.0"
-description: Defines publication profile order and canonical workflow file names.
+description: Defines publication profile order and workflow names.
 orders:
   profiles:
     - npm-published
