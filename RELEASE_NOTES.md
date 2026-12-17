@@ -2,21 +2,21 @@
 
 ## 20.0.0 — 2026-12-17
 
+### Breaking changes
+
+- Use a local `~/.test/.env` file for optional repository-map access. The general check uses `mysql2` for SQL access.
+
 ### Added
 
+- Check standard MySQL environment names, empty example credentials, and duplicate declarations. Reject connection URLs and repository-specific prefixes.
 - Validate workspace launchers, mirrored Jest tests, and full source coverage when workspace code exists.
+- Allow database workspaces and support D1 bindings without MySQL credentials.
 
 ### Changed
 
-- Check database profile environment names and reject database connection URLs.
-
-- Clarify shared convention rules, profile combinations, and reviewer responsibilities.
-
-- Allow workspace tool aliases without source trees. Allow public export barrels only in libraries.
-
-- Allow the database profile with private workspaces. Keep database test isolation rules.
-
-- Read repository map settings from `~/.test/.env` and query with `mysql2`. Skip SQL checks when access fails.
+- Align profile combinations, shared conventions, and reviewer responsibilities.
+- Allow tool-only workspace aliases without source trees. Limit public export barrels to libraries.
+- Skip repository-map checks when settings or SQL access are unavailable. Report invalid results and metadata mismatches.
 
 ## 19.2.0 — 2026-12-16
 

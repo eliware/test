@@ -168,6 +168,24 @@ Release-note validation requires a full Git history and all repository tags.
 It checks that each prior release entry has a matching `v<version>` tag.
 Set `fetch-depth: 0` on `actions/checkout` in GitHub Actions.
 
+## Database profile
+
+The database profile checks static MySQL environment names in `src/`, `bin/`, and `scripts/`.
+It also checks `.env.example` when that file exists.
+
+Use `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE`.
+Use `MYSQL_SSL` or `MYSQL_TLS_CA_FILE` for optional TLS settings.
+Use `MYSQL_READHOST` and `MYSQL_READPORT` for an optional read replica.
+
+Declare each referenced variable once in `.env.example`.
+Use empty credential values in the example file.
+The check rejects connection URLs, other names, and repository-specific prefixes.
+Cloudflare D1 bindings do not require MySQL settings.
+
+Workspace repositories with code use the application layout and Jest coverage rules.
+Keep launchers in `scripts/` and implementation modules in `src/`.
+Workspaces with only skills or tool aliases can omit source files and tests.
+
 ## Package metadata and links
 
 The general check uses `mysql2` to query the `repo_map` database.

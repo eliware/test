@@ -17,7 +17,7 @@ Use this table to select profiles:
 | `cli`            | An application with a command-line interface.                     |
 | `web`            | An application with a web interface.                              |
 | `discord`        | A Discord bot or application.                                     |
-| `database`       | An application or workspace with database-specific requirements.  |
+| `database`       | An application or workspace with database requirements.           |
 | `infrastructure` | A private repository that defines infrastructure.                 |
 | `npm-published`  | A repository that publishes an npm package.                       |
 | `ghcr-published` | A repository that publishes an image to GHCR.                     |
@@ -45,6 +45,7 @@ You can combine these profiles when the central policy allows them.
 Apply `database` when runtime code reads or writes stored data.
 The profile requires `application` or `workspace`.
 Read the central policy before you combine it with other profiles.
+For MySQL, use the [standard environment names](validation.md#database-profile). D1 bindings use no MySQL credentials.
 
 ## Add publication profiles
 
@@ -123,7 +124,7 @@ Read the semantic file for the rules that the CLI does not enforce.
 | Workspace      | [workspace-deterministic.yaml](../specs/conventions/workspace-deterministic.yaml)           | [workspace-semantic.yaml](../specs/conventions/workspace-semantic.yaml)           |
 | Library        | [library-deterministic.yaml](../specs/conventions/library-deterministic.yaml)               | [library-semantic.yaml](../specs/conventions/library-semantic.yaml)               |
 | Application    | [application-deterministic.yaml](../specs/conventions/application-deterministic.yaml)       | [application-semantic.yaml](../specs/conventions/application-semantic.yaml)       |
-| Database       | None                                                                                        | [database-semantic.yaml](../specs/conventions/database-semantic.yaml)             |
+| Database       | [database-deterministic.yaml](../specs/conventions/database-deterministic.yaml)             | [database-semantic.yaml](../specs/conventions/database-semantic.yaml)             |
 | CLI            | [cli-deterministic.yaml](../specs/conventions/cli-deterministic.yaml)                       | [cli-semantic.yaml](../specs/conventions/cli-semantic.yaml)                       |
 | Web            | [web-deterministic.yaml](../specs/conventions/web-deterministic.yaml)                       | [web-semantic.yaml](../specs/conventions/web-semantic.yaml)                       |
 | Discord        | [discord-deterministic.yaml](../specs/conventions/discord-deterministic.yaml)               | [discord-semantic.yaml](../specs/conventions/discord-semantic.yaml)               |
