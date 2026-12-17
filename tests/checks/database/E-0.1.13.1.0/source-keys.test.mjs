@@ -50,3 +50,14 @@ test("checks computed process environment references", () => {
   `;
   expect(collect(source)).toEqual(["MYSQL_HOST", "MYSQL_URL", "MYSQL_USER"]);
 });
+
+test("checks static template keys without resolving dynamic expressions", () => {
+  const source = [
+    "const url = process.env[`MYSQL_URL`];",
+    "const host = process[`env`][`MYSQL_HOST`];",
+    "const { [`MYSQL_USER`]: user } = env;",
+    "const dynamic = env[`MYSQL_${name}`];",
+    "const unknown = process[`en${name}`].MYSQL_PASSWORD;",
+  ].join("\n");
+  expect(collect(source)).toEqual(["MYSQL_HOST", "MYSQL_URL", "MYSQL_USER"]);
+});

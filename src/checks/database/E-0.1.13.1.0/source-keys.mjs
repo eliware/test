@@ -38,14 +38,19 @@ export default function collectDatabaseSourceKeys(source) {
       ["MemberExpression", "OptionalMemberExpression"].includes(node.type) &&
       isEnvironment(node.object)
     )
-      add(node.computed ? node.property.value : node.property.name);
+      add(node.computed ? staticString(node.property) : node.property.name);
     if (
       node.type === "VariableDeclarator" &&
       node.id.type === "ObjectPattern" &&
       isEnvironment(node.init)
     )
       for (const property of node.id.properties)
-        if (property.type === "ObjectProperty") add(property.key.name ?? property.key.value);
+        if (property.type === "ObjectProperty")
+          add(
+            property.computed
+              ? staticString(property.key)
+              : (property.key.name ?? property.key.value),
+          );
     return false;
   });
   return [...keys].sort();
@@ -58,7 +63,14 @@ function isEnvironment(node) {
       node.object.type === "Identifier" &&
       node.object.name === "process" &&
       (node.computed
-        ? node.property.type === "StringLiteral" && node.property.value === "env"
+        ? staticString(node.property) === "env"
         : node.property.type === "Identifier" && node.property.name === "env"))
   );
+}
+
+function staticString(node) {
+  if (node.type === "StringLiteral") return node.value;
+  if (node.type === "TemplateLiteral" && node.expressions.length === 0)
+    return node.quasis[0].value.cooked;
+  return undefined;
 }
