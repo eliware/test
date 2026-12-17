@@ -16,3 +16,27 @@ directives:
       - /eliware/workspace-template/AGENTS.md
       - /eliware/workspace-template/README.md
       - /eliware/workspace-template/skills/deploy-component/SKILL.md
+
+  - id: E-0.1.2.1.1
+    dos:
+      - Keep executable launchers in scripts/ and implementation modules in src/.
+      - Limit launchers to calls to source modules and passing inputs, results, and exit status.
+      - Apply the application module rules to workspace source and test files.
+      - Mirror each src/ .mjs file with exactly one same-path tests/ .test.mjs file.
+      - Require an executable Jest test in each test file.
+      - Limit source files to 150 lines and test files to 300 lines.
+      - Allow workspaces without scripts or code to omit src/ and tests/.
+    donts:
+      - Do not put implementation logic in scripts/.
+      - Do not accept missing source or test files when scripts exist.
+      - Do not accept orphan tests or unmatched source files.
+
+  - id: E-0.1.2.1.2
+    dos:
+      - Run Jest through eliware-test when a workspace contains code.
+      - Use the application Jest configuration and test tool rules for workspaces with code.
+      - Require 100 percent statement, branch, function, and line coverage.
+      - Skip Jest for workspaces without scripts or code.
+    donts:
+      - Do not require Jest configuration for workspaces without code.
+      - Do not use a different test runner or coverage engine.

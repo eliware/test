@@ -5,13 +5,15 @@ import selectExecutionChecks from "../select-execution-checks.mjs";
 import collectValidationInventoryOptions from "../collect-validation-inventory-options.mjs";
 import shouldExecuteJest from "../should-execute-jest.mjs";
 import validateAppliedProfiles from "../validate/applied-profiles.mjs";
+import hasWorkspaceCode from "../../../checks/workspace/has-workspace-code.mjs";
 export default async function prepareValidationPlan(root, ignoredRuleIds, options, dependencies) {
   const packageJson = await dependencies.loadValidationTarget(root);
   const conventions = readConventionConfig(packageJson);
   const policy = await dependencies.readProfileCombinationPolicy();
   const profileFailure = validateAppliedProfiles(conventions.apply, policy);
   if (profileFailure) throw new Error(profileFailure);
-  const executeJest = shouldExecuteJest(options.executeJest, conventions.apply);
+  const requestedJest = options.executeJest;
+  const executeJest = shouldExecuteJest(requestedJest, conventions.apply);
   options = {
     ...options,
     executeJest,
@@ -27,14 +29,19 @@ export default async function prepareValidationPlan(root, ignoredRuleIds, option
     allChecks,
     ignoredRuleIds,
   );
-  return {
-    checks: executionChecks,
-    context: createValidationContext(root, packageJson, {
-      ...options,
-      focusedScope,
-      ...inventoryOptions,
-      findRepositoryEntries: dependencies.findRepositoryEntries,
-    }),
-    exemptions,
-  };
+  const context = createValidationContext(root, packageJson, {
+    ...options,
+    focusedScope,
+    ...inventoryOptions,
+    findRepositoryEntries: dependencies.findRepositoryEntries,
+  });
+  if (conventions.apply.includes("workspace") && requestedJest !== false) {
+    const entries = await context.repositoryInventory.entries();
+    context.executeJest = shouldExecuteJest(
+      requestedJest,
+      conventions.apply,
+      hasWorkspaceCode(entries, packageJson),
+    );
+  }
+  return { checks: executionChecks, context, exemptions };
 }

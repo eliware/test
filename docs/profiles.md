@@ -17,7 +17,7 @@ Use this table to select profiles:
 | `cli`            | An application with a command-line interface.                     |
 | `web`            | An application with a web interface.                              |
 | `discord`        | A Discord bot or application.                                     |
-| `database`       | An application with database-specific requirements.               |
+| `database`       | An application or workspace with database-specific requirements.  |
 | `infrastructure` | A private repository that defines infrastructure.                 |
 | `npm-published`  | A repository that publishes an npm package.                       |
 | `ghcr-published` | A repository that publishes an image to GHCR.                     |
@@ -43,6 +43,7 @@ You can combine these profiles when the central policy allows them.
 ## Add the database profile
 
 Apply `database` when runtime code reads or writes stored data.
+The profile requires `application` or `workspace`.
 Read the central policy before you combine it with other profiles.
 
 ## Add publication profiles
@@ -93,6 +94,15 @@ A private workspace can use this list:
 ```json
 ["general", "workspace", "private"]
 ```
+
+A private workspace with database code can use this list:
+
+```json
+["general", "workspace", "database", "private"]
+```
+
+Workspaces with code use the same Jest and coverage rules as applications.
+Workspaces without scripts or code can omit `src/` and `tests/`.
 
 A CLI package published to npm can use this list:
 

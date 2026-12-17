@@ -34,9 +34,9 @@ profiles:
     requiresAny: []
     prohibits: [library, workspace, infrastructure]
   database:
-    requires: [general, application]
-    requiresAny: []
-    prohibits: [library, workspace, infrastructure]
+    requires: [general]
+    requiresAny: [application, workspace]
+    prohibits: [library, infrastructure]
   workspace:
     requires: [general, private]
     requiresAny: []
@@ -46,7 +46,6 @@ profiles:
       - cli
       - web
       - discord
-      - database
       - infrastructure
       - npm-published
       - ghcr-published

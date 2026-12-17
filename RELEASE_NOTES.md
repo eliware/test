@@ -2,7 +2,13 @@
 
 ## 20.0.0 — 2026-12-17
 
+### Added
+
+- Validate workspace launchers, mirrored Jest tests, and full source coverage when workspace code exists.
+
 ### Changed
+
+- Allow the database profile with private workspaces. Keep database test isolation rules.
 
 - Read repository map settings from `~/.test/.env` and query with `mysql2`. Skip SQL checks when access fails.
 

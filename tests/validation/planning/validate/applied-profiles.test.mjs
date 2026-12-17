@@ -64,6 +64,16 @@ test("requires application or library with npm-published", () => {
   expect(validate(["general", "application", "npm-published"])).toBeNull();
   expect(validate(["general", "library", "npm-published"])).toBeNull();
 });
+
+test("allows database workspaces and retains database prerequisites", () => {
+  expect(validate(["general", "workspace", "database", "private"])).toBeNull();
+  expect(validate(["general", "application", "database"])).toBeNull();
+  expect(validate(["general", "database"])).toContain("at least one of: application, workspace");
+  expect(validate(["general", "workspace", "database"])).toContain("private");
+  expect(validate(["general", "library", "application", "database", "npm-published"])).toContain(
+    "conflict",
+  );
+});
 test("accepts empty requiresAny lists without added requirements", () => {
   expect(validate(["general"])).toBeNull();
   expect(validate(["general", "application"])).toBeNull();

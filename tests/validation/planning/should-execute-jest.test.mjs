@@ -11,3 +11,11 @@ test.each([
 ])("applies the Jest execution policy for %s and %j", (option, profiles, expected) => {
   expect(shouldExecuteJest(option, profiles)).toBe(expected);
 });
+
+test.each([
+  [true, true, true],
+  [true, false, false],
+  [false, true, false],
+])("applies workspace Jest policy", (option, hasCode, expected) => {
+  expect(shouldExecuteJest(option, ["general", "workspace"], hasCode)).toBe(expected);
+});

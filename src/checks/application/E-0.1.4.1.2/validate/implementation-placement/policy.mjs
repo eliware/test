@@ -8,6 +8,7 @@ export default function createImplementationPlacementPolicy(profiles, packageJso
   const allowedRootFiles = profiles.includes("web") ? new Set(["webpack.config.mjs"]) : new Set();
   const allowedDiscoveryPath = new RegExp(`^(?:${discoveryRoots.join("|")})/`, "u");
   return (path) =>
+    (profiles.includes("workspace") && path.startsWith("scripts/")) ||
     validatorPaths.has(path) ||
     allowedRootFiles.has(path) ||
     allowedRoots.test(path) ||

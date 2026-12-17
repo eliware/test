@@ -17,3 +17,8 @@ test("selects discovery and root-file allowances for active profiles", () => {
   expect(isAllowed("commands/start.mjs")).toBe(true);
   expect(isAllowed("webpack.config.mjs")).toBe(true);
 });
+
+test("allows workspace launchers under scripts only for workspaces", () => {
+  expect(createImplementationPlacementPolicy(["workspace"], {})("scripts/run.mjs")).toBe(true);
+  expect(createImplementationPlacementPolicy(["general"], {})("scripts/run.mjs")).toBe(false);
+});

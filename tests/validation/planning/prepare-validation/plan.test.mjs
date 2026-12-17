@@ -2,6 +2,26 @@ import { expect, jest, test } from "@jest/globals";
 import prepareValidationPlan from "../../../../src/validation/planning/prepare-validation/plan.mjs";
 import prepareValidationExemptions from "../../../../src/validation/planning/prepare-validation/exemptions.mjs";
 import readProfileCombinationPolicy from "../../../../src/validation/planning/read/profile-combination-policy.mjs";
+
+test.each([
+  [[], true, false],
+  [[{ path: "src", type: "directory" }], true, true],
+  [[{ path: "src", type: "directory" }], false, false],
+])("selects Jest for workspace code", async (entries, executeJest, expected) => {
+  const dependencies = {
+    readProfileCombinationPolicy,
+    loadValidationTarget: async () => ({
+      eliware: { apply: ["general", "workspace", "database", "private"] },
+    }),
+    discoverAllChecks: async () => [],
+    selectConventionChecks: async () => [],
+    validateBundledDirectiveCompleteness: async () => {},
+    prepareValidationExemptions: () => new Set(),
+    findRepositoryEntries: async () => entries,
+  };
+  const plan = await prepareValidationPlan("/repo", [], { executeJest }, dependencies);
+  expect(plan.context.executeJest).toBe(expected);
+});
 test("prepares a focused validation plan with context and exemptions", async () => {
   const checks = ["E-0.1.4", "E-0.1.130.13", "E-0.1.130.14", "E-0.1.130.15", "E-0.1.130.10"].map(
     (ruleId) => ({
