@@ -29,3 +29,13 @@ test("detects database URLs without returning credentials", () => {
   expect(collect("const url = `mariadb://${host}/db`;")).toEqual(["database URL literal"]);
   expect(collect("const value = tag`" + String.fromCharCode(92) + "u{invalid}`;")).toEqual([]);
 });
+
+test("checks optional environment access and calls", () => {
+  const source = `
+    const url = process.env?.MYSQL_URL;
+    const host = env?.["REPO_MAP_DB_HOST"];
+    const user = process?.env?.MYSQL_USER;
+    const value = readEnvironment?.(env, "MYSQL_PORT");
+  `;
+  expect(collect(source)).toEqual(["MYSQL_PORT", "MYSQL_URL", "MYSQL_USER", "REPO_MAP_DB_HOST"]);
+});

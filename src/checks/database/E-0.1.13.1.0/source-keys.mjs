@@ -16,7 +16,10 @@ export default function collectDatabaseSourceKeys(source) {
       node.init?.type === "ArrayExpression"
     )
       for (const item of node.init.elements) if (item?.type === "StringLiteral") add(item.value);
-    if (node.type === "CallExpression" && node.arguments.some(isEnvironment))
+    if (
+      ["CallExpression", "OptionalCallExpression"].includes(node.type) &&
+      node.arguments.some(isEnvironment)
+    )
       for (const argument of node.arguments)
         if (argument.type === "StringLiteral") add(argument.value);
     if (
@@ -31,7 +34,10 @@ export default function collectDatabaseSourceKeys(source) {
       )
     )
       keys.add("database URL literal");
-    if (node.type === "MemberExpression" && isEnvironment(node.object))
+    if (
+      ["MemberExpression", "OptionalMemberExpression"].includes(node.type) &&
+      isEnvironment(node.object)
+    )
       add(node.computed ? node.property.value : node.property.name);
     if (
       node.type === "VariableDeclarator" &&
@@ -48,7 +54,7 @@ export default function collectDatabaseSourceKeys(source) {
 function isEnvironment(node) {
   return (
     (node?.type === "Identifier" && node.name === "env") ||
-    (node?.type === "MemberExpression" &&
+    (["MemberExpression", "OptionalMemberExpression"].includes(node?.type) &&
       !node.computed &&
       node.object.type === "Identifier" &&
       node.object.name === "process" &&
