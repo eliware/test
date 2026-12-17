@@ -39,3 +39,14 @@ test("checks optional environment access and calls", () => {
   `;
   expect(collect(source)).toEqual(["MYSQL_PORT", "MYSQL_URL", "MYSQL_USER", "REPO_MAP_DB_HOST"]);
 });
+
+test("checks computed process environment references", () => {
+  const source = `
+    const url = process["env"].MYSQL_URL;
+    const { MYSQL_USER } = process["env"];
+    const host = process?.["env"]?.["MYSQL_HOST"];
+    const ignored = process[key].MYSQL_PASSWORD;
+    const other = process["other"].MYSQL_PORT;
+  `;
+  expect(collect(source)).toEqual(["MYSQL_HOST", "MYSQL_URL", "MYSQL_USER"]);
+});

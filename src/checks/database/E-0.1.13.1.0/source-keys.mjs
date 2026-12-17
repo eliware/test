@@ -55,10 +55,10 @@ function isEnvironment(node) {
   return (
     (node?.type === "Identifier" && node.name === "env") ||
     (["MemberExpression", "OptionalMemberExpression"].includes(node?.type) &&
-      !node.computed &&
       node.object.type === "Identifier" &&
       node.object.name === "process" &&
-      node.property.type === "Identifier" &&
-      node.property.name === "env")
+      (node.computed
+        ? node.property.type === "StringLiteral" && node.property.value === "env"
+        : node.property.type === "Identifier" && node.property.name === "env"))
   );
 }
