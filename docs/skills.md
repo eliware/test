@@ -39,6 +39,19 @@ Set `policy.allow_implicit_invocation` to `false` so the skill only runs when se
 
 Use interface metadata when a compatible client can show it.
 
+## Validate workspace code
+
+Keep implementation modules in `src/`.
+Keep executable launchers in `scripts/`.
+A launcher can call a source module and forward arguments or exit status.
+Mirror each source module with a matching `.test.mjs` file in `tests/`.
+Workspaces with code use the application Jest and coverage rules.
+Require full statement, branch, function, and line coverage.
+
+A workspace with only skills or tool aliases can omit `src/` and `tests/`.
+Tool aliases can call `eliware-test` or a declared dependency directly.
+Use static arguments for tool aliases.
+
 ## What the workspace check reports
 
 The workspace check discovers skill folders from files under `skills/`.

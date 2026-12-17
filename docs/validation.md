@@ -177,7 +177,7 @@ Use `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATAB
 Use `MYSQL_SSL` or `MYSQL_TLS_CA_FILE` for optional TLS settings.
 Use `MYSQL_READHOST` and `MYSQL_READPORT` for an optional read replica.
 
-Declare each referenced variable once in `.env.example`.
+If code references a MySQL variable, declare it once in `.env.example`.
 Use empty credential values in the example file.
 The check rejects connection URLs, other names, and repository-specific prefixes.
 Cloudflare D1 bindings do not require MySQL settings.
@@ -212,6 +212,9 @@ It does not resolve symlink targets.
 
 Keep secrets out of child command output.
 The CLI redacts known secrets when it writes diagnostics.
+The CLI also redacts recognized credential assignments, SQL URLs, and PEM blocks across output chunks.
+PEM is a text format for keys and certificates.
+The CLI can omit oversized URLs or incomplete keys.
 That redaction cannot find all secrets.
 
 ## README and AGENTS sections
