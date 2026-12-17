@@ -1,13 +1,13 @@
-version: "19.2"
+version: "20.0"
 description: Defines deterministic requirements shared by Eliware repositories.
 directives:
   - id: E-0.1.0.1.0
     dos:
       - Set id to the assigned repository E-number.
-      - When the mysql CLI exists, query the preconfigured repo_map database for this
+      - When user database settings exist, query repo_map with mysql2 for this
         repository's full name.
-      - Skip SQL repository checks when the mysql CLI is unavailable.
-      - Skip SQL repository checks when the client cannot connect to a database server.
+      - Skip SQL repository checks when user database settings are unavailable.
+      - Skip SQL repository checks when the connection or query fails.
       - When the SQL record exists, match package.json eliware.id, description, keywords,
         and applied profiles.
       - Compare SQL keywords and profiles as unordered sets.
@@ -18,9 +18,10 @@ directives:
       - Compare approval timestamps by their UTC instant.
       - Compare exemption paths and advisory IDs as unordered sets.
       - When no SQL record exists, validate package metadata through the general rules.
-      - Fail when a working SQL connection returns an invalid query result or response.
-      - Use the configured mysql CLI connection without repository-specific credentials or
-        settings.
+      - Fail when a completed query returns an invalid result or response.
+      - Read connection settings from the current user's .test/.env file.
+      - Honor the configured TLS options.
+      - Use parameterized queries and close each connection.
       - Give convention exemptions unique known check IDs, nonempty reasons, approver Eli,
         valid approvalTimestamp, and valid expiry or null.
       - Allow stage:audit exemptions with unique GitHub Advisory IDs and a valid expiry.
@@ -39,8 +40,8 @@ directives:
       - Do not add unknown eliware keys.
       - Do not accept expired or malformed exemptions.
       - Do not use AGENTS.md to supply exemption metadata.
-      - Do not require mysql or SQL access when the mysql CLI is unavailable.
-      - Do not add a MySQL driver, credentials, or database settings to consumer repositories.
+      - Do not require SQL access when the connection or query fails.
+      - Do not store database credentials or settings in consumer repositories.
 
   - id: E-0.1.0.1.1
     dos:

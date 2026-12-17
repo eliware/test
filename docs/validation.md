@@ -170,16 +170,18 @@ Set `fetch-depth: 0` on `actions/checkout` in GitHub Actions.
 
 ## Package metadata and links
 
-When the `mysql` CLI exists, the general check queries the preconfigured `repo_map` database.
+The general check uses `mysql2` to query the `repo_map` database.
 It finds a record by the full repository name derived from `package.json.name`.
 It checks the repository ID, description, keyword set, profile set, and exemptions against package metadata.
 
 The SQL ID is an integer. The check adds the `E-` prefix before comparing it with `package.json.eliware.id`.
 The check compares profile order separately through the canonical profile rules.
-When the client or server is unavailable, or no record exists, package metadata remains sufficient for validation.
 
-When the connection works but a query fails or returns invalid data, the general check reports an error.
-The check uses the configured MySQL client connection. Consumer repositories require no database setup or driver.
+The check reads the current user's `~/.test/.env` file.
+The optional `MYSQL_SSL` value contains a JSON object with TLS options.
+Missing settings, connection failures, query failures, and missing records skip SQL checks.
+Invalid results and mismatched metadata fail validation.
+Consumer repositories require no database settings.
 
 The CLI checks local README links and fragments without network access.
 It does not check if an external website responds.

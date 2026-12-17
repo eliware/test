@@ -1,41 +1,36 @@
-import execute from "../../../validation/shared/process/execute-child-process.mjs";
+import { createConnection } from "mysql2/promise";
+import readDatabaseConfig from "./read-database-config.mjs";
 
-export default async function loadRepositoryRecord(root, packageJson, { run = execute } = {}) {
+export default async function loadRepositoryRecord(
+  root,
+  packageJson,
+  { readConfig = readDatabaseConfig, connect = createConnection } = {},
+) {
   const match = /^@eliware\/([^/]+)$/u.exec(packageJson?.name ?? "");
   if (!match) return { available: true, record: null, error: null };
-  const repository = `eliware/${match[1]}`;
-  const repositoryHex = Buffer.from(repository, "utf8").toString("hex");
-  const query = `SET time_zone = '+00:00'; ${recordQuery(repositoryHex)}`;
-  let result;
+  const unavailable = { available: false, record: null, error: null };
+  let connection;
+  let rows;
   try {
-    result = await run(
-      "mysql",
-      ["--batch", "--raw", "--skip-column-names", "-D", "repo_map", "-e", query],
-      {
-        cwd: root,
-        maxOutputLength: 1_000_000,
-      },
-    );
-  } catch (error) {
-    if (error.code === "ENOENT") return { available: false, record: null, error: null };
-    return {
-      available: true,
-      record: null,
-      error: `SQL repository lookup failed: ${error.message}`,
-    };
+    const config = await readConfig();
+    if (!config) return unavailable;
+    connection = await connect(config);
+    await connection.query("SET time_zone = '+00:00'");
+    [rows] = await connection.execute(recordQuery(), [`eliware/${match[1]}`]);
+  } catch {
+    return unavailable;
+  } finally {
+    try {
+      await connection?.end();
+    } catch {
+      // Cleanup must not expose connection details or replace the lookup result.
+    }
   }
-  if (result.code !== 0 && isUnavailableConnection(result.stderr))
-    return { available: false, record: null, error: null };
-  if (result.code !== 0)
-    return {
-      available: true,
-      record: null,
-      error: `SQL repository lookup failed with exit code ${result.code}: ${result.stderr.trim()}`,
-    };
-  const output = result.stdout.trim();
-  if (!output) return { available: true, record: null, error: null };
   try {
-    const record = JSON.parse(output);
+    if (!Array.isArray(rows) || rows.length > 1) throw new TypeError("Invalid row count.");
+    if (!rows.length) return { available: true, record: null, error: null };
+    const value = rows[0]?.record;
+    const record = typeof value === "string" ? JSON.parse(value) : value;
     if (!isRepositoryRecord(record)) throw new TypeError("The SQL result has an invalid shape.");
     return { available: true, record, error: null };
   } catch (error) {
@@ -45,12 +40,6 @@ export default async function loadRepositoryRecord(root, packageJson, { run = ex
       error: `SQL repository lookup returned invalid JSON: ${error.message}`,
     };
   }
-}
-
-function isUnavailableConnection(stderr) {
-  return /^ERROR\s+200[23]\s+\([^)]+\):\s+(?:can't|cannot) connect to (?:local )?mysql server\b/imu.test(
-    stderr,
-  );
 }
 
 function isRepositoryRecord(record) {
@@ -66,7 +55,7 @@ function isRepositoryRecord(record) {
   );
 }
 
-function recordQuery(repositoryHex) {
+function recordQuery() {
   return `SELECT JSON_OBJECT(
   'id', CONCAT('E-', r.id),
   'repository', r.repository,
@@ -92,5 +81,5 @@ function recordQuery(repositoryHex) {
       )
     )
   ) FROM exemptions e WHERE e.repository_id = r.id), JSON_ARRAY())
-) FROM repositories r WHERE r.repository = CONVERT(X'${repositoryHex}' USING utf8mb4);`;
+) AS record FROM repositories r WHERE r.repository = ?`;
 }

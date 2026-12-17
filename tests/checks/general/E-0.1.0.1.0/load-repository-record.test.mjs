@@ -1,15 +1,7 @@
-import { beforeEach, expect, jest, test } from "@jest/globals";
-const execute = jest.fn();
-jest.unstable_mockModule(
-  "../../../../src/validation/shared/process/execute-child-process.mjs",
-  () => ({
-    default: execute,
-  }),
-);
-const loadRepositoryRecord = (
-  await import("../../../../src/checks/general/E-0.1.0.1.0/load-repository-record.mjs")
-).default;
-const packageJson = { name: "@eliware/example" };
+import { expect, jest, test } from "@jest/globals";
+import loadRepositoryRecord from "../../../../src/checks/general/E-0.1.0.1.0/load-repository-record.mjs";
+
+const pkg = { name: "@eliware/example" };
 const record = {
   id: "E-7",
   repository: "eliware/example",
@@ -18,124 +10,86 @@ const record = {
   profiles: ["general"],
   exemptions: [],
 };
-beforeEach(() => execute.mockReset());
-test("queries the preconfigured SQL client and parses a repository record", async () => {
-  execute.mockResolvedValue({ code: 0, stdout: JSON.stringify(record), stderr: "" });
-  await expect(loadRepositoryRecord("/workspace/example", packageJson)).resolves.toEqual({
+const unavailable = { available: false, record: null, error: null };
+const missing = { available: true, record: null, error: null };
+
+function setup(rows) {
+  const connection = {
+    query: jest.fn().mockResolvedValue([]),
+    execute: jest.fn().mockResolvedValue([rows, []]),
+    end: jest.fn().mockResolvedValue(undefined),
+  };
+  const options = {
+    readConfig: jest.fn().mockResolvedValue({ host: "example" }),
+    connect: jest.fn().mockResolvedValue(connection),
+  };
+  return { connection, options };
+}
+
+test.each([record, JSON.stringify(record)])("reads a successful record", async (value) => {
+  const { connection, options } = setup([{ record: value }]);
+  await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual({
     available: true,
     record,
     error: null,
   });
-  expect(execute).toHaveBeenCalledWith(
-    "mysql",
-    expect.arrayContaining([
-      "-D",
-      "repo_map",
-      "-e",
-      expect.stringContaining("X'656c69776172652f6578616d706c65'"),
-    ]),
-    {
-      cwd: "/workspace/example",
-      maxOutputLength: 1_000_000,
-    },
+  expect(connection.query).toHaveBeenCalledWith("SET time_zone = '+00:00'");
+  expect(connection.execute).toHaveBeenCalledWith(
+    expect.stringContaining("WHERE r.repository = ?"),
+    ["eliware/example"],
   );
-  const [, args] = execute.mock.calls[0];
-  expect(args.join(" ")).not.toMatch(/password|credential|host=/iu);
+  expect(connection.end).toHaveBeenCalledTimes(1);
 });
-test("encodes SQL metacharacters in the repository name as a hex string literal", async () => {
-  const name = "@eliware/example\\' ; DROP TABLE repositories; --";
-  execute.mockResolvedValue({ code: 0, stdout: "", stderr: "" });
-  await loadRepositoryRecord("/workspace/example", { name });
-  const [, args] = execute.mock.calls[0];
-  const query = args[args.indexOf("-e") + 1];
-  const encodedName = Buffer.from(
-    "eliware/example\\' ; DROP TABLE repositories; --",
-    "utf8",
-  ).toString("hex");
-  expect(query).toContain(`X'${encodedName}'`);
-  expect(query).not.toContain("DROP TABLE");
+
+test("passes the repository name as a query parameter", async () => {
+  const { connection, options } = setup([]);
+  const name = "@eliware/example' OR 1=1 --";
+  await expect(loadRepositoryRecord("repo", { name }, options)).resolves.toEqual(missing);
+  const [query, parameters] = connection.execute.mock.calls[0];
+  expect(query).not.toContain("OR 1=1");
+  expect(parameters).toEqual(["eliware/example' OR 1=1 --"]);
 });
-test("skips SQL comparison when the mysql command is unavailable", async () => {
-  execute.mockRejectedValue(Object.assign(new Error("not found"), { code: "ENOENT" }));
-  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toEqual({
-    available: false,
-    record: null,
-    error: null,
-  });
+
+test("skips names outside the scope", async () => {
+  const { options } = setup([]);
+  await expect(loadRepositoryRecord("repo", {}, options)).resolves.toEqual(missing);
+  await expect(loadRepositoryRecord("repo", undefined, options)).resolves.toEqual(missing);
+  expect(options.readConfig).not.toHaveBeenCalled();
+  await expect(loadRepositoryRecord("repo", {})).resolves.toEqual(missing);
 });
-test("accepts a missing database record", async () => {
-  execute.mockResolvedValue({ code: 0, stdout: "", stderr: "" });
-  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toEqual({
-    available: true,
-    record: null,
-    error: null,
-  });
+
+test("skips missing settings and connection failures", async () => {
+  const { options } = setup([]);
+  options.readConfig.mockResolvedValueOnce(null);
+  await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual(unavailable);
+  options.connect.mockRejectedValueOnce(new Error("private connection details"));
+  await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual(unavailable);
+  options.readConfig.mockRejectedValueOnce(new Error("private configuration"));
+  await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual(unavailable);
 });
-test("skips SQL comparison when the database connection is unavailable", async () => {
-  execute.mockResolvedValue({
-    code: 1,
-    stdout: "",
-    stderr: "ERROR 2002 (HY000): Cannot connect to local MySQL server",
-  });
-  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toEqual({
-    available: false,
-    record: null,
-    error: null,
-  });
-  execute.mockResolvedValueOnce({
-    code: 1,
-    stdout: "",
-    stderr: "ERROR 2003 (HY000): Cannot connect to MySQL server",
-  });
-  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toMatchObject({
-    available: false,
-  });
+
+test.each(["query", "execute"])("closes the connection after %s fails", async (method) => {
+  const { connection, options } = setup([]);
+  connection[method].mockRejectedValueOnce(new Error("private details"));
+  await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual(unavailable);
+  expect(connection.end).toHaveBeenCalledTimes(1);
 });
-test("reports query and authentication failures", async () => {
-  execute.mockResolvedValue({ code: 1, stdout: "", stderr: "access denied" });
-  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toMatchObject({
-    available: true,
-    error: "SQL repository lookup failed with exit code 1: access denied",
-  });
-  execute.mockRejectedValueOnce(new Error("spawn denied"));
-  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toMatchObject({
-    available: true,
-    error: "SQL repository lookup failed: spawn denied",
-  });
+
+test("does not expose cleanup errors", async () => {
+  const { connection, options } = setup([]);
+  connection.end.mockRejectedValueOnce(new Error("private details"));
+  await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual(missing);
 });
-test("does not skip database failures that only mention a connection error number", async () => {
-  execute.mockResolvedValue({
-    code: 1,
-    stdout: "",
-    stderr: "ERROR 2003 (HY000): invalid response from the connected server",
-  });
-  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toMatchObject({
-    available: true,
-    error: expect.stringContaining("SQL repository lookup failed with exit code 1"),
-  });
-});
-test("rejects malformed SQL output", async () => {
-  execute.mockResolvedValue({ code: 0, stdout: "not JSON", stderr: "" });
-  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toMatchObject({
-    available: true,
-    error: expect.stringContaining("returned invalid JSON"),
-  });
-  execute.mockResolvedValueOnce({ code: 0, stdout: "{}", stderr: "" });
-  await expect(loadRepositoryRecord("repo", packageJson)).resolves.toMatchObject({
-    available: true,
-    error: expect.stringContaining("invalid shape"),
-  });
-});
-test("skips lookup when package name cannot identify a repository", async () => {
-  await expect(loadRepositoryRecord("repo", { name: "invalid" })).resolves.toEqual({
-    available: true,
-    record: null,
-    error: null,
-  });
-  await expect(loadRepositoryRecord("repo", undefined)).resolves.toEqual({
-    available: true,
-    record: null,
-    error: null,
-  });
-  expect(execute).not.toHaveBeenCalled();
-});
+
+test.each([null, {}, [{ record: "not JSON" }], [{ record: {} }], [{}, {}]])(
+  "rejects invalid successful results",
+  async (rows) => {
+    const { connection, options } = setup(rows);
+    await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toMatchObject({
+      available: true,
+      record: null,
+      error: expect.stringContaining("SQL repository lookup returned invalid JSON"),
+    });
+    expect(connection.end).toHaveBeenCalledTimes(1);
+  },
+);

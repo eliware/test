@@ -1,5 +1,11 @@
 # Release Notes
 
+## 20.0.0 — 2026-12-17
+
+### Changed
+
+- Read repository map settings from `~/.test/.env` and query with `mysql2`. Skip SQL checks when access fails.
+
 ## 19.2.0 — 2026-12-16
 
 ### Fixed

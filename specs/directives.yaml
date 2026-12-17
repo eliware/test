@@ -1,4 +1,4 @@
-version: "19.2"
+version: "20.0"
 description: Sets rules for Eliware Test execution, checks, and public interfaces.
 directives:
   - id: E-0.0
@@ -40,14 +40,14 @@ directives:
           - Apply path matches to checks that read the Git index.
           - Give each rule only its own path exclusions.
           - Expose excluded paths to checks that read fixed paths directly.
-          - Query the preconfigured repo_map database with the mysql CLI when the CLI exists.
-          - Skip SQL repository checks when the mysql CLI is unavailable.
-          - Skip SQL repository checks when the client cannot connect to a database server.
+          - Query the repo_map database with mysql2 when the user configuration is available.
+          - Skip SQL repository checks when the user configuration is unavailable.
+          - Skip SQL repository checks when the connection or query fails.
           - Match a SQL repository record to the package's full repository name.
           - Compare SQL identity, description, keywords, profiles, and exemptions to metadata.
           - Compare SQL keywords and profiles as unordered sets.
           - Compare exemption lists without relying on database row order.
-          - Do not require a MySQL driver, credentials, or settings in consumer repositories.
+          - Read MySQL settings from the current user's .test/.env file.
         donts:
           - Do not infer profiles from repository contents or runtime behavior.
           - Do not run validation with invalid required settings.
@@ -57,8 +57,8 @@ directives:
           - Do not maintain generated directive copies or a second canonical check
             registry.
           - Do not let checks select profiles or apply exemptions.
-          - Do not require SQL repository data when the mysql CLI is unavailable.
-          - Do not ignore query failures after a SQL connection succeeds.
+          - Do not require SQL repository data when the connection or query fails.
+          - Do not expose database credentials or connection details.
           - Do not use invalid SQL repository results.
 
       - id: E-0.0.1

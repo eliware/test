@@ -94,12 +94,16 @@ Use `*` to match in one path segment.
 Use `**` to match zero or more path segments.
 The same path rules apply to checks that read the Git index.
 
-When the `mysql` CLI is available, the general check reads the preconfigured `repo_map` database.
+The general check uses `mysql2` to read the `repo_map` database.
+It reads the current user's `~/.test/.env` file for `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`,
+`MYSQL_USER`, `MYSQL_PASSWORD`, and optional `MYSQL_SSL`.
+Set `MYSQL_SSL` to a JSON object with the required TLS options.
+
 The check finds the SQL record by the full repository name derived from `package.json.name`.
 It checks that the record ID, description, keyword set, profile set, and exemptions match package metadata.
-The check skips SQL validation when the client or server is unavailable or no SQL record exists.
-It reports a validation error when the connection works but the query or result fails.
-Repositories require no MySQL driver, database credentials, or database settings.
+The check skips SQL validation when settings, connections, queries, or records are unavailable.
+It reports a validation error for invalid results or mismatched metadata.
+Consumer repositories require no database settings.
 
 Omit `paths` or use an empty array to skip the rule and its child checks.
 Use forward slashes in paths. Do not use absolute paths or dot navigation segments.
