@@ -42,6 +42,13 @@ Add `.env*`, `!.env.example`, and `!**/.env.example` to the root `.gitignore` fi
 Repository discovery skips ignored files and directories.
 Keep `.env.example` unignored so validation can inspect it.
 
+### Package validation reports invalid JSON
+
+The pack stage reads the JSON output from npm.
+Use `eliware-test --pack` to reproduce package validation locally.
+Check the active npm version with `npm --version`.
+Do not share raw manifests or credentials when you report the failure.
+
 ### A focused test path fails
 
 Pass an existing `.test.*` or `.spec.*` path in `tests/`.
