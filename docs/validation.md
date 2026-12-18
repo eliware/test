@@ -68,6 +68,9 @@ eliware-test tests/one.test.mjs tests/two.test.mjs
 The CLI runs only the selected Jest tests.
 It checks lint, format, and applicable layout rules for each selected test and matching source module.
 It checks coverage for each matching source module.
+
+The matching source must be a regular file inside the repository.
+The CLI rejects symbolic links in the source path.
 It runs other checks only when their rules can use the selected files.
 It skips repository-wide checks that cannot use the focused file list.
 
