@@ -18,12 +18,26 @@ function findAssignment(input) {
 export default function createAssignmentCredentialFilter() {
   let pending = "";
   let mode = "";
+  let awaitingSeparator = "";
   let escaped = false;
   function consume(text, final = false) {
     let input = pending + text;
     pending = "";
     let output = "";
     while (input) {
+      if (awaitingSeparator) {
+        const rest = input.replace(/^[ \t]+/u, "");
+        output += input.slice(0, input.length - rest.length);
+        input = rest;
+        if (!input) break;
+        if (/^[=:]/u.test(input)) {
+          output += input[0] + "[REDACTED]";
+          input = input.slice(1);
+          mode = awaitingSeparator;
+        }
+        awaitingSeparator = "";
+        continue;
+      }
       if (mode) {
         if (mode === "start") {
           if (/^[ \t]/u.test(input)) {
@@ -61,12 +75,17 @@ export default function createAssignmentCredentialFilter() {
       if (match) {
         output += input.slice(0, match.index) + match[0] + "[REDACTED]";
         input = input.slice(match.index + match[0].length);
-        mode = /(?:authorization|cookie|x-api-key|x-auth-token|x-access-token)/iu.test(match[0])
-          ? "line"
-          : "start";
+        mode = valueMode(match[0]);
         continue;
       }
-      if (!final) input = input.replace(/(?<![ \t])[ \t]{257,}$/u, " ");
+      if (!final && /[ \t]$/u.test(input)) {
+        const key = findAssignment(input + "=");
+        if (key) {
+          awaitingSeparator = valueMode(key[0]);
+          output += input;
+          break;
+        }
+      }
       const retained = final ? 0 : pendingKeyLength(input);
       output += input.slice(0, input.length - retained);
       pending = input.slice(input.length - retained);
@@ -75,4 +94,10 @@ export default function createAssignmentCredentialFilter() {
     return output;
   }
   return { push: (text) => consume(text), finish: () => consume("", true) };
+}
+
+function valueMode(key) {
+  return /(?:authorization|cookie|x-api-key|x-auth-token|x-access-token)/iu.test(key)
+    ? "line"
+    : "start";
 }

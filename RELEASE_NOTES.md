@@ -7,7 +7,8 @@
 - Preserve scoped package names in npm pack output while redacting credentials.
 - Normalize redacted integrity metadata before parsing pack manifests.
 - Bound pending credential key data during stream redaction.
-- Redact credential assignments after long runs of whitespace across output chunks.
+- Preserve spaces in packed file paths when npm splits output across chunks.
+- Redact credential assignments across chunks with long runs of spaces.
 
 ## 20.0.0 — 2026-12-17
 

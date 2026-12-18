@@ -1,6 +1,5 @@
 import { beforeEach, expect, jest, test } from "@jest/globals";
 import { join, resolve } from "node:path";
-import { platform } from "node:os";
 const realpath = jest.fn();
 const stat = jest.fn();
 jest.unstable_mockModule("node:fs/promises", () => ({
@@ -37,8 +36,7 @@ test("validates focused test paths before execution", async () => {
     "regular file",
   );
 });
-const casePathTest = platform() === "win32" ? test : test.skip;
-casePathTest("returns the canonical casing accepted by Windows", async () => {
+test("returns the canonical casing from realpath", async () => {
   realpath.mockImplementation(async (path) =>
     path.endsWith("sample.test.mjs") ? join(root, "tests", "Sample.test.mjs") : path,
   );

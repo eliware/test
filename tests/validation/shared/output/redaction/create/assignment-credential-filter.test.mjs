@@ -87,3 +87,34 @@ test("redacts credentials after long whitespace across chunks", () => {
   expect(output).toContain("[REDACTED]");
   expect(output).not.toContain("exampleSensitiveValue");
 });
+
+test("keeps credential recognition across padding and separator boundaries", () => {
+  for (const count of [1, 248, 249, 250, 256, 300]) {
+    const filter = createAssignmentCredentialFilter();
+    const output =
+      filter.push("password" + " ".repeat(count)) +
+      filter.push(" ".repeat(50)) +
+      filter.push("=exampleSensitiveValue") +
+      filter.finish();
+    expect(output).not.toContain("exampleSensitiveValue");
+    expect(output).toContain("[REDACTED]");
+  }
+});
+test("preserves spaces in manifest paths across every split", () => {
+  for (const word of ["pass", "password"]) {
+    const manifest = JSON.stringify({ files: [{ path: "src/" + word + "   file.mjs" }] });
+    for (let i = 0; i <= manifest.length; i++) {
+      const filter = createAssignmentCredentialFilter();
+      expect(
+        filter.push(manifest.slice(0, i)) + filter.push(manifest.slice(i)) + filter.finish(),
+      ).toBe(manifest);
+    }
+  }
+});
+
+test("preserves ordinary text after a possible credential key", () => {
+  const filter = createAssignmentCredentialFilter();
+  expect(filter.push("password  ") + filter.push(" policy") + filter.finish()).toBe(
+    "password   policy",
+  );
+});
