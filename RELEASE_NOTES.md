@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Reject links and nonregular files when selecting sources for focused coverage.
+- Check documentation files when a traversal reports only some files through callbacks.
 - Preserve scoped package names in npm pack output while redacting credentials.
 - Normalize redacted integrity metadata before parsing pack manifests.
 - Bound pending credential key data during stream redaction.

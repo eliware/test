@@ -1,7 +1,9 @@
 import { beforeEach, expect, jest, test } from "@jest/globals";
 import { join } from "node:path";
+const lstat = jest.fn();
 const access = jest.fn();
 jest.unstable_mockModule("node:fs/promises", () => ({
+  lstat,
   access,
   default: access,
 }));
@@ -9,7 +11,13 @@ const resolveFocusedCoverage = (
   await import("../../../../../../src/validation/stages/jest/configuration/resolve/focused-coverage.mjs")
 ).default;
 const root = "C:/repo";
-beforeEach(() => access.mockReset().mockResolvedValue(undefined));
+beforeEach(() => {
+  access.mockReset().mockResolvedValue(undefined);
+  lstat.mockReset().mockImplementation(async (path) => ({
+    isFile: () => path.includes("."),
+    isDirectory: () => !path.includes("."),
+  }));
+});
 test("maps mirrored tests across root, case, and separator variants", async () => {
   for (const focusedPath of [
     "tests/sample.test.mjs",
@@ -67,4 +75,20 @@ test("rejects focused tests without a mirrored source file", async () => {
   await expect(resolveFocusedCoverage(root, "tests/missing.test.mjs")).rejects.toThrow(
     "Focused test has no mirrored source file: src/missing.mjs.",
   );
+});
+
+test("rejects linked parents and nonregular sources before coverage", async () => {
+  for (const path of ["src", "src/link", "src/link/sample.mjs"]) {
+    lstat.mockImplementation(async (file) => ({
+      isDirectory: () => file !== join(root, path),
+      isFile: () => file !== join(root, path),
+    }));
+    await expect(resolveFocusedCoverage(root, "tests/link/sample.test.mjs")).rejects.toThrow(
+      "no mirrored source",
+    );
+  }
+  await expect(resolveFocusedCoverage(root, "tests/../sample.test.mjs")).rejects.toThrow(
+    "no mirrored source",
+  );
+  expect(access).not.toHaveBeenCalled();
 });

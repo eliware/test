@@ -36,12 +36,8 @@ export default function selectDocumentationTraversalResults({
     )
       continue;
     const file = record.path.slice(prefix.length);
-    if (
-      tracker.traversalObserved
-        ? !tracker.hasSelectedPath(record.path)
-        : !matchesDocumentationFilename(predicate, basename(record.path.slice(prefix.length)))
-    )
-      continue;
+    const selected = tracker.traversalObserved ? tracker.hasSelectedPath(record.path) : undefined;
+    if (!(selected ?? matchesDocumentationFilename(predicate, basename(file)))) continue;
     result.push(file);
     assertDocumentationFileLimit(result.length, maxFiles);
   }

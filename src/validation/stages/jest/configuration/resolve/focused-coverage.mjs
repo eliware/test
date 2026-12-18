@@ -1,4 +1,4 @@
-import { access } from "node:fs/promises";
+import { access, lstat } from "node:fs/promises";
 import { extname, join } from "node:path";
 import mapFocusedSourceExtension from "../map-focused-source-extension.mjs";
 export default async function resolveFocusedCoverage(root, focusedPaths) {
@@ -32,8 +32,16 @@ async function resolveSource(root, focusedPath) {
   const sourceBase = marker[1].replace(/\.(?:test|spec)(?=\.[^.]+$)/i, "");
   const extension = extname(sourceBase);
   const sourceRelative = `src/${sourceBase.slice(0, -extension.length)}${mapFocusedSourceExtension(extension)}`;
-  const sourcePath = join(root, ...sourceRelative.split("/"));
   try {
+    let sourcePath = root;
+    const parts = sourceRelative.split("/");
+    for (const [index, part] of parts.entries()) {
+      if (part === "..") throw new Error("Invalid source path.");
+      sourcePath = join(sourcePath, part);
+      const info = await lstat(sourcePath);
+      if (index === parts.length - 1 ? !info.isFile() : !info.isDirectory())
+        throw new Error("Invalid source type.");
+    }
     await access(sourcePath);
     return sourceRelative.replaceAll("\\", "/");
   } catch {

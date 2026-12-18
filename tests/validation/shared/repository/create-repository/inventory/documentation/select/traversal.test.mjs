@@ -185,3 +185,18 @@ test("includes generated documentation only when requested", async () => {
     "index.md",
   ]);
 });
+
+test("checks returned files that lack traversal callbacks", () => {
+  const selection = createSelection({ predicate: (name) => /\.(md|js)$/u.test(name) });
+  selection.onFile("docs/one.md");
+  selection.onFile("docs/notes.txt");
+  expect(
+    selection.select([
+      { path: "docs", type: "directory" },
+      ...["one.md", "notes.txt", "two.md", "three.js", "four.txt"].map((name) => ({
+        path: "docs/" + name,
+        type: "file",
+      })),
+    ]),
+  ).toEqual(["one.md", "two.md", "three.js"]);
+});

@@ -7,7 +7,7 @@ export default function createDocumentationTraversalFileTracker({
   maxFiles,
   includeGenerated,
 }) {
-  const selectedPaths = new Set();
+  const selections = new Map();
   let traversalObserved = false;
   let visitedFiles = 0;
   return {
@@ -16,9 +16,7 @@ export default function createDocumentationTraversalFileTracker({
       if (shouldSkipDocumentationPath(path, includeGenerated)) return;
       visitedFiles += 1;
       assertDocumentationFileLimit(visitedFiles, maxFiles);
-      if (!isSelectedDocumentationTraversalFile(path, prefix, predicate)) return;
-      selectedPaths.add(path);
-      assertDocumentationFileLimit(selectedPaths.size, maxFiles);
+      selections.set(path, isSelectedDocumentationTraversalFile(path, prefix, predicate));
     },
     get traversalObserved() {
       return traversalObserved;
@@ -27,7 +25,7 @@ export default function createDocumentationTraversalFileTracker({
       return visitedFiles;
     },
     hasSelectedPath(path) {
-      return selectedPaths.has(path);
+      return selections.get(path);
     },
   };
 }
