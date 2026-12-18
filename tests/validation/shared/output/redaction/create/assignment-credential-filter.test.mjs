@@ -77,3 +77,13 @@ test("preserves scoped package keys while redacting actual credentials", () => {
     "npm pack returned invalid JSON manifest.",
   );
 });
+
+test("redacts credentials after long whitespace across chunks", () => {
+  const filter = createAssignmentCredentialFilter();
+  const output =
+    filter.push("password" + " ".repeat(300)) +
+    filter.push("=exampleSensitiveValue") +
+    filter.finish();
+  expect(output).toContain("[REDACTED]");
+  expect(output).not.toContain("exampleSensitiveValue");
+});

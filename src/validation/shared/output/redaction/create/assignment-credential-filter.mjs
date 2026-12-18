@@ -66,6 +66,7 @@ export default function createAssignmentCredentialFilter() {
           : "start";
         continue;
       }
+      if (!final) input = input.replace(/(?<![ \t])[ \t]{257,}$/u, " ");
       const retained = final ? 0 : pendingKeyLength(input);
       output += input.slice(0, input.length - retained);
       pending = input.slice(input.length - retained);
