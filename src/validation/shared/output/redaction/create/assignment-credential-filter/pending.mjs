@@ -42,11 +42,12 @@ const names = [
 export default function pendingKeyLength(input) {
   let retained = 0;
   const scopedTail = /["']?@[A-Za-z0-9_-]*(?:\/[A-Za-z0-9_-]*)?["']?[ \t]*$/u.exec(input);
-  if (scopedTail) return scopedTail[0].length;
+  if (scopedTail && scopedTail[0].length <= 256) return scopedTail[0].length;
   const tail = /(?<![A-Za-z0-9_-])(["']?[A-Za-z0-9_-]+["']?[ \t]*)$/u.exec(input);
   if (tail) {
     const candidate = tail[0].replace(/^["']|["' \t]+$/gu, "").toLowerCase();
     if (
+      tail[0].length <= 256 &&
       candidate.length <= 64 &&
       names.some(
         (name) =>
