@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from "node:util";
+
 export default function validatePrivateSteps(steps) {
   const expected = [
     { uses: "actions/checkout@v7", with: { "fetch-depth": 0 } },
@@ -6,7 +8,7 @@ export default function validatePrivateSteps(steps) {
     { run: "npm ci" },
     { run: "npm test" },
   ];
-  if (JSON.stringify(steps) === JSON.stringify(expected)) return [];
+  if (isDeepStrictEqual(steps, expected, { skipPrototype: true })) return [];
   return [
     "ci.yaml private test job must use checkout v7, the Node.js 26 guard, npm --version, npm ci, and npm test.",
   ];

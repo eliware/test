@@ -1,4 +1,10 @@
+import { readFileSync } from "node:fs";
 import { packageVersion } from "./helpers/project-version.mjs";
+
+export const privateGhcrWorkflow = readFileSync(
+  new URL("../specs/workflows/ghcr-private.yaml", import.meta.url),
+  "utf8",
+);
 
 export const ghcrPackage = { name: "@eliware/example", version: packageVersion };
 

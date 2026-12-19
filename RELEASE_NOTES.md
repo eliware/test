@@ -10,6 +10,8 @@
 ### Changed
 
 - Update Minimatch to 11.0.19.
+- Accept both orders for checkout fields in private CI.
+- Report unavailable local SQL access and reject missing records when a query returns no rows.
 
 ## 21.0.0 — 2026-12-19
 

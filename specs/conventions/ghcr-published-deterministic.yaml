@@ -22,11 +22,12 @@ directives:
       - "Grant `contents: read` and `packages: write` to the publish job."
       - Compare the pushed image digest with the immutable registry digest.
       - Inspect the image by its immutable digest and add the digest to the workflow summary.
-      - "Match it byte for byte with the bundled Eliware Test file
-        specs/workflows/ghcr.yaml."
-      - Use specs/workflows/ghcr-private.yaml when the private profile applies.
+      - Match the workflow byte for byte with the template for the repository profile.
+      - For public repositories, use specs/workflows/ghcr.yaml.
+      - For private repositories, use specs/workflows/ghcr-private.yaml.
+      - For private publication, run configure-buildx and select the arc-buildkit builder.
       - Include line endings and the final newline in each match.
-      - Keep specs/workflows/ghcr.yaml in the Eliware Test package.
+      - Keep both templates in the Eliware Test package.
       - Compare workflow content locally without publishing an image.
     donts:
       - Do not use .github/workflows/publish.yaml for GHCR publication.
