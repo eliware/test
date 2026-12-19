@@ -251,7 +251,13 @@ Use `src/` for implementation modules and `scripts/` for launchers.
 
 The `private` profile requires `centos10-node26` for CI and both GHCR jobs.
 Public repositories use `ubuntu-latest` and the standard Node.js setup.
-Private jobs use the installed Node.js 26 and npm tools.
+Private jobs use the tools installed on the runner.
+Private CI requires checkout v7, npm ci, and npm test in that order.
+It allows approved reporting commands and declared scripts under the shared CI rules.
+The private GHCR template requires configure-buildx and the arc-buildkit builder.
+
+The private profile selects the runner and restricts npm publication.
+Validation does not compare GitHub or SQL visibility with the profile.
 
 GitHub assigns runners before validation starts.
 Allow only approved private repositories in the ARC runner group settings.

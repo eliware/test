@@ -7,6 +7,12 @@
 - Update package and convention versions to 23.0.
 - Restore flexible private CI steps while retaining ARC and Buildx support.
 - Remove GitHub event and SQL visibility comparisons from validation.
+- Remove the mandatory Node.js guard and npm version check from private workflows.
+- Allow approved reporting commands and declared scripts in private CI.
+
+### Migration
+
+- Update private GHCR workflows to match the bundled template without the runtime checks.
 
 ## 22.0.0 — 2026-12-19
 
