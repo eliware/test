@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- Hide malformed publisher template contents in error messages.
 - Preserve command names when smoke tests inspect string-form package bin entries.
 - Reject Markdown fragment links to directories.
 - Restore captured directory permissions after consumer smoke tests.

@@ -35,7 +35,7 @@ export default async function validateCanonicalPublisherWorkflow(
     return actual === expected
       ? []
       : [`${path} must match the bundled Eliware Test file specs/workflows/${file} byte for byte.`];
-  } catch (error) {
-    return [`${path} could not be inspected: ${error.message}`];
+  } catch {
+    return [`${path} or its bundled template could not be inspected.`];
   }
 }

@@ -19,6 +19,16 @@ test("selects the private GHCR template", async () => {
     ),
   ).resolves.toEqual([]);
 });
+test("does not expose malformed template contents in diagnostics", async () => {
+  const result = await validateCanonicalPublisherWorkflow(
+    inventory({ files: [".github/workflows/ghcr.yaml"] }),
+    "ghcr-published",
+    () => "token: [synthetic-secret",
+  );
+  expect(result).toEqual([
+    ".github/workflows/ghcr.yaml or its bundled template could not be inspected.",
+  ]);
+});
 const workflowPath = ".github/workflows/npm.yaml";
 const canonicalPath = new URL("../../../../../specs/workflows/npm.yaml", import.meta.url);
 const npmWorkflow = `jobs:\n  validate:\n    permissions:\n      contents: read\n  publish:\n    permissions:\n      contents: read\n      id-token: write\n`;
@@ -112,7 +122,9 @@ test("reports missing files, unavailable inventories, and read errors", async ()
         throw new Error("denied");
       },
     ),
-  ).resolves.toEqual([".github/workflows/npm.yaml could not be inspected: denied"]);
+  ).resolves.toEqual([
+    ".github/workflows/npm.yaml or its bundled template could not be inspected.",
+  ]);
   await expect(validateCanonicalPublisherWorkflow(inventory(), "unknown")).resolves.toEqual([
     "Unsupported publisher profile: unknown.",
   ]);
