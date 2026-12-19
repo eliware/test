@@ -64,7 +64,6 @@ profiles:
       - database
       - workspace
       - npm-published
-      - ghcr-published
   npm-published:
     requires: [general]
     requiresAny: [application, library]
@@ -72,7 +71,7 @@ profiles:
   ghcr-published:
     requires: [general]
     requiresAny: []
-    prohibits: [library, workspace, infrastructure, npm-published]
+    prohibits: [library, workspace, npm-published]
   private:
     requires: [general]
     requiresAny: []

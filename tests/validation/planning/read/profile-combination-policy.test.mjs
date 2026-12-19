@@ -59,7 +59,7 @@ test("keeps canonical order out of the combination policy", () => {
   expect(policy.profiles["ghcr-published"]).toEqual({
     requires: ["general"],
     requiresAny: [],
-    prohibits: ["library", "workspace", "infrastructure", "npm-published"],
+    prohibits: ["library", "workspace", "npm-published"],
   });
   expect(policy.profiles.private.prohibits).toEqual(["library", "npm-published"]);
   expect(policy.profiles.library.prohibits).toContain("private");

@@ -104,6 +104,8 @@ test("allows GHCR publication without application and with private", () => {
   expect(validate(["general", "ghcr-published"])).toBeNull();
   expect(validate(["general", "ghcr-published", "private"])).toBeNull();
   expect(validate(["general", "application", "ghcr-published", "private"])).toBeNull();
+  expect(validate(["general", "infrastructure", "ghcr-published", "private"])).toBeNull();
+  expect(validate(["general", "infrastructure", "ghcr-published"])).toContain("private");
 });
 
 test("checks every profile subset against the combination policy", () => {

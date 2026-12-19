@@ -9,6 +9,7 @@
 - Remove GitHub event and SQL visibility comparisons from validation.
 - Remove the mandatory Node.js guard and npm version check from private workflows.
 - Allow approved reporting commands and declared scripts in private CI.
+- Allow infrastructure repositories to apply the GHCR publication profile.
 
 ### Migration
 

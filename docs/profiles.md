@@ -3,6 +3,7 @@
 ## Publication profiles
 
 Add `ghcr-published` to an infrastructure repository when it publishes a container image.
+Infrastructure repositories also require `private`.
 The profile requires a root `Dockerfile` and the canonical `.github/workflows/ghcr.yaml`.
 Select the public or private template using the `private` profile.
 The [workflow templates](../specs/workflows/README.md) identify both files.
