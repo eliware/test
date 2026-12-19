@@ -70,6 +70,7 @@ test("rejects a directory snapshot that exceeds its entry limit", async () => {
 test("propagates directory copy failures", async () => {
   await expect(
     captureSmokeDirectory("package", "snapshot", {
+      lstat: async () => ({ mode: 493 }),
       cp: async () => {
         throw new Error("denied");
       },

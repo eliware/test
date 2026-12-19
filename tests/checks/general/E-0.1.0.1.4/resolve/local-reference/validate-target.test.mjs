@@ -25,6 +25,9 @@ test("rejects a target outside the repository", async () => {
 test("checks Markdown fragments", async () => {
   await expect(inspect({}, "target")).resolves.toBeNull();
   await expect(inspect({ read: async () => "# Other\n" }, "missing")).resolves.toBe("fragment");
+  await expect(
+    inspect({ stat: async () => ({ isFile: () => false, isDirectory: () => true }) }, "target"),
+  ).resolves.toBe("missing");
 });
 test("requires other targets to be files or directories", async () => {
   await expect(

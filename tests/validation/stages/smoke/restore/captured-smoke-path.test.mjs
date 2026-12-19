@@ -47,6 +47,7 @@ test("restores a directory from its snapshot", async () => {
       path: "dir",
       type: "directory",
       snapshot: "snapshot/dir",
+      mode: 493,
     },
     fs,
   );
@@ -54,6 +55,7 @@ test("restores a directory from its snapshot", async () => {
     recursive: true,
     verbatimSymlinks: true,
   });
+  expect(fs.chmod).toHaveBeenCalledWith("dir", 493);
 });
 test("restores a symlink with its original target and type", async () => {
   const fs = mockFs();

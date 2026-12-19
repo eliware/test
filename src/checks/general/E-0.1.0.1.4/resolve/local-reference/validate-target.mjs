@@ -13,7 +13,9 @@ export default async function validateMarkdownLocalTarget(
   const realTarget = await resolveRealpath(target);
   if (isPathOutsideRoot(realRoot, realTarget)) return "outside";
   const info = await inspect(target);
-  if (fragment && target.toLowerCase().endsWith(".md"))
+  if (fragment && target.toLowerCase().endsWith(".md")) {
+    if (!info.isFile()) return "missing";
     return (await hasMarkdownFragmentTarget(read, target, fragment)) ? null : "fragment";
+  }
   return info.isFile() || info.isDirectory() ? null : "missing";
 }

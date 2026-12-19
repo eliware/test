@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 const maxSnapshotEntries = 100_000;
 const maxSnapshotBytes = 256 * 1024 * 1024;
 export default async function captureSmokeDirectory(path, storage, fs) {
+  const { mode } = await fs.lstat(path);
   const id = createHash("sha256").update(path).digest("hex").slice(0, 16);
   const snapshot = join(storage, `${id}-directory`);
   let entryCount = 0;
@@ -27,6 +28,7 @@ export default async function captureSmokeDirectory(path, storage, fs) {
   return {
     path,
     type: "directory",
+    mode,
     snapshot,
   };
 }
