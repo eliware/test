@@ -5,7 +5,7 @@ import selectExecutionChecks from "../select-execution-checks.mjs";
 import collectValidationInventoryOptions from "../collect-validation-inventory-options.mjs";
 import shouldExecuteJest from "../should-execute-jest.mjs";
 import validateAppliedProfiles from "../validate/applied-profiles.mjs";
-import hasWorkspaceCode from "../../../checks/workspace/has-workspace-code.mjs";
+import hasWorkspaceCode from "../../../checks/general/E-0.1.0.1.17/validate/code/has-code.mjs";
 export default async function prepareValidationPlan(root, ignoredRuleIds, options, dependencies) {
   const packageJson = await dependencies.loadValidationTarget(root);
   const conventions = readConventionConfig(packageJson);
@@ -35,7 +35,7 @@ export default async function prepareValidationPlan(root, ignoredRuleIds, option
     ...inventoryOptions,
     findRepositoryEntries: dependencies.findRepositoryEntries,
   });
-  if (conventions.apply.includes("workspace") && requestedJest !== false) {
+  if (!executeJest && requestedJest !== false) {
     const entries = await context.repositoryInventory.entries();
     context.executeJest = shouldExecuteJest(
       requestedJest,

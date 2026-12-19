@@ -1,5 +1,5 @@
 import { parse } from "@babel/parser";
-import visitAst from "../../application/E-0.1.4.1.3/visit-ast.mjs";
+import visitAst from "../../general/E-0.1.0.1.18/visit-ast.mjs";
 import classifyConnectionKey from "./connection-key.mjs";
 
 export default function collectDatabaseSourceKeys(source) {

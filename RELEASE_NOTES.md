@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Apply shared source, test, and Jest rules through the General profile.
+- Validate infrastructure launchers and code with the workspace rules.
 - Update Babel Parser to 8.1.9 and Minimatch to 11.0.18.
 
 ## 20.1.0 — 2026-12-17

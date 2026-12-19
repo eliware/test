@@ -38,7 +38,7 @@ directives:
 
   - id: E-0.1.3.1.2
     dos:
-      - Apply the source, test, and line rules in E-0.1.4.1.2.
+      - Apply the source, test, and line rules in E-0.1.0.1.17.
       - Keep library implementation in src/.
       - Allow pure export barrels for primary public entrypoints or indexes.
       - Allow the library main export module to expose multiple methods.
@@ -47,13 +47,3 @@ directives:
     examples:
       - /eliware/library-template/src/create-greeting.mjs
       - /eliware/library-template/tests/create-greeting.test.mjs
-
-  - id: E-0.1.3.1.3
-    dos:
-      - Apply the Jest and coverage rules in E-0.1.4.1.3.
-      - Allow coverage exclusions only in the primary public export barrel.
-      - Allow Istanbul ignore directives there only for pure exports.
-    donts:
-      - Do not exclude library source modules from mirroring or line limits.
-    examples:
-      - /eliware/library-template/package.json

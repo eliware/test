@@ -21,7 +21,7 @@ directives:
     dos:
       - Keep executable launchers in scripts/ and implementation modules in src/.
       - Limit launchers to calls to source modules and passing inputs, results, and exit status.
-      - Apply E-0.1.4.1.2 to workspace source and test files.
+      - Apply E-0.1.0.1.17 to workspace source and test files.
       - Use imports from src/ and calls that forward inputs, results, or exit status.
       - Allow tool-only aliases without src/ or tests/.
       - Recognize direct eliware-test commands and tools named for declared dependencies.
@@ -36,14 +36,3 @@ directives:
       - "Pass: a skills-only workspace with no local scripts, src/, or tests/."
       - "Pass: a launcher imports a tested source function and forwards process.argv."
       - "Fail: a launcher contains business logic or a source module has no test."
-
-  - id: E-0.1.2.1.2
-    dos:
-      - Run Jest through eliware-test when a workspace contains code.
-      - Apply E-0.1.4.1.3 to workspaces with code.
-      - Include unimported src/ modules in coverage.
-      - Require 100 percent statement, branch, function, and line coverage.
-      - Skip Jest for workspaces without scripts or code.
-    donts:
-      - Do not require Jest configuration for workspaces without code.
-      - Do not use a different test runner or coverage engine.

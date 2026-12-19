@@ -11,3 +11,12 @@ directives:
     examples:
       - /eliware/infrastructure-template/AGENTS.md
       - /eliware/infrastructure-template/README.md
+
+  - id: E-0.1.9.1.1
+    dos:
+      - Apply E-0.1.0.1.17 and E-0.1.0.1.18 when infrastructure contains code.
+      - Keep local launchers in scripts/.
+      - Limit launchers to calls that forward inputs, results, or exit status.
+      - Allow tool-only aliases without local code.
+    donts:
+      - Do not require Jest for configuration-only repositories.

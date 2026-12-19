@@ -240,4 +240,11 @@ Add `.gitkeep` when a directory needs a tracked placeholder.
 
 Eliware Test runs validation only. It does not change external systems.
 
+## Code in workspaces and infrastructure
+
+The General profile checks source files, matching tests, and Jest coverage when a repository contains code.
+Workspaces and infrastructure repositories keep local launchers in `scripts/`.
+The CLI skips Jest for repositories that contain only configuration or skills.
+Tool aliases can use declared dependencies without local source files.
+
 [Return to documentation](README.md).

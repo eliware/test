@@ -9,7 +9,7 @@ export default function shouldExecuteJest(
       (profile) =>
         profile === "application" ||
         profile === "library" ||
-        (profile === "workspace" && workspaceHasCode),
+        (["general", "workspace", "infrastructure"].includes(profile) && workspaceHasCode),
     )
   );
 }

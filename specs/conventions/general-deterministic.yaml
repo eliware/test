@@ -433,3 +433,72 @@ directives:
     examples:
       - /eliware/application-template/RELEASE_NOTES.md
       - /eliware/library-template/RELEASE_NOTES.md
+
+  - id: E-0.1.0.1.17
+    dos:
+      - Keep implementation in src/ and launchers in bin/.
+      - Put implementation modules in src/. Put launchers in bin/.
+      - Allow package-script validator files under scripts/.
+      - Put tests in tests/, fixtures in test-fixtures/, and examples in
+        examples/.
+      - Apply source and test rules to shared modules and executable code.
+      - Keep application launchers in bin/ and workspace launchers in scripts/.
+      - Mirror each src/ .mjs file with exactly one same-path tests/ .test.mjs file.
+      - Export no more than one method from each implementation module.
+      - Use a default export for that method.
+      - Keep helper methods private to the implementation module.
+      - Allow public barrels only in libraries under E-0.1.3.1.2.
+      - Normalize barrel paths before matching package.json targets.
+      - Mark barrels public only when their paths match package.json targets.
+      - Limit public barrel paths to main, bin, or exports targets.
+      - Give each test file a matching source path and an executable Jest test callback.
+      - Keep unmatched fixtures, snapshots, generators, and test support in root
+        test-fixtures/.
+      - Keep generated test output in ignored artifacts/.
+      - Limit each src/ .mjs file to 150 physical lines and each tests/ .test.mjs file to 300.
+      - Include empty lines, comments, and the final unterminated line in counts.
+      - >-
+        Define a pure export barrel with these allowed contents: top-level static imports,
+        source re-exports, or local exports.
+      - Require local exports to expose exactly the imported binding names.
+      - Mark a barrel public only when its normalized path matches a main, bin, or
+        exports target in package.json.
+    donts:
+      - Do not put other implementation modules under scripts/.
+      - Do not impose a line limit on bin/ launchers.
+      - Do not exclude source files from mirroring or line limits for coverage exclusions.
+      - Do not put generated output or unmatched tests and support files in src/ or
+        tests/.
+      - Do not count skipped, todo, or describe-only declarations. They are not executable tests.
+      - Do not use internal pure export barrels.
+    examples:
+      - /eliware/application-template/src/main.mjs
+      - /eliware/application-template/tests/main.test.mjs
+
+  - id: E-0.1.0.1.18
+    dos:
+      - Run required Jest tests through eliware-test with the exact configuration shown.
+      - Apply test-tool allowances from specs/directives.yaml only to @eliware/test.
+      - Use mocked file-system calls in each test suite.
+      - Mock file-handle write methods or inject mocked file handles.
+      - Allow network requests to localhost only.
+      - Use fake timers or injected fixed clocks.
+      - Mock child-command calls and other external effects.
+      - Use Istanbul coverage for production .mjs files in src/.
+      - Require 100 percent coverage for statements, branches, functions, and lines.
+      - Include every src/ .mjs file in coverage when tests do not import it.
+      - Check test syntax, configuration, and detectable tool use.
+      - Keep passing test runs without console or child-command output.
+    donts:
+      - Do not modify files in tests.
+      - Do not access external network services in tests.
+      - Do not launch OS commands or command-line tools in tests.
+      - Do not use wall-clock waits, sleeps, or uncontrolled timers in tests.
+      - Do not invoke Jest or coverage tools directly in consumer repositories.
+      - Do not use a different test runner.
+      - Do not use a different coverage engine.
+      - Do not add more Jest configuration.
+      - Do not use production coverage exclusions or Istanbul ignore directives.
+      - Require a human reviewer to verify side-effect isolation.
+    examples:
+      - /eliware/application-template/package.json
