@@ -1,4 +1,4 @@
-version: "22.0"
+version: "23.0"
 description: Lists semantic rules for Eliware repositories with database code.
 directives:
   - id: E-0.1.13.0.0

@@ -1,5 +1,11 @@
 # Release Notes
 
+## 23.0.0 — 2026-12-19
+
+### Changed
+
+- Update package and convention versions to 23.0.
+
 ## 22.0.0 — 2026-12-19
 
 ### Added
