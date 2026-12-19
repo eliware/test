@@ -104,6 +104,8 @@ A private workspace with database code can use this list:
 
 Workspaces with code use the same Jest and coverage rules as applications.
 Workspaces without scripts or code can omit `src/` and `tests/`.
+Infrastructure repositories follow the same rules when they contain code.
+Keep their local launchers in `scripts/`.
 
 A CLI package published to npm can use this list:
 

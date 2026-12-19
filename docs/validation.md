@@ -85,8 +85,8 @@ Do not pass tool modes with focused paths.
 The CLI rejects absolute paths, parent traversal, and paths that do not start with `tests/`.
 The CLI also rejects options that replace its Jest configuration, reporters, coverage, or test selection.
 
-Application and library profiles require one `.test.mjs` file for each maintained `.mjs` source.
-Each application or library test must contain an executable Jest test.
+The General profile requires one `.test.mjs` file for each maintained `.mjs` source when code exists.
+Each test file must contain an executable Jest test.
 Store each library declaration file in the directory of its matching `.mjs` source.
 
 ## Jest and coverage
@@ -185,10 +185,6 @@ Use empty credential values in the example file.
 The check rejects connection URLs, other names, and repository-specific prefixes.
 Cloudflare D1 bindings do not require MySQL settings.
 
-Workspace repositories with code use the application layout and Jest coverage rules.
-Keep launchers in `scripts/` and implementation modules in `src/`.
-Workspaces with only skills or tool aliases can omit source files and tests.
-
 ## Package metadata and links
 
 The general check uses `mysql2` to query the `repo_map` database.
@@ -246,5 +242,9 @@ The General profile checks source files, matching tests, and Jest coverage when 
 Workspaces and infrastructure repositories keep local launchers in `scripts/`.
 The CLI skips Jest for repositories that contain only configuration or skills.
 Tool aliases can use declared dependencies without local source files.
+
+The CLI treats files in `src/`, `tests/`, or `scripts/` as code.
+It also treats local package scripts as code.
+Use `src/` for implementation modules and `scripts/` for launchers.
 
 [Return to documentation](README.md).
