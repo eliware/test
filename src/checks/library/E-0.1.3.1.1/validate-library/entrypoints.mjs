@@ -1,9 +1,8 @@
-import validateLibraryInternalExportBarrels from "./internal-export-barrels.mjs";
+import validateLibrarySourcePolicy from "./source-policy.mjs";
 import collectLibraryExportTargets from "../collect-library-export-targets.mjs";
 import validateLibraryRuntimeEntrypoints from "./runtime-entrypoints.mjs";
 import validateLibraryDeclarationEntrypoints from "./declaration-entrypoints.mjs";
 import { stat } from "node:fs/promises";
-import validateSingleDefaultMethods from "../../../shared/single-default-methods.mjs";
 export default async function validateLibraryEntrypoints(context = {}, dependencies = {}) {
   const packageJson = context.packageJson ?? {};
   const root = context.root ?? process.cwd();
@@ -28,23 +27,7 @@ export default async function validateLibraryEntrypoints(context = {}, dependenc
   );
   if (context.repositoryInventory) {
     errors.push(
-      ...(await validateLibraryInternalExportBarrels(
-        files,
-        context.repositoryInventory.readText,
-        packageJson,
-        root,
-      )),
-    );
-    errors.push(
-      ...(await validateSingleDefaultMethods(
-        files,
-        context.repositoryInventory.readText,
-        packageJson,
-        root,
-        {
-          library: true,
-        },
-      )),
+      ...(await validateLibrarySourcePolicy(files, context.repositoryInventory, packageJson, root)),
     );
   }
   return errors;
