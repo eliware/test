@@ -33,17 +33,18 @@ jobs:
       - run: npm -g install npm@latest
       - run: npm ci
       - run: npm test`;
-test("accepts the private ARC sequence and rejects a swapped runner", async () => {
-  const privateWorkflow = workflow.replace("ubuntu-latest", "centos10-node26").replace(
-    `      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
-          cache: npm
-      - run: npm -g install npm@latest`,
-    `      - run: node -e "if (Number(process.versions.node.split('.')[0]) !== 26) process.exit(1)"
-      - run: npm --version`,
-  );
-  const pkg = { eliware: { apply: ["general", "private"] } };
+test("accepts private ARC with approved extra steps", async () => {
+  const privateWorkflow =
+    workflow
+      .replace("ubuntu-latest", "centos10-node26")
+      .replace(
+        /      - uses: actions\/setup-node@v7[\s\S]*?      - run: npm -g install npm@latest/,
+        "      - run: echo ready",
+      ) + "\n      - run: npm run report";
+  const pkg = {
+    eliware: { apply: ["general", "private"] },
+    scripts: { report: "node report.mjs" },
+  };
   const inventory = { readText: async () => privateWorkflow };
   await expect(validateCiWorkflow(inventory, pkg)).resolves.toEqual([]);
   inventory.readText = async () => privateWorkflow.replace("centos10-node26", "ubuntu-latest");

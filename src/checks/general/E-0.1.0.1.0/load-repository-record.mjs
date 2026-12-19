@@ -60,7 +60,6 @@ function recordQuery() {
   return `SELECT JSON_OBJECT(
   'id', CONCAT('E-', r.id),
   'repository', r.repository,
-  'visibility', r.visibility,
   'description', r.description,
   'keywords', COALESCE((SELECT JSON_ARRAYAGG(k.keyword) FROM keywords k WHERE k.repository_id = r.id), JSON_ARRAY()),
   'profiles', COALESCE((SELECT JSON_ARRAYAGG(rp.profile) FROM repository_profiles rp WHERE rp.repository_id = r.id), JSON_ARRAY()),

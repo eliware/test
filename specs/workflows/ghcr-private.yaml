@@ -19,8 +19,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - run: node -e "if (Number(process.versions.node.split('.')[0]) !== 26) process.exit(1)"
-      - run: npm --version
       - run: npm ci
       - run: npm test
 

@@ -253,8 +253,6 @@ The `private` profile requires `centos10-node26` for CI and both GHCR jobs.
 Public repositories use `ubuntu-latest` and the standard Node.js setup.
 Private jobs use the installed Node.js 26 and npm tools.
 
-GitHub Actions checks repository visibility in the event file.
-Pull requests use the base repository. Local runs compare visibility with the optional SQL record.
 GitHub assigns runners before validation starts.
 Allow only approved private repositories in the ARC runner group settings.
 

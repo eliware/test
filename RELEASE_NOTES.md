@@ -5,6 +5,8 @@
 ### Changed
 
 - Update package and convention versions to 23.0.
+- Restore flexible private CI steps while retaining ARC and Buildx support.
+- Remove GitHub event and SQL visibility comparisons from validation.
 
 ## 22.0.0 — 2026-12-19
 
