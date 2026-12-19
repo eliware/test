@@ -6,6 +6,7 @@ export default async function loadRepositoryRecord(
   packageJson,
   { readConfig = readDatabaseConfig, connect = createConnection } = {},
 ) {
+  if (process.env.GITHUB_ACTIONS === "true") return { available: false, record: null, error: null };
   const match = /^@eliware\/([^/]+)$/u.exec(packageJson?.name ?? "");
   if (!match) return { available: true, record: null, error: null };
   const unavailable = { available: false, record: null, error: null };
@@ -59,6 +60,7 @@ function recordQuery() {
   return `SELECT JSON_OBJECT(
   'id', CONCAT('E-', r.id),
   'repository', r.repository,
+  'visibility', r.visibility,
   'description', r.description,
   'keywords', COALESCE((SELECT JSON_ARRAYAGG(k.keyword) FROM keywords k WHERE k.repository_id = r.id), JSON_ARRAY()),
   'profiles', COALESCE((SELECT JSON_ARRAYAGG(rp.profile) FROM repository_profiles rp WHERE rp.repository_id = r.id), JSON_ARRAY()),

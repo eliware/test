@@ -1,5 +1,24 @@
 import { expect, test } from "@jest/globals";
-import validateCanonicalPublisherWorkflow from "../../../../../src/checks/shared/publish-workflow/validate/canonical-publisher-workflow.mjs";
+import validateCanonicalPublisherWorkflowBase from "../../../../../src/checks/shared/publish-workflow/validate/canonical-publisher-workflow.mjs";
+const validateCanonicalPublisherWorkflow = (inventory, profile, read) =>
+  validateCanonicalPublisherWorkflowBase(inventory, profile, read, {
+    eliware: { apply: ["general"] },
+  });
+
+test("selects the private GHCR template", async () => {
+  const read = (url) => {
+    expect(url.pathname).toMatch(/ghcr-private\.yaml$/u);
+    return ghcrWorkflow;
+  };
+  await expect(
+    validateCanonicalPublisherWorkflowBase(
+      inventory({ files: [".github/workflows/ghcr.yaml"], text: ghcrWorkflow }),
+      "ghcr-published",
+      read,
+      { eliware: { apply: ["general", "private"] } },
+    ),
+  ).resolves.toEqual([]);
+});
 const workflowPath = ".github/workflows/npm.yaml";
 const canonicalPath = new URL("../../../../../specs/workflows/npm.yaml", import.meta.url);
 const npmWorkflow = `jobs:\n  validate:\n    permissions:\n      contents: read\n  publish:\n    permissions:\n      contents: read\n      id-token: write\n`;

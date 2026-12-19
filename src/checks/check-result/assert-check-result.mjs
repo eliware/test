@@ -3,7 +3,7 @@ function assertCheckResult(result, expectedRuleId) {
     !result ||
     typeof result !== "object" ||
     Array.isArray(result) ||
-    !["pass", "fail"].includes(result.status) ||
+    !["pass", "fail", "warning"].includes(result.status) ||
     result.ruleId !== expectedRuleId ||
     typeof result.message !== "string"
   ) {

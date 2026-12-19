@@ -2,15 +2,21 @@ import { readFileSync } from "node:fs";
 import readCanonicalOrder from "../../../../validation/shared/conventions/read-canonical-order.mjs";
 import validateNpmPublishPermissions from "./npm-publish-permissions.mjs";
 import validateGhcrAuthentication from "./ghcr-authentication.mjs";
+import resolveWorkflowPolicy from "../../workflow-policy.mjs";
 const workflowDirectory = new URL("../../../../../specs/workflows/", import.meta.url);
 export default async function validateCanonicalPublisherWorkflow(
   inventory,
   profile,
   readCanonical = (url) => readFileSync(url, "utf8"),
+  packageJson,
 ) {
-  const file = readCanonicalOrder("publication-workflow.yaml").workflowFiles[profile];
+  const file =
+    profile === "ghcr-published" && resolveWorkflowPolicy(packageJson).privateRepo
+      ? "ghcr-private.yaml"
+      : readCanonicalOrder("publication-workflow.yaml").workflowFiles[profile];
   if (!file) return [`Unsupported publisher profile: ${profile}.`];
-  const path = `.github/workflows/${file}`;
+  const workflowFile = readCanonicalOrder("publication-workflow.yaml").workflowFiles[profile];
+  const path = `.github/workflows/${workflowFile}`;
   if (!inventory?.files || !inventory.readText) return [`${path} could not be inspected.`];
   try {
     if (!(await inventory.files("all")).includes(path)) return [`${path} is required.`];

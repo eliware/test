@@ -8,6 +8,20 @@ export default async function run(context = {}) {
   const failures = [...validateEliwareMetadata(context.packageJson)];
   const root = context.root ?? process.cwd();
   failures.push(...(await validateProfileDocumentPairs()));
-  failures.push(...(await validateSqlRepositoryRecord(root, context.packageJson)));
-  return failures.length ? fail(ruleId, failures.join("\n")) : pass(ruleId);
+  let visibilitySkipped = false;
+  failures.push(
+    ...(await validateSqlRepositoryRecord(root, context.packageJson, {
+      onUnavailable: () => {
+        visibilitySkipped = true;
+      },
+    })),
+  );
+  if (failures.length) return fail(ruleId, failures.join("\n"));
+  if (visibilitySkipped)
+    return {
+      ruleId,
+      status: "warning",
+      message: "SQL is unavailable. The repository visibility check was skipped.",
+    };
+  return pass(ruleId);
 }

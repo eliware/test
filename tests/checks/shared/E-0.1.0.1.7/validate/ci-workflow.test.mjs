@@ -1,5 +1,11 @@
+import { beforeAll as setupEnvironment, afterAll as restoreEnvironment } from "@jest/globals";
 import { expect, test } from "@jest/globals";
-import validateCiWorkflow from "../../../../../src/checks/shared/E-0.1.0.1.7/validate/ci-workflow.mjs";
+import validateCiWorkflowBase from "../../../../../src/checks/shared/E-0.1.0.1.7/validate/ci-workflow.mjs";
+test("rejects a missing profile list by default", async () => {
+  expect((await validateCiWorkflowBase({ readText: async () => "" })).length).toBeGreaterThan(0);
+});
+const validateCiWorkflow = (inventory, pkg = { eliware: { apply: ["general"] } }) =>
+  validateCiWorkflowBase(inventory, pkg);
 const workflow = `name: Validation
 on:
   push:
@@ -27,6 +33,22 @@ jobs:
       - run: npm -g install npm@latest
       - run: npm ci
       - run: npm test`;
+test("accepts the private ARC sequence and rejects a swapped runner", async () => {
+  const privateWorkflow = workflow.replace("ubuntu-latest", "centos10-node26").replace(
+    `      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm -g install npm@latest`,
+    `      - run: node -e "if (Number(process.versions.node.split('.')[0]) !== 26) process.exit(1)"
+      - run: npm --version`,
+  );
+  const pkg = { eliware: { apply: ["general", "private"] } };
+  const inventory = { readText: async () => privateWorkflow };
+  await expect(validateCiWorkflow(inventory, pkg)).resolves.toEqual([]);
+  inventory.readText = async () => privateWorkflow.replace("centos10-node26", "ubuntu-latest");
+  expect((await validateCiWorkflow(inventory, pkg)).join(" ")).toContain("centos10-node26");
+});
 test("accepts the required workflow file set for a general profile", async () => {
   await expect(
     validateCiWorkflow(
@@ -135,4 +157,14 @@ test("rejects unsupported workflow events", async () => {
       },
     ),
   ).resolves.toContain("ci.yaml must define only push and pull_request events.");
+});
+
+let originalActions;
+setupEnvironment(() => {
+  originalActions = process.env.GITHUB_ACTIONS;
+  process.env.GITHUB_ACTIONS = "false";
+});
+restoreEnvironment(() => {
+  if (originalActions === undefined) delete process.env.GITHUB_ACTIONS;
+  else process.env.GITHUB_ACTIONS = originalActions;
 });

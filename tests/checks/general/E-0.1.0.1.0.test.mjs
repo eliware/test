@@ -39,17 +39,36 @@ test("passes when metadata and optional repository data are valid", async () => 
     status: "pass",
     message: "",
   });
-  expect(validateSqlRepositoryRecord).toHaveBeenCalledWith("repo", packageJson);
+  expect(validateSqlRepositoryRecord).toHaveBeenCalledWith("repo", packageJson, expect.any(Object));
 });
 test("uses the current directory when context has no root", async () => {
   await run({
     packageJson,
   });
-  expect(validateSqlRepositoryRecord).toHaveBeenCalledWith(process.cwd(), packageJson);
+  expect(validateSqlRepositoryRecord).toHaveBeenCalledWith(
+    process.cwd(),
+    packageJson,
+    expect.any(Object),
+  );
 });
 test("uses default context values when the rule receives no argument", async () => {
   await run();
-  expect(validateSqlRepositoryRecord).toHaveBeenCalledWith(process.cwd(), undefined);
+  expect(validateSqlRepositoryRecord).toHaveBeenCalledWith(
+    process.cwd(),
+    undefined,
+    expect.any(Object),
+  );
+});
+
+test("reports a skipped local visibility check without failing", async () => {
+  validateSqlRepositoryRecord.mockImplementation(async (_root, _pkg, options) => {
+    options.onUnavailable();
+    return [];
+  });
+  await expect(run({ packageJson })).resolves.toMatchObject({
+    status: "warning",
+    message: expect.stringContaining("visibility check was skipped"),
+  });
 });
 test("reports invalid SQL repository data and comparison errors", async () => {
   validateSqlRepositoryRecord.mockResolvedValue(["invalid SQL result", "metadata mismatch"]);

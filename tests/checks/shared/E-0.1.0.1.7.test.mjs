@@ -1,6 +1,11 @@
+import { beforeAll as setupEnvironment, afterAll as restoreEnvironment } from "@jest/globals";
 import { expect, test } from "@jest/globals";
 import { ruleId } from "../../../src/checks/shared/E-0.1.0.1.7.mjs";
-import run from "../../../src/checks/shared/E-0.1.0.1.7.mjs";
+import runBase from "../../../src/checks/shared/E-0.1.0.1.7.mjs";
+test("rejects an absent validation context", async () => {
+  await expect(runBase()).resolves.toMatchObject({ status: "fail" });
+});
+const run = (context) => runBase({ packageJson: { eliware: { apply: ["general"] } }, ...context });
 import { validCiWorkflow as validWorkflow } from "../../../test-fixtures/shared-ci-workflows.mjs";
 const inventory = {
   files: async () => [".github/workflows/ci.yaml", ".github/workflows/npm.yaml"],
@@ -12,7 +17,7 @@ test("accepts the validation workflow and canonical npm workflow path", async ()
       repositoryInventory: inventory,
       packageJson: {
         eliware: {
-          apply: ["npm-published"],
+          apply: ["general", "npm-published"],
         },
       },
     }),
@@ -202,7 +207,7 @@ test("handles a workflow with no jobs map or runner label", async () => {
       },
     }),
   ).resolves.toMatchObject({
-    message: expect.stringContaining("must run on Ubuntu"),
+    message: expect.stringContaining("expected runner ubuntu-latest"),
   });
 });
 test("rejects malformed workflow file inventories", async () => {
@@ -216,4 +221,14 @@ test("rejects malformed workflow file inventories", async () => {
   ).resolves.toMatchObject({
     message: expect.stringContaining("must enable push"),
   });
+});
+
+let originalActions;
+setupEnvironment(() => {
+  originalActions = process.env.GITHUB_ACTIONS;
+  process.env.GITHUB_ACTIONS = "false";
+});
+restoreEnvironment(() => {
+  if (originalActions === undefined) delete process.env.GITHUB_ACTIONS;
+  else process.env.GITHUB_ACTIONS = originalActions;
 });

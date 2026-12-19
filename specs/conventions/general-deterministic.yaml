@@ -262,7 +262,11 @@ directives:
       - Enable push and `pull_request` events for main.
       - Set repository-and-ref concurrency with cancel-in-progress true.
       - Set workflow and validation-job permissions to contents read only.
-      - Run validation unconditionally on Ubuntu using checkout major v7 and setup-node
+      - Run public validation on ubuntu-latest and private validation on centos10-node26.
+      - Match GitHub event visibility to the private profile.
+      - Use the base repository for pull requests.
+      - Use the Node.js 26 guard and npm --version on private runners.
+      - Run public validation using checkout major v7 and setup-node
         major v7 with Node.js 26.
       - "Set checkout fetch-depth to 0 before validation."
       - Install npm@latest before npm ci.

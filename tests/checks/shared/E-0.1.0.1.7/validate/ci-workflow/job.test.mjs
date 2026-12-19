@@ -1,5 +1,6 @@
 import { expect, test } from "@jest/globals";
-import validateCiWorkflowJob from "../../../../../../src/checks/shared/E-0.1.0.1.7/validate/ci-workflow/job.mjs";
+import validateCiWorkflowJobBase from "../../../../../../src/checks/shared/E-0.1.0.1.7/validate/ci-workflow/job.mjs";
+const validateCiWorkflowJob = (doc) => validateCiWorkflowJobBase(doc, { runner: "ubuntu-latest" });
 test("selects the single supported validation job", () => {
   const job = {
     "runs-on": "ubuntu-latest",
@@ -25,7 +26,9 @@ test("rejects unsupported Ubuntu runner labels", () => {
       },
     },
   });
-  expect(result.errors).toContain("ci.yaml validation job must run on Ubuntu.");
+  expect(result.errors).toContain(
+    "ci.yaml test expected runner ubuntu-latest; received ubuntu-nonexistent.",
+  );
 });
 test("reports invalid job keys, runners, and failure overrides", () => {
   const result = validateCiWorkflowJob({
@@ -41,7 +44,7 @@ test("reports invalid job keys, runners, and failure overrides", () => {
   expect(result.errors).toEqual(
     expect.arrayContaining([
       "ci.yaml must use `test` for the only validation job key.",
-      "ci.yaml validation job must run on Ubuntu.",
+      "ci.yaml test expected runner ubuntu-latest; received windows-latest.",
       "ci.yaml validation job must run unconditionally without continue-on-error.",
       "ci.yaml validation job has unsupported keys: if, env.",
     ]),

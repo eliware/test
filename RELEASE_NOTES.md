@@ -2,6 +2,11 @@
 
 ## 22.0.0 — 2026-12-19
 
+### Added
+
+- Validate private CI and GHCR workflows on ARC using repository visibility from GitHub events.
+- Check repository visibility against the optional local SQL record.
+
 ### Changed
 
 - Update Minimatch to 11.0.19.

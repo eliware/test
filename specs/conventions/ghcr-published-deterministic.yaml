@@ -24,6 +24,7 @@ directives:
       - Inspect the image by its immutable digest and add the digest to the workflow summary.
       - "Match it byte for byte with the bundled Eliware Test file
         specs/workflows/ghcr.yaml."
+      - Use specs/workflows/ghcr-private.yaml when the private profile applies.
       - Include line endings and the final newline in each match.
       - Keep specs/workflows/ghcr.yaml in the Eliware Test package.
       - Compare workflow content locally without publishing an image.

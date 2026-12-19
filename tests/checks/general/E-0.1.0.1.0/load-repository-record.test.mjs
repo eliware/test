@@ -1,3 +1,4 @@
+import { beforeAll as setupEnvironment, afterAll as restoreEnvironment } from "@jest/globals";
 import { expect, jest, test } from "@jest/globals";
 import loadRepositoryRecord from "../../../../src/checks/general/E-0.1.0.1.0/load-repository-record.mjs";
 
@@ -12,6 +13,15 @@ const record = {
 };
 const unavailable = { available: false, record: null, error: null };
 const missing = { available: true, record: null, error: null };
+
+test("skips SQL in GitHub Actions", async () => {
+  const env = jest.replaceProperty(process, "env", { ...process.env, GITHUB_ACTIONS: "true" });
+  try {
+    await expect(loadRepositoryRecord("repo", pkg)).resolves.toEqual(unavailable);
+  } finally {
+    env.restore();
+  }
+});
 
 function setup(rows) {
   const connection = {
@@ -93,3 +103,13 @@ test.each([null, {}, [{ record: "not JSON" }], [{ record: {} }], [{}, {}]])(
     expect(connection.end).toHaveBeenCalledTimes(1);
   },
 );
+
+let originalActions;
+setupEnvironment(() => {
+  originalActions = process.env.GITHUB_ACTIONS;
+  process.env.GITHUB_ACTIONS = "false";
+});
+restoreEnvironment(() => {
+  if (originalActions === undefined) delete process.env.GITHUB_ACTIONS;
+  else process.env.GITHUB_ACTIONS = originalActions;
+});

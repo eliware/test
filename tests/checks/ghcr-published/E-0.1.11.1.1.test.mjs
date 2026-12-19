@@ -6,6 +6,7 @@ test("accepts the canonical GHCR workflow through the rule", async () => {
   await expect(
     run({
       repositoryInventory: createGhcrInventory(),
+      packageJson: { eliware: { apply: ["general", "ghcr-published"] } },
     }),
   ).resolves.toEqual({
     ruleId,
