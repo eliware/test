@@ -1,5 +1,11 @@
 # Release Notes
 
+## 22.0.0 — 2026-12-19
+
+### Changed
+
+- Update Minimatch to 11.0.19.
+
 ## 21.0.0 — 2026-12-19
 
 ### Changed
