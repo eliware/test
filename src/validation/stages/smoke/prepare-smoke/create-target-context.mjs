@@ -1,3 +1,5 @@
+import resolveBinNames from "./bin-names.mjs";
+
 export default function createSmokeTargetContext(
   targetRoot,
   assertTargetIdentity,
@@ -7,7 +9,7 @@ export default function createSmokeTargetContext(
   return {
     targetRoot,
     assertTargetIdentity,
-    binNames: Object.keys(packageJson?.bin ?? {}),
+    binNames: resolveBinNames(packageJson),
     childEnv: {
       ...env,
     },

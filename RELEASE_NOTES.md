@@ -2,6 +2,10 @@
 
 ## 22.0.0 — 2026-12-19
 
+### Fixed
+
+- Preserve command names when smoke tests inspect string-form package bin entries.
+
 ### Added
 
 - Validate private CI and GHCR workflows on ARC using repository visibility from GitHub events.
