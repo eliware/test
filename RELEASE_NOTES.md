@@ -2,23 +2,24 @@
 
 ## 22.0.0 — 2026-12-19
 
-### Fixed
-
-- Hide malformed publisher template contents in error messages.
-- Preserve command names when smoke tests inspect string-form package bin entries.
-- Reject Markdown fragment links to directories.
-- Restore captured directory permissions after consumer smoke tests.
-
 ### Added
 
-- Validate private CI and GHCR workflows on ARC using repository visibility from GitHub events.
-- Check repository visibility against the optional local SQL record.
+- Validate private CI and GHCR workflows on ARC using GitHub event visibility.
+- Compare repository visibility with the optional local SQL record.
 
 ### Changed
 
 - Update Minimatch to 11.0.19.
-- Accept both orders for checkout fields in private CI.
-- Report unavailable local SQL access and reject missing records when a query returns no rows.
+- Skip SQL in GitHub Actions and report unavailable local visibility checks.
+- Require a repository record when a completed SQL lookup returns no rows.
+
+### Fixed
+
+- Accept reordered checkout fields in private CI.
+- Preserve command names for string-form package bin entries during smoke recovery.
+- Reject Markdown fragment links to directories.
+- Restore captured directory permissions after consumer smoke tests.
+- Hide malformed publisher template contents in error messages.
 
 ## 21.0.0 — 2026-12-19
 

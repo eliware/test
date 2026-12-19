@@ -1,5 +1,15 @@
 # Profiles
 
+## Publication profiles
+
+Add `ghcr-published` to an infrastructure repository when it publishes a container image.
+The profile requires a root `Dockerfile` and the canonical `.github/workflows/ghcr.yaml`.
+Select the public or private template using the `private` profile.
+The [workflow templates](../specs/workflows/README.md) identify both files.
+
+Use `npm-published` when the repository publishes an npm package.
+The npm publishing workflow uses GitHub-hosted runners for trusted publishing.
+
 Profiles identify a repository type and select its deterministic checks.
 Set the profiles in `package.json.eliware.apply`.
 Eliware Test does not infer profiles from repository files.
