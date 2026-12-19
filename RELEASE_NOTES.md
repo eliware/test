@@ -1,5 +1,11 @@
 # Release Notes
 
+## 21.0.0 — 2026-12-19
+
+### Changed
+
+- Update Babel Parser to 8.1.9 and Minimatch to 11.0.18.
+
 ## 20.1.0 — 2026-12-17
 
 ### Fixed
