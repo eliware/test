@@ -136,3 +136,15 @@ test("uses the bounded CI wait by default", async () => {
     else process.env.GITHUB_ACTIONS = previous;
   }
 });
+
+test("records local runs without a GitHub identity", async () => {
+  const environment = process.env;
+  try {
+    process.env = {};
+    const finish = await lock(directory);
+    expect(JSON.parse(files.get(path)).run).toBeNull();
+    await finish();
+  } finally {
+    process.env = environment;
+  }
+});
