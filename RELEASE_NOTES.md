@@ -8,6 +8,10 @@
 - Manage shared validation with ownership records, heartbeats and bounded CI waits.
 - Preserve the Jest cache and redacted diagnostics across validation runs.
 
+### Fixed
+
+- Redact overlapping secrets across streamed output boundaries.
+
 ### Migration
 
 - Set the coverage root to an absolute path when replacing an external coverage wrapper.

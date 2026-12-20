@@ -280,3 +280,15 @@ test("suppresses all stream output when a secret exceeds the output limit", () =
   expect(session.push("safe diagnostic")).toBe("");
   expect(session.finish()).toBe("");
 });
+
+test("redacts a chain of overlapping secrets at the output boundary", () => {
+  const session = createSession(["abcd", "cdef", "efgh"], 100);
+  const result = session.push("abcdefgh...") + session.finish();
+  expect(result).toBe("[REDACTED]...");
+});
+test.each([8, 9, 10, 11, 12])("protects overlapping secrets at output limit %i", (limit) => {
+  const session = createSession(["abcd", "cdef", "efgh"], limit);
+  const result = session.push("abcdefgh...") + session.finish();
+  expect(result).not.toContain("ab");
+  expect(result).not.toContain("gh");
+});

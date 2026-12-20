@@ -25,8 +25,14 @@ export default function createIncrementalSearchWindow(values) {
     const candidateBoundary = Math.max(0, pendingLength - maximumSecretLength);
     let boundary = candidateBoundary;
     const crossingStart = matchIndex.earliestCrossing(bufferStart + candidateBoundary);
-    if (crossingStart !== null)
+    if (crossingStart !== null) {
       boundary = Math.max(0, Math.min(boundary, crossingStart - bufferStart));
+      const earlierMatches = [...matchIndex.materializeEntries(bufferStart, boundary)];
+      for (let index = earlierMatches.length - 1; index >= 0; index -= 1) {
+        const [start, end] = earlierMatches[index];
+        if (start < boundary && end > boundary) boundary = start;
+      }
+    }
     const matchEnds = includePendingMatches
       ? matchIndex.materializeEntries(bufferStart, pendingLength)
       : matchIndex.materialize(bufferStart, boundary);
