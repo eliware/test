@@ -11,6 +11,7 @@
 ### Fixed
 
 - Redact overlapping secrets across streamed output boundaries.
+- Keep the validation lock when child termination cannot be confirmed.
 
 ### Migration
 

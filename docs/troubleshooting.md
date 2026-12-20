@@ -20,9 +20,18 @@ Use `--help` or `--version` when you want information.
 
 ### The CLI reports a lock file
 
-The lock file prevents overlapping runs in one repository.
+The lock prevents overlapping runs in the same coverage directory.
 Wait until the active run exits.
-Remove `eliware-test.lock` only after you confirm that no run is active.
+GitHub Actions runs wait a maximum of two minutes for the lock.
+Local runs fail immediately when an active run owns the lock.
+
+If a lock remains after a crash, check the lock owner and all child processes.
+Do not remove a lock based on its age alone.
+The CLI can remove a stale lock when it verifies that the owner stopped in the same Linux process namespace.
+
+If the CLI cannot verify termination, stop all runs before manual recovery.
+After you confirm that no process uses the directory, remove the stale lock and any stale `eliware-test.lock.guard` directory.
+Read [Validation](validation.md#shared-validation-locks) for lock details.
 
 ### A profile check fails
 
