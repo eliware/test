@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { beforeEach, expect, jest, test } from "@jest/globals";
 const prepareJestRun = jest.fn();
 const resolveJestCli = jest.fn();
@@ -129,7 +130,7 @@ test("uses default arguments and marks redaction or log-write failures", async (
   });
   expect(prepareJestRun).toHaveBeenCalledWith("repo", [], expect.any(Function), undefined);
 });
-test("keeps timeout output open when termination is not confirmed", async () => {
+test("finishes redacted output when termination is not confirmed", async () => {
   executePreparedJestRun.mockResolvedValue({
     code: null,
     timedOut: true,
@@ -137,7 +138,7 @@ test("keeps timeout output open when termination is not confirmed", async () => 
   });
   const result = await runJest("repo", [], jest.fn());
   expect(result.terminationConfirmed).toBe(false);
-  expect(finish).not.toHaveBeenCalled();
+  expect(finish).toHaveBeenCalledWith(expect.any(Array));
   expect(attachJestConsoleOutput).not.toHaveBeenCalled();
 });
 test("uses the process environment when an execution error has no options", async () => {
@@ -156,4 +157,11 @@ test("preserves failed execution results without attaching console reports", asy
     coverageDirectory: "coverage",
   });
   expect(attachJestConsoleOutput).not.toHaveBeenCalled();
+});
+
+test("reports the shared log path for diagnostics", async () => {
+  const directory = "shared";
+  await expect(
+    runJest("repo", [], jest.fn(), { coverageDirectory: directory }),
+  ).resolves.toMatchObject({ logPath: join(directory, "jest.log") });
 });

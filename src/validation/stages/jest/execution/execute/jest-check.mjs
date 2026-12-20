@@ -35,14 +35,20 @@ export default async function executeJestCheck(context) {
       timeoutDiagnostic = message;
     });
     options.onStart = () => {
-      context.writeCliOutput?.("Logging to ./coverage/jest.log...");
+      const directory = context.coverageDirectory ?? join(context.root, "coverage");
+      context.writeCliOutput?.(
+        `Logging to ${context.coverageDirectory && directory !== join(context.root, "coverage") ? directory : "./coverage"}/jest.log...`,
+      );
       startedAt = Date.now();
     };
     const result = await runJest(context.root, jestArgs, runChild, options);
     if (startedAt === undefined)
       throw new Error("Jest did not start before the results were returned.");
     if (!(result.timedOut && result.terminationConfirmed === false))
-      await sanitizeJestLog(join(context.root, "coverage", "jest.log"), context.sanitizeLogFs);
+      await sanitizeJestLog(
+        join(context.coverageDirectory ?? join(context.root, "coverage"), "jest.log"),
+        context.sanitizeLogFs,
+      );
     return {
       result: {
         ...result,
@@ -52,7 +58,10 @@ export default async function executeJestCheck(context) {
     };
   } catch (error) {
     if (startedAt !== undefined)
-      await sanitizeJestLog(join(context.root, "coverage", "jest.log"), context.sanitizeLogFs);
+      await sanitizeJestLog(
+        join(context.coverageDirectory ?? join(context.root, "coverage"), "jest.log"),
+        context.sanitizeLogFs,
+      );
     return {
       error,
     };

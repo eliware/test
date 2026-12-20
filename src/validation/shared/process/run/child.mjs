@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import cancellationStorage from "./cancellation.mjs";
 import createProgressTimeout from "../../../stages/jest/progress/create/progress-timeout.mjs";
 import createChildOutputCapture from "../capture-child-output.mjs";
 import createChildProcessErrorHandler from "../handle-child/process-error.mjs";
@@ -14,7 +15,10 @@ export default function runChild(command, args, options = {}) {
   const environment = {
     ...(options.env ?? process.env),
   };
-  return new Promise((resolve, reject) => {
+  const cancellation = cancellationStorage.getStore();
+  if (cancellation?.signal.aborted) return Promise.reject(new Error("Validation was cancelled."));
+  let removeCancellation = () => {};
+  const result = new Promise((resolve, reject) => {
     const output = createChildOutputCapture(outputLimit, {
       ...options,
       env: environment,
@@ -62,9 +66,21 @@ export default function runChild(command, args, options = {}) {
           termination = handler;
         },
       });
+      if (cancellation) {
+        const cancel = () => termination.onTimeout(false);
+        cancellation.signal.addEventListener("abort", cancel, { once: true });
+        removeCancellation = () => cancellation.signal.removeEventListener("abort", cancel);
+        if (cancellation.signal.aborted) cancel();
+      }
     } catch (error) {
       terminateChildAfterSetupFailure(child, options, environment);
       settleError(error);
     }
   });
+  return result
+    .then((value) => {
+      if (cancellation && value.terminationConfirmed === false) cancellation.unconfirmed = true;
+      return value;
+    })
+    .finally(() => removeCancellation());
 }

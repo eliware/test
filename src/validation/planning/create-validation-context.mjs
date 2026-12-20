@@ -11,6 +11,7 @@ export default function createValidationContext(root, packageJson, options = {})
     });
   return {
     root,
+    coverageDirectory: options.coverageDirectory,
     packageJson,
     ...(options.env
       ? {

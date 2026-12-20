@@ -1,4 +1,4 @@
-version: "23.0"
+version: "24.0"
 description: Sets rules for Eliware Test execution, checks, and public interfaces.
 directives:
   - id: E-0.0
@@ -6,7 +6,7 @@ directives:
       - Run deterministic repository validation through eliware-test.
       - Enforce each selected profile's bundled deterministic rules.
       - Use convention documents to define consumer requirements.
-      - Reject overlapping runs in one worktree.
+      - Reject overlapping runs in the resolved coverage directory.
     donts:
       - Do not enforce semantic conventions or duplicate consumer requirements.
       - Do not require an external repository to load bundled checks.
@@ -168,8 +168,8 @@ directives:
           - Count executed convention checks and completed non-Jest stages in the checks total.
           - Report the same counts and times after clean focused validation.
           - Report only the selected mode after mode-specific success.
-          - Print `Logging to ./coverage/eliware-test.log...` when validation checks start.
-          - Print `Logging to ./coverage/jest.log...` only when Jest is about to run.
+          - Print the resolved timing log path when validation checks start.
+          - Print the resolved Jest log path only when Jest is about to run.
         donts:
           - Do not truncate or paraphrase matched directives.
           - Do not change public exit semantics incidentally.
@@ -245,8 +245,8 @@ directives:
           - Redact encrypted and unencrypted PEM private keys.
           - Redact PEM public key blocks.
           - Write buffered text before a secret reaches the output limit.
-          - Write live Jest output to `coverage/jest.log` as plain text.
-          - Keep harness progress records out of `coverage/jest.log`.
+          - Write redacted live Jest output to the resolved jest.log as plain text.
+          - Keep harness progress records out of jest.log.
           - After Jest closes, scan the saved output with existing secret-redaction rules.
           - When a rule matches, replace matched values in the saved output promptly.
           - Fail validation when redaction occurs. Report the output path and redaction
@@ -279,7 +279,7 @@ directives:
           - Supply harness reporters and detailed coverage output without weakening
             configured requirements.
           - Allow Jest to use its default worker pool.
-          - Enable the Jest cache and store it in coverage/cache.
+          - Enable the Jest cache and store it in the resolved directory's cache subdirectory.
           - Allow --runInBand and --detectOpenHandles as optional diagnostic arguments.
           - Run requested Jest validation one time with established ordering and lifecycle
             behavior.
@@ -310,18 +310,25 @@ directives:
 
       - id: E-0.0.8
         dos:
-          - Delete prior coverage files before each Jest run, except the cache directory.
-          - Keep the Jest cache and the current-run timing log between runs.
-          - Keep all temporary coverage directories in the consumer repository.
-          - Write current coverage reports and Jest console output to the consumer
-            coverage directory.
+          - Default to the consumer's coverage directory when ELIWARE_TEST_COVERAGE_ROOT is missing.
+          - When the root is set, require an absolute path and a valid GITHUB_REPOSITORY.
+          - Resolve the repository directory under the configured root.
+          - Reject traversal and symbolic links before writing coverage data.
+          - Delete prior reports before Jest runs. Preserve the cache, lock and timing log.
+          - Write coverage reports, logs and Jest arguments to the resolved directory.
+          - Get the directory lock before cleanup or log access.
+          - Record the lock ID, host, process, run identity and heartbeat.
+          - Refresh the heartbeat every 15 seconds.
+          - Bound waits in CI. Verify local owner termination before removing a stale lock.
+          - Serialize lock changes and verify ownership before release.
+          - Keep the lock when child termination cannot be confirmed.
           - Write Jest console output while Jest runs.
           - Keep test code read-only.
           - Use unit tests with mocked filesystem or process results for file and process
             behavior.
           - Keep current-run coverage reports and Jest output after Jest completes.
           - Keep incomplete Jest output after a timeout or forced stop.
-          - Read coverage data from the consumer coverage directory.
+          - Read coverage data from the resolved directory.
           - Validate maps and counters against source-derived Istanbul instrumentation.
           - Accept empty maps only when the matching instrumentation shape is empty.
           - Count positively executed entries for coverage without weighting execution
@@ -335,7 +342,8 @@ directives:
             side effects.
           - Do not delete current-run coverage reports or Jest output after Jest completes.
           - Do not delete the current-run timing log before or after Jest runs.
-          - Do not preserve or restore prior coverage output.
+          - Do not preserve or restore prior coverage reports.
+          - Do not remove locks based on age or a remote process ID alone.
           - Do not create validation or smoke temporary files in system temp or user
             folders.
           - Do not let test code create files or directories.

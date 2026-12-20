@@ -99,17 +99,21 @@ Configured reporter names must be strings.
 Reporter option objects are not supported.
 
 Jest uses its default worker pool on each run.
-The CLI enables the Jest cache in `coverage/cache`.
+The CLI enables the Jest cache in the resolved coverage directory's `cache` subdirectory.
 Pass `--detectOpenHandles` to find open handles. Jest then runs in-band with a 4096 MB heap limit.
 
 It adds a reporter and coverage reports.
 It keeps the consumer's required coverage settings.
 The selected profile rules define required coverage thresholds.
 
-Before each Jest run, the CLI removes earlier reports from the consumer's `coverage/` directory.
-It keeps `coverage/cache` for later runs.
+By default, the CLI uses the consumer's `coverage/` directory.
+Set `ELIWARE_TEST_COVERAGE_ROOT` to an absolute directory to share coverage across workspaces.
+The CLI uses `GITHUB_REPOSITORY` to select an owner and repository directory under that root.
+The CLI rejects traversal and symbolic links in the directory path.
+
+Before Jest runs, the CLI removes earlier reports and keeps the cache, lock and timing log.
 Jest writes coverage reports to that directory.
-The CLI saves redacted Jest output as plain text in `coverage/jest.log`.
+The CLI saves redacted Jest output as plain text in `jest.log` under the resolved directory.
 The file does not contain harness progress records.
 On failure, the CLI shows the failed suite and its assertion or error details.
 
@@ -119,14 +123,29 @@ Scoped overrides follow dependency paths when npm hoists packages.
 When a package has multiple paths, the check evaluates each applicable scope.
 It keeps the parent range check when no root override applies.
 
-The CLI leaves `coverage/eliware-test.log` after each validation run.
-When Jest runs, the CLI also leaves `coverage/jest.log` and coverage reports.
-The CLI writes stage, check, and suite timing to `coverage/eliware-test.log`.
+The CLI leaves `eliware-test.log` in the resolved directory after each validation run.
+When Jest runs, the CLI also leaves `jest.log` and coverage reports there.
+The CLI writes stage, check, and suite timing to `eliware-test.log`.
 
 When validation starts, the CLI prints `Logging to ./coverage/eliware-test.log...`.
 When Jest is about to run, the CLI prints `Logging to ./coverage/jest.log...`.
 The CLI keeps the timing log while it clears other coverage files.
-The CLI does not use system temp or user folders for its temporary files.
+The CLI does not use system temp or user folders for coverage files unless the configured root selects one.
+
+## Shared validation locks
+
+The CLI acquires `eliware-test.lock` in the resolved directory before it reads logs or removes reports.
+The lock records a unique ID, host, process ID, run identity and heartbeat.
+The owner refreshes the heartbeat every 15 seconds.
+GitHub Actions runs wait a maximum of two minutes for a lock.
+Local runs fail immediately when the lock has an owner.
+
+The CLI can remove a stale lock only when it can verify termination in the same Linux process namespace.
+A remote host, an unknown owner or an unconfirmed child stop requires manual recovery.
+The CLI uses a directory guard to serialize lock changes.
+If storage fails or a guard remains after a crash, stop all runs before removing the lock and guard.
+Verify that no child process uses the directory before recovery.
+Do not remove a lock based on its age alone.
 
 Each test suite has a ten-second limit.
 A 15-second watchdog also covers startup and pauses between suites.

@@ -1,3 +1,4 @@
+import createRedactedTextStream from "../../../../../../shared/output/redaction/create/redacted/text/stream.mjs";
 import createJestOutputCapture from "./capture-streams.mjs";
 import createJestOutputPersistence from "./persist-output.mjs";
 import redactJestOutput from "./redact-output.mjs";
@@ -6,7 +7,7 @@ const logLimit = 1_000_000;
 const truncationMarker = "\n[eliware-test: Jest output was truncated at the configured limit.]\n";
 export default function createJestConsoleOutputLog(
   path,
-  { append, replace, maxLength = logLimit } = {},
+  { append, replace, maxLength = logLimit, redactionSecrets } = {},
 ) {
   const persistence = createJestOutputPersistence(path, {
     append,
@@ -15,6 +16,13 @@ export default function createJestConsoleOutputLog(
   const capture = createJestOutputCapture({
     maxLength,
   });
+  const streams =
+    redactionSecrets === undefined
+      ? null
+      : {
+          stdout: createRedactedTextStream(redactionSecrets, maxLength),
+          stderr: createRedactedTextStream(redactionSecrets, maxLength),
+        };
   let writeError;
   let finished = false;
   return {
@@ -26,7 +34,8 @@ export default function createJestConsoleOutputLog(
       if (!path || writeError || finished) return;
       const value = capture.append(stream, chunk);
       const naturalOutput = stripJestProgressLines(value);
-      if (naturalOutput && !persistence.append(naturalOutput)) writeError = true;
+      const safeOutput = streams ? (streams[stream]?.push(naturalOutput) ?? "") : naturalOutput;
+      if (safeOutput && !persistence.append(safeOutput)) writeError = true;
     },
     finish(secrets = []) {
       finished = true;

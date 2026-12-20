@@ -86,7 +86,7 @@ test("builds arguments and stores reports under the consumer coverage directory"
   expect(prepared.coverageDirectory).toBe("repo/coverage");
   expect(prepared.jestLogFile).toBe(join("repo", "coverage", "jest.log"));
   expect(prepared.consoleReportFile).toBe(join("repo", "coverage", "jest-console-events.json"));
-  expect(prepareConsumerCoverageDirectory).toHaveBeenCalledWith("repo", coverageFs);
+  expect(prepareConsumerCoverageDirectory).toHaveBeenCalledWith("repo", coverageFs, undefined);
   expect(createJestProcessOptions).toHaveBeenCalledWith("repo", [], {
     coverageFs,
     consoleReportFile: join("repo", "coverage", "jest-console-events.json"),
@@ -100,7 +100,7 @@ test("adds focused coverage paths and supports omitted arguments or options", as
   expect(prepared.args).toContain("--runTestsByPath");
   expect(prepared.args).toContain("--collectCoverageFrom");
   expect(prepared.args).toContain("src/example.mjs");
-  expect(prepareConsumerCoverageDirectory).toHaveBeenCalledWith("repo", undefined);
+  expect(prepareConsumerCoverageDirectory).toHaveBeenCalledWith("repo", undefined, undefined);
   expect(createJestProcessOptions).toHaveBeenCalledWith("repo", [], {
     consoleReportFile: join("repo", "coverage", "jest-console-events.json"),
   });

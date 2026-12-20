@@ -30,3 +30,58 @@ test("uses default file methods when no adapter object is supplied", async () =>
     code: "ENOENT",
   });
 });
+
+test("propagates open failures other than an existing lock", async () => {
+  const failure = new Error("storage unavailable");
+  await expect(
+    acquireValidationLockFile(
+      "lock",
+      {},
+      {
+        open: async () => {
+          throw failure;
+        },
+      },
+    ),
+  ).rejects.toBe(failure);
+});
+
+test.each([
+  { closeFails: false, removeFails: false, expected: "write failed" },
+  { closeFails: true, removeFails: false, expected: "cleanup failed" },
+  { closeFails: false, removeFails: true, expected: "unfinished lock" },
+])("cleans up failed metadata writes", async ({ closeFails, removeFails, expected }) => {
+  const close = jest.fn(async () => {
+    if (closeFails) throw new Error("close failed");
+  });
+  const unlink = jest.fn(async () => {
+    if (removeFails) throw new Error("remove failed");
+  });
+  const file = {
+    writeFile: async () => {
+      throw new Error("write failed");
+    },
+    close,
+  };
+  await expect(
+    acquireValidationLockFile("lock", {}, { open: async () => file, unlink }),
+  ).rejects.toThrow(expected);
+  expect(close).toHaveBeenCalled();
+  expect(unlink).toHaveBeenCalledWith("lock");
+});
+
+test.each([false, true])("handles close failure after writing metadata", async (removeFails) => {
+  const file = {
+    writeFile: async () => {},
+    stat: async () => ({ dev: 1, ino: 2 }),
+    close: async () => {
+      throw new Error("close failed");
+    },
+  };
+  const unlink = jest.fn(async () => {
+    if (removeFails) throw new Error("remove failed");
+  });
+  await expect(
+    acquireValidationLockFile("lock", {}, { open: async () => file, unlink }),
+  ).rejects.toThrow(removeFails ? "stale lock" : "close failed");
+});

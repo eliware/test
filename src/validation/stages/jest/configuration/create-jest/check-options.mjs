@@ -1,6 +1,7 @@
 export default function createJestCheckOptions(context, onTimeout) {
   return {
     onTimeout,
+    coverageDirectory: context.coverageDirectory,
     env: context.env ?? process.env,
     writeOutput:
       context.writeOutput && context.timing?.writeNestedOutput

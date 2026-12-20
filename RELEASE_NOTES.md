@@ -1,5 +1,18 @@
 # Release Notes
 
+## 24.0.0 — 2026-12-20
+
+### Added
+
+- Support shared coverage directories through `ELIWARE_TEST_COVERAGE_ROOT` and `GITHUB_REPOSITORY`.
+- Manage shared validation with ownership records, heartbeats and bounded CI waits.
+- Preserve the Jest cache and redacted diagnostics across validation runs.
+
+### Migration
+
+- Set the coverage root to an absolute path when replacing an external coverage wrapper.
+- Check shared storage and process termination before recovering a stale lock.
+
 ## 23.0.0 — 2026-12-19
 
 ### Changed

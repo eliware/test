@@ -1,11 +1,14 @@
 import { lstat, mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
-export default async function prepareConsumerCoverageDirectory(root, fs = {}) {
+export default async function prepareConsumerCoverageDirectory(
+  root,
+  fs = {},
+  directory = join(root, "coverage"),
+) {
   const makeDirectory = fs.mkdir ?? mkdir;
   const inspectPath = fs.lstat ?? lstat;
   const readEntries = fs.readdir ?? readdir;
   const removePath = fs.rm ?? rm;
-  const directory = join(root, "coverage");
   const cacheDirectory = join(directory, "cache");
   try {
     const info = await inspectPath(directory);
@@ -32,7 +35,13 @@ export default async function prepareConsumerCoverageDirectory(root, fs = {}) {
     });
   }
   for (const entry of await readEntries(directory)) {
-    if (entry === "eliware-test.log" || entry === "cache") continue;
+    if (
+      entry === "eliware-test.log" ||
+      entry === "cache" ||
+      entry === "eliware-test.lock" ||
+      entry === "eliware-test.lock.guard"
+    )
+      continue;
     await removePath(join(directory, entry), {
       recursive: true,
       force: true,

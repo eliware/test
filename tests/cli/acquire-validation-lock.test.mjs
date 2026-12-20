@@ -1,200 +1,135 @@
-import { beforeEach, expect, jest, test } from "@jest/globals";
 import { join } from "node:path";
-const open = jest.fn();
-const readFile = jest.fn();
-const unlink = jest.fn();
-const lstat = jest.fn();
-jest.unstable_mockModule("node:fs/promises", () => ({
-  open,
-  readFile,
-  unlink,
-  lstat,
+import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
+
+const files = new Map();
+const missing = () => Object.assign(new Error("missing"), { code: "ENOENT" });
+const readFile = jest.fn(async (path) => {
+  if (!files.has(path)) throw missing();
+  return files.get(path);
+});
+const writeFile = jest.fn(async (path, value) => files.set(path, value));
+const unlink = jest.fn(async (path) => files.delete(path));
+const acquire = jest.fn(async (path, owner) => {
+  files.set(path, JSON.stringify(owner));
+  return { dev: 1, ino: 2 };
+});
+const release = jest.fn((path) => async () => files.delete(path));
+const terminated = jest.fn(() => false);
+jest.unstable_mockModule("node:fs/promises", () => ({ readFile, writeFile, unlink }));
+jest.unstable_mockModule("../../src/cli/validation-lock/guard.mjs", () => ({
+  default: async (_directory, action) => action(),
 }));
-const acquireValidationLock = (await import("../../src/cli/acquire-validation-lock.mjs")).default;
-const root = "C:/repo";
-const lockPath = join(root, "eliware-test.lock");
-function createHandle() {
-  return {
-    writeFile: jest.fn().mockResolvedValue(undefined),
-    close: jest.fn().mockResolvedValue(undefined),
-    stat: jest.fn().mockResolvedValue({
-      dev: 1,
-      ino: 2,
-    }),
-  };
-}
-function setSuccessfulOpen(handle) {
-  open.mockResolvedValue(handle);
-  readFile.mockImplementation(async () => handle.writeFile.mock.calls[0][0]);
-}
+jest.unstable_mockModule("../../src/cli/validation-lock/acquire.mjs", () => ({ default: acquire }));
+jest.unstable_mockModule("../../src/cli/validation-lock/release.mjs", () => ({ default: release }));
+jest.unstable_mockModule("../../src/cli/validation-lock/identify-host.mjs", () => ({
+  default: async () => "local",
+}));
+jest.unstable_mockModule("../../src/cli/validation-lock/is-owner-terminated.mjs", () => ({
+  default: terminated,
+}));
+const lock = (await import("../../src/cli/acquire-validation-lock.mjs")).default;
+const directory = "shared";
+const path = join(directory, "eliware-test.lock");
+
+afterEach(() => jest.useRealTimers());
 beforeEach(() => {
-  open.mockReset();
-  readFile.mockReset();
-  unlink.mockReset().mockResolvedValue(undefined);
-  lstat.mockReset().mockResolvedValue({
-    dev: 1,
-    ino: 2,
-  });
+  jest.useFakeTimers();
+  files.clear();
+  jest.clearAllMocks();
+  terminated.mockReturnValue(false);
 });
-test("creates a repository lock and removes it when released", async () => {
-  const handle = createHandle();
-  setSuccessfulOpen(handle);
-  const release = await acquireValidationLock(root);
-  const lock = JSON.parse(handle.writeFile.mock.calls[0][0]);
-  expect(open).toHaveBeenCalledWith(lockPath, "wx");
-  expect(lock.pid).toBe(process.pid);
-  expect(lock.startedAt).toEqual(expect.any(String));
-  await release();
-  expect(unlink).toHaveBeenCalledWith(lockPath);
+
+test("records ownership, refreshes the heartbeat and releases only its own lock", async () => {
+  const finish = await lock(directory);
+  const owner = JSON.parse(files.get(path));
+  expect(owner).toMatchObject({ pid: process.pid, hostIdentity: "local" });
+  expect(owner.lockId).toEqual(expect.any(String));
+  await jest.advanceTimersByTimeAsync(15000);
+  expect(writeFile).toHaveBeenCalled();
+  await finish();
+  expect(files.has(path)).toBe(false);
+  jest.useRealTimers();
 });
-test("refuses to acquire an existing repository lock", async () => {
-  open.mockRejectedValue(
-    Object.assign(new Error("active lock"), {
-      code: "EEXIST",
-    }),
-  );
-  await expect(acquireValidationLock(root)).resolves.toBeNull();
+
+test("does not reclaim a remote or live owner", async () => {
+  files.set(path, JSON.stringify({ pid: 123, heartbeatAt: "2000-01-01T00:00:00Z" }));
+  await expect(lock(directory, { waitMs: 0 })).resolves.toBeNull();
   expect(unlink).not.toHaveBeenCalled();
+  jest.useRealTimers();
 });
-test("allows only one lock acquisition when runs start concurrently", async () => {
-  const handle = createHandle();
-  setSuccessfulOpen(handle);
-  open
-    .mockReset()
-    .mockResolvedValueOnce(handle)
-    .mockRejectedValueOnce(
-      Object.assign(new Error("active lock"), {
-        code: "EEXIST",
-      }),
-    );
-  const releases = await Promise.all([acquireValidationLock(root), acquireValidationLock(root)]);
-  expect(releases.filter(Boolean)).toHaveLength(1);
-  expect(open).toHaveBeenCalledTimes(2);
+
+test("reclaims only a verified terminated owner and preserves replacements", async () => {
+  terminated.mockReturnValue(true);
+  files.set(path, JSON.stringify({ pid: 123, heartbeatAt: "2000-01-01T00:00:00Z" }));
+  const finish = await lock(directory);
+  expect(unlink).toHaveBeenCalledWith(path);
+  files.set(path, JSON.stringify({ lockId: "replacement" }));
+  await finish();
+  expect(files.has(path)).toBe(true);
+  jest.useRealTimers();
 });
-test("does not remove a lock file replaced after this run acquired its lock", async () => {
-  const handle = createHandle();
-  open.mockResolvedValue(handle);
-  readFile.mockResolvedValue('{"lockId":"another-run"}');
-  const release = await acquireValidationLock(root);
-  await release();
-  expect(unlink).not.toHaveBeenCalled();
+
+test("retains the lock when child termination is uncertain", async () => {
+  const finish = await lock(directory);
+  await finish.retain();
+  expect(JSON.parse(files.get(path)).recoveryRequired).toBe(true);
+  terminated.mockReturnValue(true);
+  await expect(lock(directory)).resolves.toBeNull();
+  jest.useRealTimers();
 });
-test("does not remove a replacement installed after the lock read", async () => {
-  const handle = createHandle();
-  setSuccessfulOpen(handle);
-  lstat.mockResolvedValue({
-    dev: 3,
-    ino: 4,
-  });
-  const release = await acquireValidationLock(root);
-  await release();
-  expect(unlink).not.toHaveBeenCalled();
+
+test("reports heartbeat failures and leaves a replacement untouched", async () => {
+  const onFailure = jest.fn();
+  const finish = await lock(directory, { onFailure });
+  files.set(path, JSON.stringify({ lockId: "replacement" }));
+  await jest.advanceTimersByTimeAsync(15000);
+  expect(onFailure).toHaveBeenCalled();
+  await finish.retain();
+  expect(JSON.parse(files.get(path)).lockId).toBe("replacement");
+  jest.useRealTimers();
 });
-test("propagates failures other than an existing lock", async () => {
-  const error = Object.assign(new Error("access denied"), {
-    code: "EACCES",
-  });
-  open.mockRejectedValue(error);
-  await expect(acquireValidationLock(root)).rejects.toBe(error);
+
+test("waits for a shared owner to release the lock", async () => {
+  files.set(path, JSON.stringify({ pid: 123, heartbeatAt: new Date().toISOString() }));
+  const result = lock(directory, { waitMs: 1000 });
+  await jest.advanceTimersByTimeAsync(250);
+  files.delete(path);
+  await jest.advanceTimersByTimeAsync(250);
+  const finish = await result;
+  expect(finish).toEqual(expect.any(Function));
+  await finish();
 });
-test("removes a partially written lock when writing its metadata fails", async () => {
-  const handle = createHandle();
-  handle.writeFile.mockRejectedValue(new Error("disk full"));
-  open.mockResolvedValue(handle);
-  await expect(acquireValidationLock(root)).rejects.toThrow("disk full");
-  expect(handle.close).toHaveBeenCalledTimes(1);
-  expect(unlink).toHaveBeenCalledWith(lockPath);
+
+test("stops waiting when the run is cancelled", async () => {
+  files.set(path, JSON.stringify({ pid: 123, heartbeatAt: new Date().toISOString() }));
+  const controller = new AbortController();
+  controller.abort();
+  await expect(lock(directory, { waitMs: 1000, signal: controller.signal })).resolves.toBeNull();
 });
-test("removes a newly written lock when closing its handle fails", async () => {
-  const closeError = new Error("close failed");
-  const handle = createHandle();
-  handle.close.mockRejectedValue(closeError);
-  open.mockResolvedValue(handle);
-  await expect(acquireValidationLock(root)).rejects.toBe(closeError);
-  expect(unlink).toHaveBeenCalledWith(lockPath);
+
+test("handles missing locks and propagates storage errors during release", async () => {
+  const finish = await lock(directory);
+  files.delete(path);
+  await expect(finish()).resolves.toBeUndefined();
+  const second = await lock(directory);
+  files.set(path, "invalid");
+  await expect(second()).rejects.toThrow();
 });
-test("reports a lock that may remain when handle close and cleanup fail", async () => {
-  const closeError = new Error("close failed");
-  const unlinkError = new Error("unlink failed");
-  const handle = createHandle();
-  handle.close.mockRejectedValue(closeError);
-  open.mockResolvedValue(handle);
-  unlink.mockRejectedValue(unlinkError);
-  const error = await acquireValidationLock(root).catch((value) => value);
-  expect(error).toBeInstanceOf(AggregateError);
-  expect(error.errors).toEqual([closeError, unlinkError]);
-  expect(error.message).toContain("A stale lock can stay");
+
+test("propagates invalid lock records without removing them", async () => {
+  files.set(path, "invalid");
+  await expect(lock(directory)).rejects.toThrow();
+  expect(files.get(path)).toBe("invalid");
 });
-test.each([
-  {
-    name: "a partial write and cleanup",
-    writeMessage: "disk full",
-    closeMessage: "close failed",
-    cleanupMessage: "access denied",
-    expectedMessage:
-      `Could not write lock metadata and cleanup failed. The unfinished lock can stay at ${lockPath}. ` +
-      "Remove it after you confirm that no validation run is active.",
-    expectedErrors: ["write", "close", "cleanup"],
-    cause: "write",
-  },
-  {
-    name: "a handle close and cleanup",
-    closeMessage: "close failed",
-    cleanupMessage: "access denied",
-    expectedMessage: `Could not close the validation lock. A stale lock can stay at ${lockPath}.`,
-    expectedErrors: ["close", "cleanup"],
-    cause: "close",
-  },
-])("reports aggregate errors after $name fails", async (scenario) => {
-  const errors = {
-    write: scenario.writeMessage ? new Error(scenario.writeMessage) : undefined,
-    close: new Error(scenario.closeMessage),
-    cleanup: new Error(scenario.cleanupMessage),
-  };
-  const handle = createHandle();
-  if (errors.write) handle.writeFile.mockRejectedValue(errors.write);
-  handle.close.mockRejectedValue(errors.close);
-  open.mockResolvedValue(handle);
-  unlink.mockRejectedValue(errors.cleanup);
-  const error = await acquireValidationLock(root).catch((value) => value);
-  expect(error).toBeInstanceOf(AggregateError);
-  expect(error.message).toBe(scenario.expectedMessage);
-  expect(error.errors).toEqual(scenario.expectedErrors.map((key) => errors[key]));
-  expect(error.cause).toBe(errors[scenario.cause]);
-});
-test("reports close failure when partial lock removal succeeds", async () => {
-  const writeError = new Error("disk full");
-  const closeError = new Error("close failed");
-  const handle = createHandle();
-  handle.writeFile.mockRejectedValue(writeError);
-  handle.close.mockRejectedValue(closeError);
-  open.mockResolvedValue(handle);
-  const error = await acquireValidationLock(root).catch((value) => value);
-  expect(error).toBeInstanceOf(AggregateError);
-  expect(error.message).toBe("Could not write lock metadata and cleanup failed.");
-  expect(error.errors).toEqual([writeError, closeError]);
-});
-test("treats a lock removed before release as already released", async () => {
-  const handle = createHandle();
-  open.mockResolvedValue(handle);
-  readFile.mockRejectedValue(
-    Object.assign(new Error("missing"), {
-      code: "ENOENT",
-    }),
-  );
-  const release = await acquireValidationLock(root);
-  await expect(release()).resolves.toBeUndefined();
-});
-test("reports lock cleanup errors other than a missing lock file", async () => {
-  const handle = createHandle();
-  open.mockResolvedValue(handle);
-  readFile.mockRejectedValue(
-    Object.assign(new Error("access denied"), {
-      code: "EACCES",
-    }),
-  );
-  const release = await acquireValidationLock(root);
-  await expect(release()).rejects.toMatchObject({
-    code: "EACCES",
-  });
+
+test("uses the bounded CI wait by default", async () => {
+  const previous = process.env.GITHUB_ACTIONS;
+  try {
+    process.env.GITHUB_ACTIONS = "true";
+    const finish = await lock(directory);
+    await finish();
+  } finally {
+    if (previous === undefined) delete process.env.GITHUB_ACTIONS;
+    else process.env.GITHUB_ACTIONS = previous;
+  }
 });

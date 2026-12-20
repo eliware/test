@@ -1,6 +1,8 @@
 import dispatchInformationalCommand from "../dispatch-informational-command.mjs";
 import reportCliError from "../report-cli-error.mjs";
 import acquireValidationLock from "../acquire-validation-lock.mjs";
+import resolveCoverageDirectory from "../resolve/coverage-directory.mjs";
+import cancellationStorage from "../../validation/shared/process/run/cancellation.mjs";
 import completeCliValidation from "../complete-cli-validation.mjs";
 import runNpmPrerequisite from "./npm-prerequisite.mjs";
 import { join } from "node:path";
@@ -14,7 +16,6 @@ export default async function runCli(
   root = process.cwd(),
   options = {},
 ) {
-  let releaseLock;
   try {
     const informationalResult = dispatchInformationalCommand(args, write);
     if (informationalResult !== null) return informationalResult;
@@ -31,9 +32,19 @@ export default async function runCli(
     const timing = createStageTimer(true, () => Date.now(), timingOutput, startedAt);
     timing.stage("npm prerequisite");
     if (!(await (options.runNpmPrerequisite ?? runNpmPrerequisite)(write))) return 1;
-    const lockPath = join(root, "eliware-test.lock");
+    const directory = await (options.resolveCoverageDirectory ?? resolveCoverageDirectory)(
+      root,
+      options.env ?? process.env,
+    );
+    const lockPath = join(directory, "eliware-test.lock");
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    const cancellation = { signal: controller.signal, unconfirmed: false };
     timing.stage("validation lock");
-    releaseLock = await (options.acquireValidationLock ?? acquireValidationLock)(root);
+    const releaseLock = await (options.acquireValidationLock ?? acquireValidationLock)(directory, {
+      signal: controller.signal,
+      onFailure: cancel,
+    });
     if (!releaseLock) {
       write(
         `Cannot run eliware-test because the lock file exists: ${lockPath}. ` +
@@ -44,25 +55,40 @@ export default async function runCli(
     let resultCode;
     let validationError;
     try {
-      logTiming = (options.createTimingLog ?? createTimingLog)(root, startedAt);
+      process.on("SIGINT", cancel);
+      process.on("SIGTERM", cancel);
+      logTiming = (options.createTimingLog ?? createTimingLog)(
+        root,
+        startedAt,
+        undefined,
+        directory,
+      );
       for (const text of queuedTiming) logTiming(text);
       queuedTiming.length = 0;
-      write("Logging to ./coverage/eliware-test.log...");
+      write(
+        `Logging to ${directory === join(root, "coverage") ? "./coverage" : directory}/eliware-test.log...`,
+      );
       timing.stage("validation");
-      resultCode = await executeCliValidation({
-        args,
-        write,
-        root,
-        options,
-        startedAt,
-        timing,
-        timingOutput,
-      });
+      resultCode = await cancellationStorage.run(cancellation, () =>
+        executeCliValidation({
+          args,
+          write,
+          root,
+          options: { ...options, coverageDirectory: directory },
+          startedAt,
+          timing,
+          timingOutput,
+        }),
+      );
+      if (controller.signal.aborted) resultCode = 130;
     } catch (error) {
       validationError = error;
     }
-    const releaseLockForRun = releaseLock;
-    releaseLock = undefined;
+    process.off("SIGINT", cancel);
+    process.off("SIGTERM", cancel);
+    if (cancellation.unconfirmed)
+      write(`Child termination is unconfirmed. Keep ${lockPath} until all processes stop.`);
+    const releaseLockForRun = cancellation.unconfirmed ? releaseLock.retain : releaseLock;
     return completeCliValidation({
       resultCode,
       validationError,

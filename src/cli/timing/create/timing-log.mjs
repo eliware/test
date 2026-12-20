@@ -1,11 +1,16 @@
 import { appendFileSync, lstatSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-export default function createTimingLog(root, startedAt, fileSystem = {}) {
+export default function createTimingLog(
+  root,
+  startedAt,
+  fileSystem = {},
+  coverageDirectory = join(root, "coverage"),
+) {
   const append = fileSystem.append ?? appendFileSync;
   const inspect = fileSystem.lstat ?? lstatSync;
   const mkdir = fileSystem.mkdir ?? mkdirSync;
   const replace = fileSystem.replace ?? writeFileSync;
-  const path = join(root, "coverage", "eliware-test.log");
+  const path = join(coverageDirectory, "eliware-test.log");
   const directory = dirname(path);
   try {
     const info = inspect(directory);

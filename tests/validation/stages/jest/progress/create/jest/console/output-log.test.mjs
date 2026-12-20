@@ -103,3 +103,14 @@ test("reports stream write failures and retains a safe plain-text log", () => {
   });
   expect(files.get("coverage/jest.log")).toBe("text");
 });
+
+test("redacts streamed credentials before writing the log", () => {
+  const { files, log } = makeLog({ redactionSecrets: ["private-value"] });
+  log.start();
+  log.append("stdout", "private-");
+  log.append("stdout", "value\\n");
+  log.append("unknown", "ignored");
+  expect(files.get("coverage/jest.log")).not.toContain("private-value");
+  expect(log.finish(["private-value"]).redacted).toBe(true);
+  expect(files.get("coverage/jest.log")).toContain("[REDACTED]");
+});

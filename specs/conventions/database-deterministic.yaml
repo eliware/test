@@ -1,4 +1,4 @@
-version: "23.0"
+version: "24.0"
 description: Defines deterministic rules for MySQL environment settings.
 directives:
   - id: E-0.1.13.1.0

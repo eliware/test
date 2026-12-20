@@ -11,7 +11,11 @@ export default async function prepareJestRun(root, args = [], resolveCli, option
   const jestArguments = buildJestArguments(args);
   const jestCli = resolveCli(root, options);
   const reporters = await resolveJestReporters(root);
-  const coverageDirectory = await prepareConsumerCoverageDirectory(root, options?.coverageFs);
+  const coverageDirectory = await prepareConsumerCoverageDirectory(
+    root,
+    options?.coverageFs,
+    options?.coverageDirectory,
+  );
   const jestLogFile = join(coverageDirectory, "jest.log");
   const consoleReportFile = join(coverageDirectory, "jest-console-events.json");
   const processOptions = createJestProcessOptions(root, args, {

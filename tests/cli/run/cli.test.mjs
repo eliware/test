@@ -1,3 +1,4 @@
+import cancellationStorage from "../../../src/validation/shared/process/run/cancellation.mjs";
 import { beforeEach, expect, jest, test } from "@jest/globals";
 import {
   acquireValidationLock,
@@ -86,7 +87,12 @@ test("coordinates diagnostic parsing, convention and validation stages, and resu
   await expect(runCli([], write, "/repo")).resolves.toBe(0);
   expect(write).toHaveBeenNthCalledWith(1, "Logging to ./coverage/eliware-test.log...");
   expect(readDiagnosticOptions).toHaveBeenCalledWith([]);
-  expect(createTimingLog).toHaveBeenCalledWith("/repo", expect.any(Number));
+  expect(createTimingLog).toHaveBeenCalledWith(
+    "/repo",
+    expect.any(Number),
+    undefined,
+    expect.any(String),
+  );
   expect(createStageTimer).toHaveBeenCalledWith(
     true,
     expect.any(Function),
@@ -189,4 +195,24 @@ test("normalizes failures while acquiring the validation lock", async () => {
   acquireValidationLock.mockRejectedValueOnce(error);
   await expect(runCli([], write, "/repo")).resolves.toBe(1);
   expect(normalizeCliError).toHaveBeenCalledWith(error, write);
+});
+
+test("retains the lock when cancellation cannot confirm child termination", async () => {
+  const release = jest.fn();
+  release.retain = jest.fn();
+  acquireValidationLock.mockResolvedValueOnce(release);
+  runValidation.mockImplementationOnce(async () => {
+    cancellationStorage.getStore().unconfirmed = true;
+    process.emit("SIGINT");
+    return [];
+  });
+  const write = jest.fn();
+  await expect(
+    runCli([], write, "/repo", {
+      resolveCoverageDirectory: async () => "/shared/eliware/test",
+    }),
+  ).resolves.toBe(130);
+  expect(release.retain).toHaveBeenCalled();
+  expect(release).not.toHaveBeenCalled();
+  expect(write).toHaveBeenCalledWith(expect.stringContaining("Child termination is unconfirmed"));
 });

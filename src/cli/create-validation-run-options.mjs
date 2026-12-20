@@ -15,6 +15,7 @@ export default function createValidationRunOptions(
           env: options.env,
         }
       : {}),
+    coverageDirectory: options.coverageDirectory,
     jestArgs: diagnosticOptions.jestArgs,
     toolArgs: focusedScope ? [] : diagnosticOptions.toolArgs,
     timing,

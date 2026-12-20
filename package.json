@@ -1,6 +1,6 @@
 {
   "name": "@eliware/test",
-  "version": "23.0.0",
+  "version": "24.0.0",
   "type": "module",
   "description": "Runs profile-based checks for Eliware repositories that cover lint, formatting, dependency audits, package validation, and smoke tests.",
   "keywords": [

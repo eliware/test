@@ -69,8 +69,9 @@ test("finishes the log after an execution error and rethrows", async () => {
   );
   expect(outputLog.finish).toHaveBeenCalledWith(expect.any(Array));
 });
-test("keeps the log open when timeout termination is not confirmed", async () => {
+test("finishes the redacted log when termination is not confirmed", async () => {
   const outputLog = createLog();
+  outputLog.finish.mockReturnValue({ redacted: false, writeError: false });
   executePreparedJestRun.mockResolvedValue({
     code: null,
     timedOut: true,
@@ -79,5 +80,5 @@ test("keeps the log open when timeout termination is not confirmed", async () =>
   await expect(runJestWithConsoleLog(prepared, jest.fn(), outputLog, {})).resolves.toMatchObject({
     terminationConfirmed: false,
   });
-  expect(outputLog.finish).not.toHaveBeenCalled();
+  expect(outputLog.finish).toHaveBeenCalledWith(expect.any(Array));
 });

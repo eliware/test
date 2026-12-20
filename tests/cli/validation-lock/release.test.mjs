@@ -34,3 +34,34 @@ test("uses default file methods when no adapter object is supplied", async () =>
     createValidationLockReleaser("/missing-validation-lock-parent/lock", "id", {})(),
   ).resolves.toBeUndefined();
 });
+
+test("keeps a lock with a different file identity", async () => {
+  const unlink = jest.fn();
+  await createValidationLockReleaser(
+    "lock",
+    "id",
+    { dev: 1, ino: 2 },
+    {
+      readFile: async () => '{"lockId":"id"}',
+      lstat: async () => ({ dev: 1, ino: 3 }),
+      unlink,
+    },
+  )();
+  expect(unlink).not.toHaveBeenCalled();
+});
+
+test("reports storage failures during release", async () => {
+  const error = new Error("storage failed");
+  await expect(
+    createValidationLockReleaser(
+      "lock",
+      "id",
+      {},
+      {
+        readFile: async () => {
+          throw error;
+        },
+      },
+    )(),
+  ).rejects.toBe(error);
+});

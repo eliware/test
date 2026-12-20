@@ -252,3 +252,15 @@ test("sanitizes the saved log when Jest throws after it starts", async () => {
   });
   expect(sanitizeJestLog).toHaveBeenCalledWith(join(".", "coverage", "jest.log"), undefined);
 });
+
+test("reports and sanitizes the resolved shared log path", async () => {
+  const writeCliOutput = jest.fn();
+  const directory = join("shared", "eliware", "test");
+  runJest.mockImplementationOnce(async (_root, _args, _execute, options) => {
+    options.onStart();
+    return { code: 0 };
+  });
+  await executeJestCheck({ root: "repo", coverageDirectory: directory, writeCliOutput });
+  expect(writeCliOutput).toHaveBeenCalledWith(`Logging to ${directory}/jest.log...`);
+  expect(sanitizeJestLog).toHaveBeenCalledWith(join(directory, "jest.log"), undefined);
+});

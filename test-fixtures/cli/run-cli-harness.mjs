@@ -51,6 +51,9 @@ jest.unstable_mockModule("../../src/cli/format-exit-code.mjs", () => ({
   formatExitCode,
   default: formatExitCode,
 }));
+jest.unstable_mockModule("../../src/cli/resolve/coverage-directory.mjs", () => ({
+  default: async (root) => (await import("node:path")).join(root, "coverage"),
+}));
 jest.unstable_mockModule("../../src/cli/acquire-validation-lock.mjs", () => ({
   acquireValidationLock,
   default: acquireValidationLock,

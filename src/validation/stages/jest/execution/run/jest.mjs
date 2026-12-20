@@ -1,3 +1,5 @@
+import collectRedactionSecrets from "../../../../shared/output/redaction/collect-redaction-secrets.mjs";
+import { join } from "node:path";
 import prepareJestRun from "../prepare-jest-run.mjs";
 import resolveJestCli from "../../configuration/resolve/jest/cli/resolve/jest-cli.mjs";
 import attachJestConsoleOutput from "../../progress/attach-jest-console-output.mjs";
@@ -12,7 +14,10 @@ export default async function runJest(root, args, execute, options) {
     options,
   );
   options?.onStart?.();
-  const outputLog = createJestConsoleOutputLog(prepared.jestLogFile, options?.consoleLogFs);
+  const outputLog = createJestConsoleOutputLog(prepared.jestLogFile, {
+    ...options?.consoleLogFs,
+    redactionSecrets: collectRedactionSecrets(options?.env ?? process.env),
+  });
   let result = await runJestWithConsoleLog(
     prepared,
     execute,
@@ -24,5 +29,8 @@ export default async function runJest(root, args, execute, options) {
   return {
     ...result,
     coverageDirectory: prepared.coverageDirectory,
+    ...(options?.coverageDirectory && options.coverageDirectory !== join(root, "coverage")
+      ? { logPath: join(options.coverageDirectory, "jest.log") }
+      : {}),
   };
 }

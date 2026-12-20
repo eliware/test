@@ -1,3 +1,4 @@
+import cancellationStorage from "../../../../../src/validation/shared/process/run/cancellation.mjs";
 import { EventEmitter } from "node:events";
 import { expect, jest, test } from "@jest/globals";
 const spawn = jest.fn();
@@ -196,4 +197,97 @@ test("stops initialized timers when close-listener setup fails", async () => {
     }),
   ).rejects.toThrow("close listener setup failed");
   expect(stop).toHaveBeenCalled();
+});
+
+test("stops a child on cancellation and rejects new work", async () => {
+  const controller = new AbortController();
+  const state = { signal: controller.signal, unconfirmed: false };
+  const child = Object.assign(new EventEmitter(), {
+    stdout: new EventEmitter(),
+    stderr: new EventEmitter(),
+  });
+  const terminateChild = jest.fn(() => {
+    queueMicrotask(() => child.emit("close", null, "SIGTERM"));
+    return true;
+  });
+  const result = cancellationStorage.run(state, () =>
+    runChild("fixture", [], { spawnProcess: () => child, terminateChild }),
+  );
+  controller.abort();
+  await expect(result).resolves.toMatchObject({ timedOut: true, terminationConfirmed: true });
+  expect(terminateChild).toHaveBeenCalled();
+  expect(state.unconfirmed).toBe(false);
+  await expect(cancellationStorage.run(state, () => runChild("fixture", []))).rejects.toThrow(
+    "cancelled",
+  );
+});
+
+test("marks unconfirmed child termination for lock retention", async () => {
+  jest.useFakeTimers();
+  try {
+    const controller = new AbortController();
+    const state = { signal: controller.signal, unconfirmed: false };
+    const child = Object.assign(new EventEmitter(), {
+      stdout: new EventEmitter(),
+      stderr: new EventEmitter(),
+    });
+    const result = cancellationStorage.run(state, () =>
+      runChild("fixture", [], {
+        spawnProcess: () => child,
+        terminateChild: () => false,
+        terminationGraceMs: 0,
+        forceKillConfirmationMs: 0,
+      }),
+    );
+    controller.abort();
+    await jest.advanceTimersByTimeAsync(5);
+    await expect(result).resolves.toMatchObject({ terminationConfirmed: false });
+    expect(state.unconfirmed).toBe(true);
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
+test("handles cancellation during child setup", async () => {
+  const controller = new AbortController();
+  const child = Object.assign(new EventEmitter(), {
+    stdout: new EventEmitter(),
+    stderr: new EventEmitter(),
+  });
+  const terminateChild = () => {
+    queueMicrotask(() => child.emit("close", null, "SIGTERM"));
+    return true;
+  };
+  const result = cancellationStorage.run({ signal: controller.signal }, () =>
+    runChild("fixture", [], {
+      spawnProcess: () => {
+        controller.abort();
+        return child;
+      },
+      terminateChild,
+    }),
+  );
+  await expect(result).resolves.toMatchObject({ terminationConfirmed: true });
+});
+
+test("routes progress timeouts to the active child", async () => {
+  const child = Object.assign(new EventEmitter(), {
+    stdout: new EventEmitter(),
+    stderr: new EventEmitter(),
+  });
+  let timeout;
+  const createProgressTimeout = ({ onTimeout }) => {
+    timeout = onTimeout;
+    return { reset() {}, stop() {} };
+  };
+  const result = runChild("fixture", [], {
+    spawnProcess: () => child,
+    createProgressTimeout,
+    terminateChild: () => {
+      queueMicrotask(() => child.emit("close", null, "SIGTERM"));
+      return true;
+    },
+  });
+  timeout();
+  await expect(result).resolves.toMatchObject({ timedOut: true });
 });

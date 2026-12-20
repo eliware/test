@@ -55,7 +55,7 @@ function formatJestFailure(message, result) {
   return [
     message,
     processDetails ? `Process: ${processDetails}.` : undefined,
-    "Full output: coverage/jest.log.",
+    `Full output: ${result.logPath ?? "coverage/jest.log"}.`,
   ]
     .filter(Boolean)
     .join("\n");

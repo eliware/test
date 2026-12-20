@@ -1,4 +1,4 @@
-version: "23.0"
+version: "24.0"
 description: Defines the structure of canonical ordering specifications.
 orders:
   documentFields:

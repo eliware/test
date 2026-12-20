@@ -24,7 +24,7 @@ export default async function runJestWithConsoleLog(
     outputLog.finish(collectRedactionSecrets(env));
     throw error;
   }
-  if (!(result.timedOut && result.terminationConfirmed === false)) {
+  {
     const logResult = outputLog.finish(collectRedactionSecrets(env));
     result = {
       ...result,
