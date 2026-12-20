@@ -2,6 +2,8 @@ import { join } from "node:path";
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
 
 const files = new Map();
+const delay = jest.fn(async () => {});
+jest.unstable_mockModule("node:timers/promises", () => ({ setTimeout: delay }));
 const missing = () => Object.assign(new Error("missing"), { code: "ENOENT" });
 const readFile = jest.fn(async (path) => {
   if (!files.has(path)) throw missing();
@@ -36,6 +38,7 @@ beforeEach(() => {
   jest.useFakeTimers();
   files.clear();
   jest.clearAllMocks();
+  delay.mockReset().mockResolvedValue(undefined);
   terminated.mockReturnValue(false);
 });
 
@@ -74,7 +77,7 @@ test("retains the lock when child termination is uncertain", async () => {
   await finish.retain();
   expect(JSON.parse(files.get(path)).recoveryRequired).toBe(true);
   terminated.mockReturnValue(true);
-  await expect(lock(directory)).resolves.toBeNull();
+  await expect(lock(directory, { waitMs: 0 })).resolves.toBeNull();
   jest.useRealTimers();
 });
 
@@ -91,11 +94,11 @@ test("reports heartbeat failures and leaves a replacement untouched", async () =
 
 test("waits for a shared owner to release the lock", async () => {
   files.set(path, JSON.stringify({ pid: 123, heartbeatAt: new Date().toISOString() }));
-  const result = lock(directory, { waitMs: 1000 });
-  await jest.advanceTimersByTimeAsync(250);
-  files.delete(path);
-  await jest.advanceTimersByTimeAsync(250);
-  const finish = await result;
+  delay.mockImplementationOnce(async () => {
+    files.delete(path);
+  });
+  const finish = await lock(directory, { waitMs: 1000 });
+  expect(delay).toHaveBeenCalledWith(250);
   expect(finish).toEqual(expect.any(Function));
   await finish();
 });
