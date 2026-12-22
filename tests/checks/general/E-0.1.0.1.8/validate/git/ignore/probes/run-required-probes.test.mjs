@@ -24,7 +24,7 @@ test("runs one verbose Git probe command and parses ignored paths", async () => 
   expect(runGit).toHaveBeenCalledWith(
     "git",
     ["-C", "repo", "check-ignore", "--verbose", "--", ...requiredIgnoreCases.map(([path]) => path)],
-    { windowsHide: true },
+    {},
   );
 });
 
@@ -52,4 +52,21 @@ test("reports each probe when Git cannot run or returns an invalid exit code", a
     );
     expect(result.ignored).toEqual(new Set());
   }
+});
+
+test("accepts an explicit Git exit code without output", async () => {
+  await expect(runRequiredIgnoreProbes("repo", async () => ({ code: 1 }))).resolves.toEqual({
+    errors: [],
+    ignored: new Set(),
+  });
+});
+
+test("accepts Git exit one without output", async () => {
+  const error = Object.assign(new Error("no matches"), { code: 1 });
+  await expect(runRequiredIgnoreProbes("repo", async () => Promise.reject(error))).resolves.toEqual(
+    {
+      errors: [],
+      ignored: new Set(),
+    },
+  );
 });

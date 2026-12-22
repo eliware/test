@@ -6,13 +6,12 @@ export default async function captureSmokePaths(
   binNames,
   storage,
   fs,
-  platform,
   assertPackageParents = async () => {},
 ) {
   const entries = [];
   for (const path of selectSmokePaths(root, packageName, binNames)) {
     await assertPackageParents(root, packageName);
-    entries.push(await captureSmokePath(path, storage, fs, platform));
+    entries.push(await captureSmokePath(path, storage, fs));
   }
   return entries;
 }

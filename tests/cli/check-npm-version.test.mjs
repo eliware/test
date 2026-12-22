@@ -23,56 +23,7 @@ test("accepts npm 12 and later from the resolved npm command", async () => {
     expect.any(Function),
   );
 });
-test("uses the active npm_execpath on Windows instead of a shell lookup", async () => {
-  const executeProcess = executeWith(null, "12.2.0");
-  const env = {
-    npm_execpath: "C:\\npm\\npm-cli.js",
-    PATH: "C:\\tools",
-  };
-  await expect(
-    checkNpmVersion({
-      executeProcess,
-      platform: "win32",
-      env,
-      workingDirectory: "C:\\repo",
-      execPath: "C:\\node.exe",
-      fileExists: (path) => path === env.npm_execpath,
-    }),
-  ).resolves.toBeNull();
-  expect(executeProcess).toHaveBeenCalledWith(
-    "C:\\node.exe",
-    ["C:\\npm\\npm-cli.js", "--version"],
-    expect.objectContaining({
-      cwd: "C:\\repo",
-      env,
-    }),
-    expect.any(Function),
-  );
-});
-test("uses the Windows PATH npm when no npm_execpath is present", async () => {
-  const executeProcess = executeWith(null, "12.2.0");
-  const env = {
-    PATH: "C:\\tools;D:\\npm-tools",
-  };
-  await expect(
-    checkNpmVersion({
-      executeProcess,
-      platform: "win32",
-      env,
-      workingDirectory: "C:\\repo",
-      execPath: "C:\\Program Files\\nodejs\\node.exe",
-    }),
-  ).resolves.toBeNull();
-  expect(executeProcess).toHaveBeenCalledWith(
-    "cmd.exe",
-    ["/d", "/s", "/c", "npm", "--version"],
-    expect.objectContaining({
-      cwd: "C:\\repo",
-      env,
-    }),
-    expect.any(Function),
-  );
-});
+
 test("rejects npm versions older than 12", async () => {
   await expect(
     checkNpmVersion({

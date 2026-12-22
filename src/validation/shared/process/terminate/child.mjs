@@ -1,31 +1,6 @@
-import { killWindowsProcessTree } from "./windows/process-tree.mjs";
-export default function createChildTerminator(defaultKillTree = killWindowsProcessTree) {
-  return function terminateChild(
-    child,
-    platform = process.platform,
-    killProcess = process.kill,
-    killTree = defaultKillTree,
-    env = process.env,
-    signal = "SIGTERM",
-  ) {
+export default function createChildTerminator() {
+  return function terminateChild(child, killProcess = process.kill, signal = "SIGTERM") {
     if (!child || typeof child.kill !== "function") return false;
-    if (platform === "win32") {
-      if (Number.isInteger(child.pid) && child.pid > 0) {
-        try {
-          killTree(child.pid, env);
-          return true;
-        } catch {
-          try {
-            child.kill(signal);
-          } catch {}
-          return false;
-        }
-      }
-      try {
-        child.kill(signal);
-      } catch {}
-      return false;
-    }
     if (Number.isInteger(child.pid) && child.pid > 0) {
       try {
         killProcess(-child.pid, signal);

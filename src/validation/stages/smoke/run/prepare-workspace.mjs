@@ -48,7 +48,6 @@ export default async function prepareNpmConsumerSmokeWorkspace({
       captureState,
       assertPackageParents,
       write,
-      platform: process.platform,
     },
   });
   return { context, workspace };

@@ -196,7 +196,7 @@ test("filters scoped source files", async () => {
   ]);
 });
 test("normalizes custom finder absolute paths before returning scoped records", async () => {
-  const root = "C:/repo";
+  const root = "/repo";
   const records = [
     {
       path: join(root, "docs"),

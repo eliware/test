@@ -164,16 +164,7 @@ test("terminates a spawned child when progress-timeout setup fails", async () =>
       terminateChild,
     }),
   ).rejects.toThrow("timeout setup failed");
-  expect(terminateChild).toHaveBeenCalledWith(
-    child,
-    process.platform,
-    process.kill,
-    undefined,
-    expect.objectContaining(environment),
-    "SIGTERM",
-  );
-  expect(terminateChild.mock.calls[0][4]).not.toBe(environment);
-  expect(child.kill).not.toHaveBeenCalled();
+  expect(terminateChild).toHaveBeenCalledWith(child, process.kill, "SIGTERM");
 });
 test("stops initialized timers when close-listener setup fails", async () => {
   const child = Object.assign(new EventEmitter(), {

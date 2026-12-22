@@ -1,15 +1,10 @@
-import { isAbsolute, win32 } from "node:path";
+import { isAbsolute } from "node:path";
 export default function inspectEntrypointTarget(target) {
-  if (
-    typeof target !== "string" ||
-    !target.trim() ||
-    isAbsolute(target) ||
-    win32.isAbsolute(target)
-  )
+  if (typeof target !== "string" || !target.trim() || isAbsolute(target) || target.includes("\\"))
     return {
       error: "relative",
     };
-  const path = target.replaceAll("\\", "/").replace(/^\.\//u, "");
+  const path = target.replace(/^\.\//u, "");
   const segments = path.split("/");
   if (
     !path.startsWith("bin/") ||

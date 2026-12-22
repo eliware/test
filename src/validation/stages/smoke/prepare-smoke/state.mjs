@@ -8,7 +8,6 @@ export default async function prepareSmokeState({
   snapshotDirectory,
   createDirectory,
   write,
-  platform,
 }) {
   await assertTargetIdentity();
   await assertPackageParents(targetRoot, packageJson.name);
@@ -18,7 +17,6 @@ export default async function prepareSmokeState({
     packageJson.name,
     binNames,
     undefined,
-    platform,
     snapshotDirectory,
   );
   write(`Target recovery snapshot: ${state.storage}`);

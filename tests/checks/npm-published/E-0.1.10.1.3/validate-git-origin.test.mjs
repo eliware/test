@@ -11,7 +11,6 @@ test.each([
   });
   await expect(validateGitOrigin("repo", packageUrl, runGit)).resolves.toEqual([]);
   expect(runGit).toHaveBeenCalledWith("git", ["-C", "repo", "remote", "get-url", "origin"], {
-    windowsHide: true,
     encoding: "utf8",
   });
 });

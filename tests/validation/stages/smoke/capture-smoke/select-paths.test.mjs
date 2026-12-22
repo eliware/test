@@ -9,7 +9,5 @@ test("selects and deduplicates package and binary paths", () => {
     join("repo", "node_modules", ".package-lock.json"),
     join("repo", "node_modules", "@eliware", "test"),
     join("repo", "node_modules", ".bin", "eliware-test"),
-    join("repo", "node_modules", ".bin", "eliware-test.cmd"),
-    join("repo", "node_modules", ".bin", "eliware-test.ps1"),
   ]);
 });

@@ -35,9 +35,8 @@ test("documents resolver inputs and accepts its command tuple", async () => {
   const env = {
     npm_execpath: "C:\\node\\npm-cli.js",
   };
-  const resolveCommand = jest.fn(({ env: receivedEnv, platform, execPath, root }) => {
+  const resolveCommand = jest.fn(({ env: receivedEnv, execPath, root }) => {
     expect(receivedEnv).toBe(env);
-    expect(platform).toBe(process.platform);
     expect(execPath).toBe(process.execPath);
     expect(root).toBe("C:\\repo");
     return [process.execPath, [env.npm_execpath]];

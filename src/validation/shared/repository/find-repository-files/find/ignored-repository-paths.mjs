@@ -8,7 +8,6 @@ async function findIgnoredRepositoryPaths(root) {
       ["-C", root, "ls-files", "--others", "--ignored", "--exclude-standard", "--directory", "-z"],
       {
         encoding: "buffer",
-        windowsHide: true,
       },
     );
     return new Set(

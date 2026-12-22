@@ -264,7 +264,7 @@ directives:
             tests/**/*.test.mjs.
           - Do not require shell pipelines, quoting, arbitrary installation layouts, or
             unbounded capture.
-          - Do not invoke Windows command shims through non-shell execution.
+          - Run child commands in separate Linux process groups.
           - Do not selectively inherit or sanitize child environments.
           - Do not expose secrets through validation diagnostics.
           - Do not promise full secret detection or cleanup of all child commands.

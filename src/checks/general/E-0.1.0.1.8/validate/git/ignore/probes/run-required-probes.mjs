@@ -7,9 +7,7 @@ export default async function runRequiredIgnoreProbes(root, runGit) {
     result = await runGit(
       "git",
       ["-C", root, "check-ignore", "--verbose", "--", ...requiredIgnoreCases.map(([path]) => path)],
-      {
-        windowsHide: true,
-      },
+      {},
     );
   } catch (error) {
     if (error.code !== 1) return { errors: inspectionErrors(), ignored: new Set() };

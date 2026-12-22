@@ -50,10 +50,10 @@ test.each(["node \"bin/a.mjs'", "node 'bin/a.mjs\""])(
   },
 );
 
-test("matches equivalent path separators and rejects traversing aliases", () => {
+test("rejects noncanonical path separators and traversing aliases", () => {
   expect(
     validateEntrypointStart({ scripts: { start: "node bin\\app.mjs" } }, ["./bin/app.mjs"]),
-  ).toEqual([]);
+  ).toContain("package.json start must contain a standalone token for a declared entrypoint.");
   expect(
     validateEntrypointStart({ scripts: { start: "node bin/../bin/app.mjs" } }, ["bin/app.mjs"]),
   ).toContain("package.json start must contain a standalone token for a declared entrypoint.");

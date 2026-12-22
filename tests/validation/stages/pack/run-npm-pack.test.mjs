@@ -61,8 +61,7 @@ test("uses npm's executable when npm invokes the harness", async () => {
         stderr: "",
       };
     },
-    (env, _platform, execPath, directory) =>
-      resolvePackExecutable(env, "linux", execPath, directory),
+    (env, execPath, directory) => resolvePackExecutable(env, execPath, directory),
     [],
     {
       npm_execpath: "npm-cli.js",
@@ -81,7 +80,7 @@ test("passes the selected environment to resolution and execution", async () => 
     code: 0,
   }));
   await runNpmPack("C:\\repo", run, resolve, [], env);
-  expect(resolve).toHaveBeenCalledWith(env, process.platform, process.execPath, "C:\\repo");
+  expect(resolve).toHaveBeenCalledWith(env, process.execPath, "C:\\repo");
   expect(run.mock.calls[0][2].env).toEqual(env);
   expect(run.mock.calls[0][2].env).not.toBe(env);
 });

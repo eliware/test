@@ -8,7 +8,7 @@ export default async function runNpmPack(
   env = process.env,
 ) {
   const argumentsList = buildPackArguments(extraArgs);
-  const [command, prefix] = resolveCommand(env, process.platform, process.execPath, root);
+  const [command, prefix] = resolveCommand(env, process.execPath, root);
   return run(command, [...prefix, ...argumentsList], {
     cwd: root,
     env: {

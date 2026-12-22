@@ -1,16 +1,8 @@
 import npmCommand from "../../shared/process/npm-command.mjs";
 export default function resolvePackExecutable(
   env = process.env,
-  platform = process.platform,
   execPath = process.execPath,
   root = process.cwd(),
 ) {
-  return npmCommand(
-    platform,
-    env.npm_execpath ?? "",
-    execPath,
-    undefined,
-    root,
-    env.PATH ?? env.Path,
-  );
+  return npmCommand(env.npm_execpath ?? "", execPath, root);
 }

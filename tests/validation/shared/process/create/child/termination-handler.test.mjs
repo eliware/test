@@ -71,7 +71,6 @@ test("uses explicit termination options and ignores late unconfirmed callbacks",
     const terminateChild = jest.fn();
     const { handler, resolve, settledState } = createHandler({
       terminateChild,
-      terminationPlatform: "win32",
       killProcess: jest.fn(),
       terminationGraceMs: null,
       forceKillConfirmationMs: null,
@@ -124,4 +123,16 @@ test("ignores a timeout callback after the child has settled", () => {
   handler.onTimeout();
   expect(timeout.stop).not.toHaveBeenCalled();
   expect(handler.wasTimedOut()).toBe(false);
+});
+
+test("reports a confirmed termination without sending a timeout notification", () => {
+  jest.useFakeTimers();
+  try {
+    const { handler } = createHandler({ terminateChild: () => true });
+    handler.onTimeout(false);
+    expect(handler.terminationConfirmed()).toBe(true);
+    handler.cancel();
+  } finally {
+    jest.useRealTimers();
+  }
 });

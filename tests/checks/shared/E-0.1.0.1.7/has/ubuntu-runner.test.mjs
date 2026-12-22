@@ -20,7 +20,7 @@ test("accepts Ubuntu runner labels in string and array forms", () => {
 test("rejects non-Ubuntu, ambiguous, and missing runner labels", () => {
   expect(
     hasUbuntuRunner({
-      "runs-on": "windows-latest",
+      "runs-on": "macos-latest",
     }),
   ).toBe(false);
   expect(

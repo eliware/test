@@ -9,7 +9,6 @@ export default async function validateTrackedIgnoredPaths(
       "git",
       ["-C", root, "ls-files", "--cached", "--ignored", "--exclude-standard", "-z"],
       {
-        windowsHide: true,
         encoding: "buffer",
       },
     );

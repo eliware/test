@@ -8,17 +8,9 @@ export default async function runNpmScript(
   run,
   spawnProcess = spawn,
   env = process.env,
-  platform = process.platform,
   execPath = process.execPath,
 ) {
-  const [command, prefix] = npmCommand(
-    platform,
-    env?.npm_execpath ?? "",
-    execPath,
-    undefined,
-    root,
-    env?.PATH ?? env?.Path,
-  );
+  const [command, prefix] = npmCommand(env?.npm_execpath ?? "", execPath, root);
   const executeScript = run ?? ((...args) => execute(...args, spawnProcess));
   return executeScript(command, [...prefix, ...buildNpmScriptArguments(scriptName)], {
     cwd: root,

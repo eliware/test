@@ -6,22 +6,13 @@ export default async function captureSmokeEntries(
   packageName,
   binNames,
   fs,
-  platform,
   storage,
   assertPackageParents,
 ) {
   if (typeof storage !== "string" || !storage)
     throw new Error("Smoke state storage must be inside the smoke workspace.");
   try {
-    return await captureSmokePaths(
-      root,
-      packageName,
-      binNames,
-      storage,
-      fs,
-      platform,
-      assertPackageParents,
-    );
+    return await captureSmokePaths(root, packageName, binNames, storage, fs, assertPackageParents);
   } catch (error) {
     await cleanupFailedSmokeCapture(storage, fs, error);
   }

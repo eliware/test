@@ -5,7 +5,7 @@ test.each([
   ["src/main.mjs", true],
   ["tests/check.test.ts", true],
   ["bin/run.sh", true],
-  ["scripts/check.ps1", true],
+  ["scripts/check.sh", true],
   ["examples/demo.py", true],
   ["jest.config.mjs", true],
   [".babelrc", true],

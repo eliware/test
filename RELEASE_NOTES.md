@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Remove Windows compatibility code and tests. Support Enterprise Linux only.
+
 - Configure empty Knit version-tag deployments for future notification support.
 
 - Wait a maximum of three minutes for validation locks in all environments.

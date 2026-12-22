@@ -25,7 +25,6 @@ test("checks target identity, validates package parents, and captures recovery s
       snapshotDirectory: "snapshot-root",
       createDirectory,
       write,
-      platform: "test-platform",
     }),
   ).resolves.toEqual({
     storage: "snapshot-root",
@@ -37,7 +36,6 @@ test("checks target identity, validates package parents, and captures recovery s
     "@eliware/example",
     ["example"],
     undefined,
-    "test-platform",
     "snapshot-root",
   );
   expect(write).toHaveBeenCalledWith("Target recovery snapshot: snapshot-root");
@@ -61,7 +59,6 @@ test("stops before creating a snapshot when target identity changes", async () =
       snapshotDirectory: "snapshot-root",
       createDirectory,
       write: jest.fn(),
-      platform: "test-platform",
     }),
   ).rejects.toBe(error);
   expect(createDirectory).not.toHaveBeenCalled();

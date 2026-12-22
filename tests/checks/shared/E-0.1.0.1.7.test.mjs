@@ -75,7 +75,7 @@ test("reports invalid workflow settings and steps", async () => {
     .replace("pull_request:\n    branches: [main]", "pull_request: {}")
     .replace("cancel-in-progress: true", "cancel-in-progress: false")
     .replace("contents: read", "contents: write")
-    .replace("ubuntu-latest", "windows-latest")
+    .replace("ubuntu-latest", "macos-latest")
     .replace("actions/checkout@v7", "actions/checkout@v6")
     .replace("node-version: 26", "node-version: 20")
     .replace("npm ci", "npm ci && npm test");

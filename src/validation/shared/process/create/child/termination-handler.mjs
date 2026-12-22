@@ -4,7 +4,6 @@ import createUnconfirmedTerminationSettlement from "./termination/settle-unconfi
 export default function createChildTerminationHandler({
   child,
   options,
-  environment,
   timeout,
   output,
   resolve,
@@ -35,10 +34,7 @@ export default function createChildTerminationHandler({
         child,
         {
           terminateChild: options.terminateChild ?? terminateChild,
-          platform: options.terminationPlatform ?? process.platform,
           killProcess: options.killProcess ?? process.kill,
-          killTree: options.killTree,
-          environment,
           terminationGraceMs: options.terminationGraceMs ?? 1000,
           forceKillConfirmationMs: options.forceKillConfirmationMs ?? 1000,
         },

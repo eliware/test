@@ -11,6 +11,3 @@ test("allows environment examples and ordinary paths", () => {
   expect(isSensitivePath("nested/.env.example")).toBe(false);
   expect(isSensitivePath("src/index.mjs")).toBe(false);
 });
-test("normalizes Windows path separators", () => {
-  expect(isSensitivePath("config\\secrets\\token.json")).toBe(true);
-});

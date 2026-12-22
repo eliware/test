@@ -184,28 +184,7 @@ test("continues restoring independent captured paths after one path fails", asyn
     force: true,
   });
 });
-test("retains recovery data if Windows cannot recreate a captured file symlink", async () => {
-  const fs = mockFs();
-  fs.symlink.mockRejectedValue(new Error("privilege not held"));
-  await expect(
-    restoreSmokeTargetState(
-      {
-        storage: "snapshot",
-        entries: [
-          {
-            path: "shim",
-            type: "symlink",
-            target: "original",
-            linkType: "file",
-          },
-        ],
-      },
-      fs,
-    ),
-  ).rejects.toThrow("Snapshots remain at snapshot");
-  expect(fs.symlink).toHaveBeenCalledWith("original", "shim", "file");
-  expect(fs.rm).not.toHaveBeenCalledWith("snapshot", expect.anything());
-});
+
 test("retains recovery data when a captured path cannot be inspected", async () => {
   const fs = mockFs();
   fs.lstat.mockRejectedValue(new Error("permission denied"));

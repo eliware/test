@@ -18,7 +18,6 @@ test("captures each state path once for package files, package directory, and bi
     ["eliware-test", "eliware-test"],
     "C:/smoke/snapshot",
     fs,
-    "win32",
     async (root, name) => parentChecks.push([root, name]),
   );
   const expectedPaths = [
@@ -28,8 +27,6 @@ test("captures each state path once for package files, package directory, and bi
     join("C:/consumer", "node_modules", ".package-lock.json"),
     join("C:/consumer", "node_modules", "@eliware", "test"),
     join("C:/consumer", "node_modules", ".bin", "eliware-test"),
-    join("C:/consumer", "node_modules", ".bin", "eliware-test.cmd"),
-    join("C:/consumer", "node_modules", ".bin", "eliware-test.ps1"),
   ];
   expect(checkedPaths).toEqual(expectedPaths);
   expect(parentChecks).toEqual(
@@ -56,6 +53,6 @@ test("captures paths when callers do not provide a parent check", async () => {
     },
   };
   await expect(
-    captureSmokePaths("C:/consumer", "@eliware/test", [], "snapshot", fs, "linux"),
+    captureSmokePaths("C:/consumer", "@eliware/test", [], "snapshot", fs),
   ).resolves.toHaveLength(5);
 });

@@ -70,7 +70,6 @@ test("uses Prettier ignore semantics for tracked files", async () => {
     ignorePath: [join("C:/repo", ".gitignore")],
   });
   expect(runGit).toHaveBeenCalledWith("git", ["-C", "C:/repo", "ls-files", "--cached", "-z"], {
-    windowsHide: true,
     encoding: "buffer",
   });
 });

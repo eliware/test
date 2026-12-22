@@ -23,33 +23,7 @@ test("runs a package script in the repository root", async () => {
     env: expect.any(Object),
   });
 });
-test("uses platform npm when the invocation environment contains a Windows npm path on POSIX", async () => {
-  const calls = [];
-  const env = {
-    npm_execpath: "C:/custom/npm-cli.js",
-    TOKEN: "invocation-token",
-  };
-  await runNpmScript(
-    "C:/repo",
-    "typecheck",
-    async (...args) => {
-      calls.push(args);
-      return {
-        code: 0,
-      };
-    },
-    undefined,
-    env,
-    "linux",
-  );
-  expect(calls[0][0]).toBe("npm");
-  expect(calls[0][1]).not.toContain("C:/custom/npm-cli.js");
-  expect(calls[0][2]).toEqual({
-    cwd: "C:/repo",
-    env,
-  });
-  expect(calls[0][2].env).not.toBe(env);
-});
+
 test("uses the platform npm fallback when invocation omits npm_execpath", async () => {
   const calls = [];
   await runNpmScript(
@@ -64,8 +38,7 @@ test("uses the platform npm fallback when invocation omits npm_execpath", async 
     undefined,
     {},
   );
-  if (process.platform === "win32") expect(calls[0][0]).toBe(process.execPath);
-  else expect(calls[0][0]).toBe("npm");
+  expect(calls[0][0]).toBe("npm");
 });
 test("accepts an injected platform and Node executable path", async () => {
   const calls = [];
@@ -83,7 +56,6 @@ test("accepts an injected platform and Node executable path", async () => {
     },
     undefined,
     env,
-    "linux",
     "/tools/node",
   );
   expect(calls[0][0]).toBe("/tools/node");

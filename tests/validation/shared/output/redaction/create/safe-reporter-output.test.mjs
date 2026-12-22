@@ -3,10 +3,10 @@ import createSafeReporterOutput from "../../../../../../src/validation/shared/ou
 import repositoryRelativePath from "../../../../../../src/validation/shared/output/redaction/create/safe-reporter-output.mjs";
 test("keeps test paths inside the repository relative", () => {
   expect(repositoryRelativePath("tests/a.test.mjs")).toBe("tests/a.test.mjs");
-  expect(repositoryRelativePath("C:/repo/tests/a.test.mjs", "C:/repo")).toBe("tests/a.test.mjs");
-  expect(repositoryRelativePath("C:/elsewhere/a.test.mjs", "C:/repo")).toBe("[outside repository]");
-  expect(repositoryRelativePath(null, "C:/repo")).toBe("unknown");
-  expect(repositoryRelativePath("", "C:/repo")).toBe("unknown");
+  expect(repositoryRelativePath("/repo/tests/a.test.mjs", "/repo")).toBe("tests/a.test.mjs");
+  expect(repositoryRelativePath("/elsewhere/a.test.mjs", "/repo")).toBe("[outside repository]");
+  expect(repositoryRelativePath(null, "/repo")).toBe("unknown");
+  expect(repositoryRelativePath("", "/repo")).toBe("unknown");
 });
 test("redacts environment secrets from reporter messages", () => {
   const output = [];

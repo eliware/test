@@ -14,7 +14,6 @@ export default async function captureSmokeTargetState(
   packageName,
   binNames = [],
   fs = defaultFs,
-  platform = process.platform,
   storage,
 ) {
   const entries = await captureSmokeEntries(
@@ -22,7 +21,6 @@ export default async function captureSmokeTargetState(
     packageName,
     binNames,
     fs,
-    platform,
     storage,
     (targetRoot, name) => assertSmokePackageParents(targetRoot, name, fs.lstat),
   );

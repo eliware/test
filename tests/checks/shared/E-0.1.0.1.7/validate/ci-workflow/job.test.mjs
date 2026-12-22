@@ -34,7 +34,7 @@ test("reports invalid job keys, runners, and failure overrides", () => {
   const result = validateCiWorkflowJob({
     jobs: {
       other: {
-        "runs-on": "windows-latest",
+        "runs-on": "macos-latest",
         if: "always()",
         steps: [],
         env: {},
@@ -44,7 +44,7 @@ test("reports invalid job keys, runners, and failure overrides", () => {
   expect(result.errors).toEqual(
     expect.arrayContaining([
       "ci.yaml must use `test` for the only validation job key.",
-      "ci.yaml test expected runner ubuntu-latest; received windows-latest.",
+      "ci.yaml test expected runner ubuntu-latest; received macos-latest.",
       "ci.yaml validation job must run unconditionally without continue-on-error.",
       "ci.yaml validation job has unsupported keys: if, env.",
     ]),

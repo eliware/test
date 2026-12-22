@@ -3,7 +3,7 @@ import isDirectTestCommand from "../../../../../../src/checks/general/E-0.1.0.1.
 const runners = ["jest", "vitest"];
 test("recognizes direct runner commands", () => {
   expect(isDirectTestCommand("jest --runInBand", runners)).toBe(true);
-  expect(isDirectTestCommand("vitest.cmd run", runners)).toBe(true);
+  expect(isDirectTestCommand("vitest run", runners)).toBe(true);
   expect(isDirectTestCommand("node_modules/.bin/jest --runInBand", runners)).toBe(true);
   expect(isDirectTestCommand("./node_modules/.bin/vitest/vitest.mjs run", runners)).toBe(true);
   expect(isDirectTestCommand("node node_modules/.bin/vitest/vitest.mjs run", runners)).toBe(true);

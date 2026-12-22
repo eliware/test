@@ -9,18 +9,17 @@ const identifyLockHost = (await import("../../../src/cli/validation-lock/identif
 test("identifies a Linux process namespace when available", async () => {
   readFile.mockResolvedValue("boot");
   readlink.mockResolvedValue("pid:[123]");
-  expect(await identifyLockHost("linux")).toContain(":boot:pid:[123]");
-  expect(await identifyLockHost("win32")).toBeNull();
+  expect(await identifyLockHost()).toContain(":boot:pid:[123]");
 });
 
 test("does not trust a host without a process namespace", async () => {
   readFile.mockRejectedValueOnce(new Error("unavailable"));
-  await expect(identifyLockHost("linux")).resolves.toBeNull();
+  await expect(identifyLockHost()).resolves.toBeNull();
 });
 
 test("uses the current platform by default and rejects empty host information", async () => {
   readFile.mockResolvedValue("");
   readlink.mockResolvedValue("");
   await expect(identifyLockHost()).resolves.toBeNull();
-  await expect(identifyLockHost("linux")).resolves.toBeNull();
+  await expect(identifyLockHost()).resolves.toBeNull();
 });

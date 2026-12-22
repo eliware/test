@@ -3,7 +3,7 @@ import captureSmokeEntries from "../../../../../src/validation/stages/smoke/capt
 
 test("requires snapshot storage inside the smoke workspace", async () => {
   await expect(
-    captureSmokeEntries("C:/consumer", "@eliware/test", [], {}, process.platform),
+    captureSmokeEntries("C:/consumer", "@eliware/test", [], {}, undefined),
   ).rejects.toThrow("Smoke state storage must be inside the smoke workspace.");
 });
 
@@ -22,7 +22,6 @@ test("cleans failed path captures and returns the original error", async () => {
       "@eliware/test",
       [],
       fs,
-      process.platform,
       "C:/smoke/snapshot",
       async () => {},
     ),

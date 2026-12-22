@@ -141,14 +141,12 @@ test("prepares, runs, and finishes the package consumer workflow", async () => {
     packageJson.name,
     ["eliware-test"],
     undefined,
-    process.platform,
     join("temp-root", "snapshot"),
   );
   expect(mkdir).toHaveBeenCalledWith(join("temp-root", "snapshot"));
   expect(mkdir).toHaveBeenCalledWith(join("temp-root", "pack"));
   expect(resolvePackExecutable).toHaveBeenCalledWith(
     targetContext.childEnv,
-    process.platform,
     process.execPath,
     "source-root",
   );

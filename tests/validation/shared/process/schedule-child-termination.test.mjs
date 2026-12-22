@@ -2,8 +2,7 @@ import { expect, jest, test } from "@jest/globals";
 import scheduleChildTermination from "../../../../src/validation/shared/process/schedule-child-termination.mjs";
 function options(signals) {
   return {
-    terminateChild: (_child, _platform, _killProcess, _killTree, _environment, signal) =>
-      signals.push(signal),
+    terminateChild: (_child, _killProcess, signal) => signals.push(signal),
     platform: "linux",
     killProcess: jest.fn(),
     killTree: jest.fn(),

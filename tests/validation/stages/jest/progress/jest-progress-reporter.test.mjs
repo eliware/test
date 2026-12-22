@@ -106,7 +106,7 @@ test("formats failed assertions with fallback titles and messages", () => {
 
 test("uses Jest's configured root for absolute suite paths", () => {
   const reporter = new JestProgressReporter({ rootDir: process.cwd() });
-  reporter.onTestStart({ path: `${process.cwd()}\\tests\\absolute.test.mjs` });
+  reporter.onTestStart({ path: `${process.cwd()}/tests/absolute.test.mjs` });
 
   expect(events(writes)[0].path).toBe("tests/absolute.test.mjs");
 });

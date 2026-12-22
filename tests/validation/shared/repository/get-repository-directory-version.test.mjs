@@ -21,7 +21,6 @@ test.each([
     "linux",
     false,
   ],
-  ["Windows metadata", metadata(1n), "win32", false],
   ["precise nanoseconds", metadata(1n), "linux", true],
   [
     "missing birth time",

@@ -1,15 +1,8 @@
 import { terminateChild } from "./child.mjs";
-export default function terminateChildAfterSetupFailure(child, options, environment) {
+export default function terminateChildAfterSetupFailure(child, options) {
   try {
     const terminate = options.terminateChild ?? terminateChild;
-    const terminated = terminate(
-      child,
-      options.terminationPlatform ?? process.platform,
-      options.killProcess ?? process.kill,
-      options.killTree,
-      environment,
-      "SIGTERM",
-    );
+    const terminated = terminate(child, options.killProcess ?? process.kill, "SIGTERM");
     if (terminated === false) child.kill?.("SIGTERM");
   } catch {
     try {

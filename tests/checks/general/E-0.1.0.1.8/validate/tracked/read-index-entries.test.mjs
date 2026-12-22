@@ -15,7 +15,6 @@ test("reads and parses cached Git index entries with binary output", async () =>
     "git",
     ["-C", "repo", "ls-files", "--cached", "--stage", "-z"],
     {
-      windowsHide: true,
       encoding: "buffer",
     },
   );

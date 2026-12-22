@@ -27,7 +27,7 @@ Eliware Test validates repositories with deterministic checks selected by `packa
 
 ## Requirements
 
-Use Node.js 26 or newer and npm 12 or newer.
+Use Enterprise Linux with Node.js 26 or newer and npm 12 or newer.
 
 ## Setup
 

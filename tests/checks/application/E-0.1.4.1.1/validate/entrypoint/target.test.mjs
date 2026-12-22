@@ -7,7 +7,7 @@ test("does not inspect the file system when the path validator rejects a target"
   ).resolves.toContain("canonical path");
   expect(inspectFilesystem).not.toHaveBeenCalled();
 });
-test.each(["bin/tool.mjs", "./bin/tool.mjs", "bin\\tool.mjs"])(
+test.each(["bin/tool.mjs", "./bin/tool.mjs"])(
   "normalizes the canonical target %s before file system inspection",
   async (target) => {
     const inspectFilesystem = jest.fn().mockResolvedValue(null);

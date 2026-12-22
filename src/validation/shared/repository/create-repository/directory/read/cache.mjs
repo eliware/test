@@ -4,12 +4,7 @@ import inventoryPath from "../../../repository-inventory/paths.mjs";
 import getRepositoryDirectoryVersion from "../../../get-repository-directory-version.mjs";
 import hasDirectoryVersionChanged from "./version/has-directory-version-changed.mjs";
 import isReusableDirectoryVersion from "./version.mjs";
-export default function createRepositoryDirectoryReadCache(
-  root,
-  readDirectory,
-  stat = statPath,
-  platform = process.platform,
-) {
+export default function createRepositoryDirectoryReadCache(root, readDirectory, stat = statPath) {
   const reads = new Map();
   let revision = 0;
   function readDirectoryCached(directoryPath, forceRefresh = false) {
@@ -32,7 +27,6 @@ export default function createRepositoryDirectoryReadCache(
             await stat(key, {
               bigint: true,
             }),
-            platform,
           );
           if (
             attempt === 0 &&
@@ -51,7 +45,6 @@ export default function createRepositoryDirectoryReadCache(
             await stat(key, {
               bigint: true,
             }),
-            platform,
           );
           if (hasDirectoryVersionChanged(currentVersion, afterReadVersion)) {
             if (attempt === 0) continue;

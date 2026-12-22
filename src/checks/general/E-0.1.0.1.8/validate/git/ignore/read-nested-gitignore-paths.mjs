@@ -5,7 +5,6 @@ export default async function readNestedGitignorePaths(root, runGit) {
       "git",
       ["-C", root, "ls-files", "--cached", "-z", "--", ":(glob)**/.gitignore"],
       {
-        windowsHide: true,
         encoding: "buffer",
       },
     );
@@ -22,7 +21,6 @@ export default async function readNestedGitignorePaths(root, runGit) {
         ":(glob)**/.gitignore",
       ],
       {
-        windowsHide: true,
         encoding: "buffer",
       },
     );
@@ -40,7 +38,6 @@ export default async function readNestedGitignorePaths(root, runGit) {
         ":(glob)**/.gitignore",
       ],
       {
-        windowsHide: true,
         encoding: "buffer",
       },
     );

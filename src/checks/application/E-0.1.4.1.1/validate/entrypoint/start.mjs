@@ -22,6 +22,6 @@ function removeOptionalQuotes(token) {
   return token.slice(1, -1);
 }
 function canonicalToken(value) {
-  const path = value.replaceAll("\\", "/").replace(/^\.\//u, "");
+  const path = value.replace(/^\.\//u, "");
   return path.split("/").some((segment) => segment === ".." || segment === ".") ? value : path;
 }

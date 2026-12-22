@@ -4,12 +4,8 @@ import resolveRepositoryRoot from "./resolve-root.mjs";
 import createRepositoryDiscovery from "./inventory/discovery.mjs";
 import createRepositoryInventoryCapabilities from "./inventory/capabilities.mjs";
 import createRepositoryContentCache from "./inventory/content.mjs";
-export default function createRepositoryInventory(
-  root,
-  options = {},
-  currentPlatform = process.platform,
-) {
-  root = resolveRepositoryRoot(root, currentPlatform);
+export default function createRepositoryInventory(root, options = {}) {
+  root = resolveRepositoryRoot(root);
   const {
     focusedScope = null,
     findEntries = findRepositoryEntries,

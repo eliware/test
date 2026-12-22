@@ -43,7 +43,7 @@ export default async function runNpmConsumerSmoke({
     workspace,
     restoreState,
     executeTransaction: async () => {
-      const [command, prefix] = resolveCommand(childEnv, process.platform, process.execPath, root);
+      const [command, prefix] = resolveCommand(childEnv, process.execPath, root);
       return runSmokePackageTransaction({
         root,
         packageJson,

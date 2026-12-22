@@ -9,7 +9,6 @@ test("uses the default terminator with the injected process killer", () => {
   terminateChildAfterSetupFailure(
     child,
     {
-      terminationPlatform: "linux",
       killProcess,
     },
     {},
@@ -21,13 +20,7 @@ test("uses the default terminator when none is injected", () => {
   const child = {
     kill: jest.fn(),
   };
-  terminateChildAfterSetupFailure(
-    child,
-    {
-      terminationPlatform: "win32",
-    },
-    {},
-  );
+  terminateChildAfterSetupFailure(child, {}, {});
   expect(child.kill).toHaveBeenCalledWith("SIGTERM");
 });
 test("falls back to child kill when the configured terminator fails", () => {

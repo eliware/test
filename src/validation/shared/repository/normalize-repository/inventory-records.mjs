@@ -1,33 +1,11 @@
-import { relative, resolve, sep, win32 } from "node:path";
+import { posix } from "node:path";
 export default function normalizeRepositoryInventoryRecords(root, records) {
-  const windowsRoot = /^(?:[A-Za-z]:[\\/]|\\\\[?.]\\|\\\\|\/\/)/u.test(root);
-  const pathApi = windowsRoot
-    ? win32
-    : {
-        relative,
-        resolve,
-        sep,
-      };
-  const repositoryRoot = pathApi.resolve(windowsRoot ? normalizeWindowsDevicePath(root) : root);
+  const repositoryRoot = posix.resolve(root);
   return records.flatMap((record) => {
     if (!record || typeof record.path !== "string") return [];
-    const recordPath = windowsRoot ? normalizeWindowsDevicePath(record.path) : record.path;
-    if (windowsRoot && recordPath.startsWith("/")) return [];
-    if (windowsRoot && /^[A-Za-z]:(?![\\/])/u.test(recordPath)) return [];
-    if (!windowsRoot && /^(?:[A-Za-z]:[\\/]|\\\\)/u.test(recordPath)) return [];
-    const path = pathApi
-      .relative(repositoryRoot, pathApi.resolve(repositoryRoot, recordPath))
-      .split(pathApi.sep)
-      .join("/");
+    if (/^(?:[A-Za-z]:[\\/]|\\\\)/u.test(record.path)) return [];
+    const path = posix.relative(repositoryRoot, posix.resolve(repositoryRoot, record.path));
     if (path === ".." || path.startsWith("../") || path.includes(":")) return [];
-    return [
-      {
-        ...record,
-        path,
-      },
-    ];
+    return [{ ...record, path }];
   });
-}
-function normalizeWindowsDevicePath(path) {
-  return path.replace(/^\\\\[?.]\\UNC\\/iu, "\\\\").replace(/^\\\\[?.]\\(?=[A-Za-z]:[\\/])/u, "");
 }

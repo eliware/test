@@ -1,10 +1,10 @@
-export default function getRepositoryDirectoryVersion(metadata, platform) {
+export default function getRepositoryDirectoryVersion(metadata) {
   const nanosecondTimestamps =
     typeof metadata.mtimeNs === "bigint" &&
     typeof metadata.ctimeNs === "bigint" &&
     typeof metadata.birthtimeNs === "bigint";
   return {
-    cacheable: platform !== "win32" && nanosecondTimestamps,
+    cacheable: nanosecondTimestamps,
     key: [
       metadata.dev,
       metadata.ino,

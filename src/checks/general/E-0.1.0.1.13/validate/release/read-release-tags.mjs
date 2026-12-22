@@ -3,7 +3,6 @@ export default async function readReleaseTags(root, runGit) {
   try {
     const history = await runGit("git", ["-C", root, "rev-parse", "--is-shallow-repository"], {
       encoding: "utf8",
-      windowsHide: true,
     });
     if (String(history.stdout).trim() === "true")
       return {
@@ -11,7 +10,6 @@ export default async function readReleaseTags(root, runGit) {
       };
     const { stdout } = await runGit("git", ["-C", root, "tag", "--list"], {
       encoding: "utf8",
-      windowsHide: true,
     });
     return { tags: parseReleaseTags(stdout) };
   } catch {

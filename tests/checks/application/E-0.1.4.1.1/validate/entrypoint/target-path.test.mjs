@@ -14,7 +14,7 @@ test.each([
 ])("rejects invalid target %s", (target, message) => {
   expect(validateEntrypointTargetPath(target).error).toContain(message);
 });
-test.each(["bin/tool.mjs", "./bin/tool.mjs", "bin\\tool.mjs"])(
+test.each(["bin/tool.mjs", "./bin/tool.mjs"])(
   "returns a normalized target path for %s",
   (target) => {
     expect(validateEntrypointTargetPath(target)).toEqual({

@@ -8,22 +8,12 @@ test("resolves a relative npm_execpath from the package root", () => {
       {
         npm_execpath: "npm-cli.js",
       },
-      "linux",
       process.execPath,
       root,
     ),
   ).toEqual([process.execPath, [join(root, "npm-cli.js")]]);
 });
 test("uses the platform fallback when npm_execpath cannot be resolved", () => {
-  expect(() =>
-    resolvePackExecutable(
-      {
-        PATH: "",
-      },
-      "win32",
-      "node.exe",
-    ),
-  ).toThrow("Cannot resolve the npm CLI on Windows");
-  expect(resolvePackExecutable({}, "linux", "node")).toEqual(["npm", []]);
+  expect(resolvePackExecutable({}, "node")).toEqual(["npm", []]);
   expect(resolvePackExecutable()).toHaveLength(2);
 });

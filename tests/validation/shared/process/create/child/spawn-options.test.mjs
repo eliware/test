@@ -16,14 +16,6 @@ test("builds isolated child process options from the requested environment", () 
     env,
     stdio: ["ignore", "pipe", "pipe"],
     shell: false,
-    detached: process.platform !== "win32",
+    detached: true,
   });
-  expect(
-    createChildSpawnOptions(
-      {
-        terminationPlatform: "win32",
-      },
-      env,
-    ).detached,
-  ).toBe(false);
 });

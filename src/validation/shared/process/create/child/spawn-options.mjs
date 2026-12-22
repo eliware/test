@@ -4,6 +4,6 @@ export default function createChildSpawnOptions(options, environment) {
     env: environment,
     stdio: ["ignore", "pipe", "pipe"],
     shell: false,
-    detached: (options.terminationPlatform ?? process.platform) !== "win32",
+    detached: true,
   };
 }

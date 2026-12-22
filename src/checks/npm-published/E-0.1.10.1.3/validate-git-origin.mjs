@@ -4,7 +4,6 @@ export default async function validateGitOrigin(root, repositoryUrl, runGit) {
   if (!expected) return ["package.json.repository.url must identify a GitHub repository."];
   try {
     const { stdout } = await runGit("git", ["-C", root, "remote", "get-url", "origin"], {
-      windowsHide: true,
       encoding: "utf8",
     });
     if (normalizeRepositoryUrl(stdout) !== expected)

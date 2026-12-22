@@ -22,10 +22,9 @@ test("coordinates a snapshot of all requested target paths", async () => {
     "@eliware/test",
     ["eliware-test"],
     missingFs(),
-    process.platform,
     "C:/smoke/snapshot",
   );
-  expect(state.entries).toHaveLength(8);
+  expect(state.entries).toHaveLength(6);
   expect(state.entries.every(({ type }) => type === "missing")).toBe(true);
   expect(state.storage).toBe("C:/smoke/snapshot");
   expect(state.targetRoot).toBe("C:/consumer");
@@ -36,7 +35,6 @@ test("uses default file system dependencies when a local storage path is supplie
     captureSmokeTargetState(
       "C:/no-such-consumer",
       "@eliware/test",
-      undefined,
       undefined,
       undefined,
       "C:/smoke/snapshot",
@@ -60,14 +58,7 @@ test("cleans failed snapshots and returns the original filesystem error", async 
     rm: jest.fn(async () => {}),
   };
   await expect(
-    captureSmokeTargetState(
-      "C:/consumer",
-      "@eliware/test",
-      [],
-      fs,
-      process.platform,
-      "C:/smoke/snapshot",
-    ),
+    captureSmokeTargetState("C:/consumer", "@eliware/test", [], fs, "C:/smoke/snapshot"),
   ).rejects.toThrow("read denied");
   expect(fs.rm).toHaveBeenCalledWith("C:/smoke/snapshot", {
     recursive: true,
@@ -92,14 +83,7 @@ test("rechecks package parents before each snapshot path", async () => {
     },
   };
   await expect(
-    captureSmokeTargetState(
-      "C:/consumer",
-      "@eliware/test",
-      [],
-      fs,
-      process.platform,
-      "C:/smoke/snapshot",
-    ),
+    captureSmokeTargetState("C:/consumer", "@eliware/test", [], fs, "C:/smoke/snapshot"),
   ).rejects.toThrow("Cannot safely use a smoke package path through a link");
 });
 test("reports snapshot location when failed snapshot cleanup also fails", async () => {
@@ -119,14 +103,7 @@ test("reports snapshot location when failed snapshot cleanup also fails", async 
   };
   let failure;
   try {
-    await captureSmokeTargetState(
-      "C:/consumer",
-      "@eliware/test",
-      [],
-      failed,
-      process.platform,
-      "C:/smoke/snapshot",
-    );
+    await captureSmokeTargetState("C:/consumer", "@eliware/test", [], failed, "C:/smoke/snapshot");
   } catch (error) {
     failure = error;
   }

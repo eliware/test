@@ -14,7 +14,6 @@ export default async function runNpmAudit({
   }
   const resolved = resolveCommand({
     env,
-    platform: process.platform,
     execPath: process.execPath,
     root,
   });

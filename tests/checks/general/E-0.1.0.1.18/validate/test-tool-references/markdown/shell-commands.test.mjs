@@ -3,7 +3,7 @@ import extractMarkdownShellCommands from "../../../../../../../src/checks/genera
 test("collects fenced shell commands and ignores other code fences", () => {
   expect(
     extractMarkdownShellCommands(
-      "```javascript\nrun('jest')\n```\n\n~~~bash\nnpm test\n~~~\n```pwsh\nnode test.mjs\n```",
+      "```javascript\nrun('jest')\n```\n\n~~~zsh\nnpm test\n~~~\n```bash\nnode test.mjs\n```",
     ),
   ).toBe("npm test\nnode test.mjs");
 });
