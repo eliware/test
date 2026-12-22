@@ -215,8 +215,12 @@ The check compares profile order separately through the canonical profile rules.
 
 The check reads the current user's `~/.test/.env` file.
 The optional `MYSQL_SSL` value contains a JSON object with TLS options.
-Missing settings, connection failures, query failures, and missing records skip SQL checks.
+Missing settings, connection failures, and query failures skip SQL checks.
+The check reports an error when the repository record is missing.
+
 Invalid results and mismatched metadata fail validation.
+The check uses the same rules in GitHub Actions and local environments.
+
 Consumer repositories require no database settings.
 
 The CLI checks local README links and fragments without network access.

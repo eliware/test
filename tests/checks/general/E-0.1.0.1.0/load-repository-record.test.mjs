@@ -1,5 +1,4 @@
-import { beforeAll as setupEnvironment, afterAll as restoreEnvironment } from "@jest/globals";
-import { expect, jest, test } from "@jest/globals";
+import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
 import loadRepositoryRecord from "../../../../src/checks/general/E-0.1.0.1.0/load-repository-record.mjs";
 
 const pkg = { name: "@eliware/example" };
@@ -14,15 +13,6 @@ const record = {
 const unavailable = { available: false, record: null, error: null };
 const missing = { available: true, record: null, error: null };
 
-test("skips SQL in GitHub Actions", async () => {
-  const env = jest.replaceProperty(process, "env", { ...process.env, GITHUB_ACTIONS: "true" });
-  try {
-    await expect(loadRepositoryRecord("repo", pkg)).resolves.toEqual(unavailable);
-  } finally {
-    env.restore();
-  }
-});
-
 function setup(rows) {
   const connection = {
     query: jest.fn().mockResolvedValue([]),
@@ -35,6 +25,13 @@ function setup(rows) {
   };
   return { connection, options };
 }
+
+let environment;
+beforeEach(() => {
+  environment = jest.replaceProperty(process, "env", { ...process.env });
+  delete process.env.GITHUB_ACTIONS;
+});
+afterEach(() => environment.restore());
 
 test.each([record, JSON.stringify(record)])("reads a successful record", async (value) => {
   const { connection, options } = setup([{ record: value }]);
@@ -72,6 +69,7 @@ test("skips missing settings and connection failures", async () => {
   const { options } = setup([]);
   options.readConfig.mockResolvedValueOnce(null);
   await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual(unavailable);
+  expect(options.connect).not.toHaveBeenCalled();
   options.connect.mockRejectedValueOnce(new Error("private connection details"));
   await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual(unavailable);
   options.readConfig.mockRejectedValueOnce(new Error("private configuration"));
@@ -104,12 +102,25 @@ test.each([null, {}, [{ record: "not JSON" }], [{ record: {} }], [{}, {}]])(
   },
 );
 
-let originalActions;
-setupEnvironment(() => {
-  originalActions = process.env.GITHUB_ACTIONS;
-  process.env.GITHUB_ACTIONS = "false";
-});
-restoreEnvironment(() => {
-  if (originalActions === undefined) delete process.env.GITHUB_ACTIONS;
-  else process.env.GITHUB_ACTIONS = originalActions;
+test.each([undefined, "true"])("uses SQL availability with GITHUB_ACTIONS=%s", async (actions) => {
+  if (actions !== undefined) process.env.GITHUB_ACTIONS = actions;
+  const { connection, options } = setup([{ record }]);
+  await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual({
+    available: true,
+    record,
+    error: null,
+  });
+  options.readConfig.mockResolvedValueOnce(null);
+  await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual(unavailable);
+  expect(options.connect).toHaveBeenCalledTimes(1);
+  options.connect.mockRejectedValueOnce(new Error("private authentication details"));
+  await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual(unavailable);
+  connection.execute.mockResolvedValueOnce([[], []]);
+  await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toEqual(missing);
+  connection.execute.mockResolvedValueOnce([[{ record: {} }], []]);
+  await expect(loadRepositoryRecord("repo", pkg, options)).resolves.toMatchObject({
+    available: true,
+    record: null,
+    error: expect.stringContaining("invalid JSON"),
+  });
 });

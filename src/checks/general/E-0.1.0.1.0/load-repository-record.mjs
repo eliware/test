@@ -6,7 +6,6 @@ export default async function loadRepositoryRecord(
   packageJson,
   { readConfig = readDatabaseConfig, connect = createConnection } = {},
 ) {
-  if (process.env.GITHUB_ACTIONS === "true") return { available: false, record: null, error: null };
   const match = /^@eliware\/([^/]+)$/u.exec(packageJson?.name ?? "");
   if (!match) return { available: true, record: null, error: null };
   const unavailable = { available: false, record: null, error: null };

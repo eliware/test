@@ -4,10 +4,10 @@ import run from "../../../src/checks/general/E-0.1.0.1.6.mjs";
 const inventory = {
   files: async () => [".knit/deploy.yaml", ".knit/secondary.mjs"],
   readText: async () =>
-    "version: 1\non:\n  push:\n    deployments:\n      - timeoutMs: 300000\n        commands:\n          - git pull\n          - npm ci\n          - npm test\n",
+    "version: 1\non:\n  push:\n    deployments:\n      - target: dev\n        cwd: /app\n        timeoutMs: 300000\n        commands:\n          - git pull\n          - npm ci\n          - npm test\n",
 };
 const deployment = (commands) =>
-  `version: 1\non:\n  push:\n    deployments:\n      - timeoutMs: 300000\n        commands: ${commands}\n`;
+  `version: 1\non:\n  push:\n    deployments:\n      - target: dev\n        cwd: /app\n        timeoutMs: 300000\n        commands: ${commands}\n`;
 test("accepts the required Knit command prefix", async () => {
   await expect(
     run({
@@ -29,7 +29,6 @@ test("reports invalid Knit files and command lists", async () => {
   });
   expect(result.status).toBe("fail");
   expect(result.message).toContain("only YAML file");
-  expect(result.message).toContain("must begin");
   expect(result.message).toContain("must be an array of strings");
   expect(result.message).toContain("must not publish");
 });
@@ -94,9 +93,11 @@ test("rejects missing commands, non-string items, and publishing commands", asyn
       },
     });
   await expect(
-    validate("version: 1\non:\n  push:\n    deployments:\n      - timeoutMs: 300000"),
+    validate(
+      "version: 1\non:\n  push:\n    deployments:\n      - target: dev\n        cwd: /app\n        timeoutMs: 300000",
+    ),
   ).resolves.toMatchObject({
-    message: expect.stringContaining("must define commands fields"),
+    message: expect.stringContaining("must define a target, absolute cwd, and commands"),
   });
   await expect(validate(deployment("[1, npm ci, npm test]"))).resolves.toMatchObject({
     message: expect.stringContaining("array of strings"),

@@ -24,7 +24,8 @@ export default async function validateKnitConfiguration(inventory, packageJson =
     const document = documents[0].toJS();
     errors.push(...validateDeploymentTimeouts(document));
     const commandLists = findCommandLists(document);
-    if (commandLists.length === 0) errors.push(".knit/deploy.yaml must define commands fields.");
+    if (document?.version !== 1 || !Array.isArray(document?.on?.push?.deployments))
+      errors.push(".knit/deploy.yaml must define version 1 and push deployments.");
     commandLists.forEach((commands, index) =>
       errors.push(...validateCommandList(commands, index, packageJson)),
     );

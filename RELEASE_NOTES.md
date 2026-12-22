@@ -2,6 +2,12 @@
 
 ## 25.0.0 — 2026-12-22
 
+### Fixed
+
+- Allow empty Knit deployment lists and target-specific commands and timeouts.
+
+- Check repo-map in GitHub Actions when database settings and access are available.
+
 ### Changed
 
 - Update minimatch to 11.0.21 and oxlint to 1.99.0.

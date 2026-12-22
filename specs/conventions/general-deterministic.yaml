@@ -235,17 +235,16 @@ directives:
     dos:
       - "Keep exactly one YAML file in .knit/: .knit/deploy.yaml."
       - If a push or tag deployment list is set, use an array.
-      - Set timeoutMs to 300000 for each deployment in a push or tag deployments array.
+      - Allow empty deployment lists when no target requires commands.
+      - Set timeoutMs to an integer from 1 to 300000 when a deployment specifies a timeout.
       - Keep the deployment path repository-specific.
-      - "Start each commands array with this exact sequence: `git pull`,
-        `npm ci`, `npm test`."
-      - Run each command after this prefix with `npm run <name>` for a declared package
-        script.
+      - Give each deployment a target, an absolute cwd, and a nonempty commands array.
+      - Allow git pull, npm ci, npm test, and declared npm run commands in any order.
       - Allow declared package scripts to call installed tools.
     donts:
-      - Do not change, omit, or reorder commands in the required prefix.
+      - Do not require a command prefix.
       - Do not include npm publication or explicit GHCR image-publication commands.
-      - Do not run a command after the prefix unless it uses `npm run <name>`.
+      - Do not run undeclared package scripts.
     examples:
       - /eliware/application-template/.knit/deploy.yaml
       - /eliware/cli-template/.knit/deploy.yaml

@@ -101,8 +101,12 @@ Set `MYSQL_SSL` to a JSON object with the required TLS options.
 
 The check finds the SQL record by the full repository name derived from `package.json.name`.
 It checks that the record ID, description, keyword set, profile set, and exemptions match package metadata.
-The check skips SQL validation when settings, connections, queries, or records are unavailable.
+The check skips SQL validation when settings, connections, or queries are unavailable.
+The check reports an error when the repository record is missing.
+
 It reports a validation error for invalid results or mismatched metadata.
+The check uses the same rules in GitHub Actions and local environments.
+
 Consumer repositories require no database settings.
 
 Omit `paths` or use an empty array to skip the rule and its child checks.
