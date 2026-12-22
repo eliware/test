@@ -2,23 +2,27 @@
 
 ## 25.0.0 — 2026-12-22
 
-### Fixed
+### Breaking changes
 
-- Remove Windows compatibility code and tests. Support Enterprise Linux only.
-
-- Configure empty Knit version-tag deployments for future notification support.
-
-- Wait a maximum of three minutes for validation locks in all environments.
-- Refresh locks every 5 seconds and remove stale locks after verified local owner termination.
-
-- Allow empty Knit deployment lists and target-specific commands and timeouts.
-
-- Check repo-map in GitHub Actions when database settings and access are available.
+- Support Enterprise Linux only. Windows command shims and path separators no longer work.
 
 ### Changed
 
+- Update package and convention versions to 25.0.
 - Update minimatch to 11.0.21 and oxlint to 1.99.0.
-- Align the minimatch override with the direct dependency.
+- Allow empty Knit deployment lists and target-specific commands and timeouts.
+- Configure empty push and version-tag lists for future Knit notifications.
+
+### Fixed
+
+- Check repo-map in GitHub Actions when database settings and access are available.
+- Wait a maximum of three minutes for validation locks in every environment.
+- Refresh locks every 5 seconds and remove stale locks after verified local owner termination.
+
+### Migration
+
+- Use Linux paths with forward slashes for entrypoints and commands.
+- Update Knit before using empty deployment lists for live notifications.
 
 ## 24.0.0 — 2026-12-20
 

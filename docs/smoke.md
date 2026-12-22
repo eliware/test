@@ -8,6 +8,7 @@ Run the command from the Eliware Test checkout or an installed package directory
 Smoke operates on the target repository that you select.
 If you want isolation, use a temporary consumer worktree.
 Install the consumer dependencies and create its lockfile before smoke.
+The consumer must declare `@eliware/test` and an npm test script.
 Do not select the source checkout or one of its child directories.
 
 ## Run smoke

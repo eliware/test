@@ -14,5 +14,5 @@ Use these guides to set up Eliware Test and validate a repository.
 
 ## Requirements
 
-Use Node.js 26 or newer and npm 12 or newer.
+Use Enterprise Linux with Node.js 26 or newer and npm 12 or newer.
 Read each profile's convention files for its exact requirements.

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Use Node.js 26 or newer and npm 12 or newer.
+Use Enterprise Linux with Node.js 26 or newer and npm 12 or newer.
 The CLI checks the active npm version before validation.
 It skips this check for `--help` and `--version`.
 
@@ -117,6 +117,21 @@ An exemption for the YAML line-count rule skips only that rule.
 The CLI continues YAML parsing and other checks.
 
 Use this order for `package.json.eliware` keys: `id`, `apply`, then optional `exempt`.
+
+## Configure Knit
+
+Keep `.knit/deploy.yaml` as the only YAML file in `.knit/`.
+Use version 1 and define the push deployment list.
+Test accepts an empty list when no target needs commands.
+
+For each target, set an absolute `cwd` and a nonempty `commands` list.
+Use `git pull`, `npm ci`, `npm test`, or `npm run <name>` for a declared script.
+Set `timeoutMs` to an integer from 1 to 300000 when the target needs a timeout.
+Do not include publication commands.
+
+Version tags can use a `v*` entry under `on.tags`.
+Knit must support empty lists before it can send notifications for those events.
+Test validates the file without running Knit or sending notifications.
 
 ## Run commands
 

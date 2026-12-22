@@ -137,11 +137,15 @@ The CLI does not use system temp or user folders for coverage files unless the c
 The CLI acquires `eliware-test.lock` in the resolved directory before it reads logs or removes reports.
 The lock records a unique ID, host, process ID and heartbeat.
 The owner refreshes the heartbeat every 5 seconds.
+
+Each waiting run has its own deadline. The lock does not guarantee acquisition order.
 All runs check the lock every 5 seconds and wait a maximum of three minutes.
-After 15 seconds without a heartbeat, the CLI checks the local owner process.
+After three unchanged checks and 15 seconds without a heartbeat, the CLI checks the local owner process.
 
 The CLI can remove a stale lock only when it can verify termination in the same Linux process namespace.
+The guard protects the final check and removal from concurrent lock changes.
 A remote host, an unknown owner or an unconfirmed child stop requires manual recovery.
+
 The CLI uses a directory guard to serialize lock changes.
 If storage fails or a guard remains after a crash, stop all runs before removing the lock and guard.
 Verify that no child process uses the directory before recovery.
@@ -189,6 +193,13 @@ Read the profile rules for the full `specs/` layout.
 Release-note validation requires a full Git history and all repository tags.
 It checks that each prior release entry has a matching `v<version>` tag.
 Set `fetch-depth: 0` on `actions/checkout` in GitHub Actions.
+
+## Knit configuration
+
+The General profile checks `.knit/deploy.yaml`.
+Test accepts empty deployment lists and validates commands and timeouts for each configured target.
+Test does not run deployments or send Discord notifications.
+Read [Usage](usage.md#configure-knit) for the supported fields.
 
 ## Database profile
 
