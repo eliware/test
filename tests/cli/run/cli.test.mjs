@@ -38,7 +38,7 @@ test("refuses to run when another validation process holds the repository lock",
   await expect(runCli([], write, "/repo")).resolves.toBe(1);
   expect(write).toHaveBeenCalledWith(
     expect.stringMatching(
-      /^Cannot run eliware-test because the lock file exists: .*eliware-test\.lock\. If no validation run is active, remove the stale lock file and retry\.$/,
+      /^Timed out waiting for the validation lock: .*eliware-test\.lock\. If no validation run is active, remove the stale lock file and retry\.$/,
     ),
   );
   expect(readDiagnosticOptions).not.toHaveBeenCalled();

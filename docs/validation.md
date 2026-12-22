@@ -135,10 +135,10 @@ The CLI does not use system temp or user folders for coverage files unless the c
 ## Shared validation locks
 
 The CLI acquires `eliware-test.lock` in the resolved directory before it reads logs or removes reports.
-The lock records a unique ID, host, process ID, run identity and heartbeat.
-The owner refreshes the heartbeat every 15 seconds.
-GitHub Actions runs wait a maximum of two minutes for a lock.
-Local runs fail immediately when the lock has an owner.
+The lock records a unique ID, host, process ID and heartbeat.
+The owner refreshes the heartbeat every 5 seconds.
+All runs check the lock every 5 seconds and wait a maximum of three minutes.
+After 15 seconds without a heartbeat, the CLI checks the local owner process.
 
 The CLI can remove a stale lock only when it can verify termination in the same Linux process namespace.
 A remote host, an unknown owner or an unconfirmed child stop requires manual recovery.

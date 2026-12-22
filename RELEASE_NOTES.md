@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- Wait a maximum of three minutes for validation locks in all environments.
+- Refresh locks every 5 seconds and remove stale locks after verified local owner termination.
+
 - Allow empty Knit deployment lists and target-specific commands and timeouts.
 
 - Check repo-map in GitHub Actions when database settings and access are available.

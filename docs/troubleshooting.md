@@ -22,8 +22,8 @@ Use `--help` or `--version` when you want information.
 
 The lock prevents overlapping runs in the same coverage directory.
 Wait until the active run exits.
-GitHub Actions runs wait a maximum of two minutes for the lock.
-Local runs fail immediately when an active run owns the lock.
+Local and GitHub Actions runs wait a maximum of three minutes for the lock.
+The CLI checks the lock every 5 seconds.
 
 If a lock remains after a crash, check the lock owner and all child processes.
 Do not remove a lock based on its age alone.

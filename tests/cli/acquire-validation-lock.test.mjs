@@ -38,7 +38,7 @@ beforeEach(() => {
   jest.useFakeTimers();
   files.clear();
   jest.clearAllMocks();
-  delay.mockReset().mockResolvedValue(undefined);
+  delay.mockReset().mockImplementation(async (ms) => jest.setSystemTime(Date.now() + ms));
   terminated.mockReturnValue(false);
 });
 
@@ -47,7 +47,7 @@ test("records ownership, refreshes the heartbeat and releases only its own lock"
   const owner = JSON.parse(files.get(path));
   expect(owner).toMatchObject({ pid: process.pid, hostIdentity: "local" });
   expect(owner.lockId).toEqual(expect.any(String));
-  await jest.advanceTimersByTimeAsync(15000);
+  await jest.advanceTimersByTimeAsync(5000);
   expect(writeFile).toHaveBeenCalled();
   await finish();
   expect(files.has(path)).toBe(false);
@@ -64,7 +64,9 @@ test("does not reclaim a remote or live owner", async () => {
 test("reclaims only a verified terminated owner and preserves replacements", async () => {
   terminated.mockReturnValue(true);
   files.set(path, JSON.stringify({ pid: 123, heartbeatAt: "2000-01-01T00:00:00Z" }));
-  const finish = await lock(directory);
+  delay.mockImplementation(async (ms) => jest.setSystemTime(Date.now() + ms));
+  const finish = await lock(directory, { waitMs: 20000 });
+  expect(delay).toHaveBeenCalledTimes(3);
   expect(unlink).toHaveBeenCalledWith(path);
   files.set(path, JSON.stringify({ lockId: "replacement" }));
   await finish();
@@ -85,7 +87,7 @@ test("reports heartbeat failures and leaves a replacement untouched", async () =
   const onFailure = jest.fn();
   const finish = await lock(directory, { onFailure });
   files.set(path, JSON.stringify({ lockId: "replacement" }));
-  await jest.advanceTimersByTimeAsync(15000);
+  await jest.advanceTimersByTimeAsync(5000);
   expect(onFailure).toHaveBeenCalled();
   await finish.retain();
   expect(JSON.parse(files.get(path)).lockId).toBe("replacement");
@@ -98,7 +100,7 @@ test("waits for a shared owner to release the lock", async () => {
     files.delete(path);
   });
   const finish = await lock(directory, { waitMs: 1000 });
-  expect(delay).toHaveBeenCalledWith(250);
+  expect(delay).toHaveBeenCalledWith(1000);
   expect(finish).toEqual(expect.any(Function));
   await finish();
 });
@@ -125,26 +127,45 @@ test("propagates invalid lock records without removing them", async () => {
   expect(files.get(path)).toBe("invalid");
 });
 
-test("uses the bounded CI wait by default", async () => {
-  const previous = process.env.GITHUB_ACTIONS;
-  try {
-    process.env.GITHUB_ACTIONS = "true";
-    const finish = await lock(directory);
-    await finish();
-  } finally {
-    if (previous === undefined) delete process.env.GITHUB_ACTIONS;
-    else process.env.GITHUB_ACTIONS = previous;
-  }
+test("waits three minutes for an active owner without deleting its lock", async () => {
+  const owner = { lockId: "active", pid: 123, heartbeatAt: new Date().toISOString() };
+  files.set(path, JSON.stringify(owner));
+  delay.mockImplementation(async (ms) => {
+    expect(ms).toBe(5000);
+    jest.setSystemTime(Date.now() + ms);
+    owner.heartbeatAt = new Date().toISOString();
+    files.set(path, JSON.stringify(owner));
+  });
+  await expect(lock(directory)).resolves.toBeNull();
+  expect(delay).toHaveBeenCalledTimes(36);
+  expect(unlink).not.toHaveBeenCalled();
 });
 
-test("records local runs without a GitHub identity", async () => {
-  const environment = process.env;
-  try {
-    process.env = {};
-    const finish = await lock(directory);
-    expect(JSON.parse(files.get(path)).run).toBeNull();
-    await finish();
-  } finally {
-    process.env = environment;
-  }
+test("preserves refreshed and replacement locks during stale checks", async () => {
+  terminated.mockReturnValue(true);
+  const old = { lockId: "old", pid: 123, heartbeatAt: "2000-01-01T00:00:00Z" };
+  files.set(path, JSON.stringify(old));
+  let checks = 0;
+  delay.mockImplementation(async (ms) => {
+    jest.setSystemTime(Date.now() + ms);
+    checks++;
+    if (checks === 2)
+      files.set(path, JSON.stringify({ ...old, heartbeatAt: new Date().toISOString() }));
+    if (checks === 3) files.set(path, JSON.stringify({ ...old, lockId: "replacement" }));
+  });
+  await expect(lock(directory, { waitMs: 25000 })).resolves.toBeNull();
+  expect(unlink).not.toHaveBeenCalled();
+  expect(JSON.parse(files.get(path)).lockId).toBe("replacement");
+});
+
+test("acquires promptly when the owner releases during a wait", async () => {
+  files.set(path, JSON.stringify({ lockId: "active", heartbeatAt: new Date().toISOString() }));
+  delay.mockImplementationOnce(async (ms) => {
+    expect(ms).toBe(5000);
+    jest.setSystemTime(Date.now() + ms);
+    files.delete(path);
+  });
+  const finish = await lock(directory);
+  expect(delay).toHaveBeenCalledTimes(1);
+  await finish();
 });

@@ -317,9 +317,10 @@ directives:
           - Delete prior reports before Jest runs. Preserve the cache, lock and timing log.
           - Write coverage reports, logs and Jest arguments to the resolved directory.
           - Get the directory lock before cleanup or log access.
-          - Record the lock ID, host, process, run identity and heartbeat.
-          - Refresh the heartbeat every 15 seconds.
-          - Bound waits in CI. Verify local owner termination before removing a stale lock.
+          - Record the lock ID, host, process and heartbeat.
+          - Refresh the heartbeat every 5 seconds.
+          - Wait a maximum of 180 seconds in all environments. Check the lock every 5 seconds.
+          - After 15 seconds without a heartbeat, verify local owner termination under the guard.
           - Serialize lock changes and verify ownership before release.
           - Keep the lock when child termination cannot be confirmed.
           - Write Jest console output while Jest runs.

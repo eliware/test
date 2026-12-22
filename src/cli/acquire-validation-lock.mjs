@@ -9,8 +9,9 @@ import createLockReleaser from "./validation-lock/release.mjs";
 import identifyLockHost from "./validation-lock/identify-host.mjs";
 import isOwnerTerminated from "./validation-lock/is-owner-terminated.mjs";
 
-const heartbeatMs = 15000;
-const staleMs = 45000;
+const heartbeatMs = 5000;
+const staleMs = heartbeatMs * 3;
+const waitMs = 180000;
 
 export default async function acquireSharedValidationLock(directory, options = {}) {
   const path = join(directory, "eliware-test.lock");
@@ -21,17 +22,14 @@ export default async function acquireSharedValidationLock(directory, options = {
     host: hostname(),
     hostIdentity,
     pid: process.pid,
-    run:
-      [process.env.GITHUB_RUN_ID, process.env.GITHUB_RUN_ATTEMPT, process.env.GITHUB_JOB]
-        .filter(Boolean)
-        .join("/") || null,
     startedAt: now,
     heartbeatAt: now,
   };
-  const deadline =
-    Date.now() + (options.waitMs ?? (process.env.GITHUB_ACTIONS === "true" ? 120000 : 0));
+  const deadline = Date.now() + (options.waitMs ?? waitMs);
   let acquired = false;
   let identity;
+  let observation;
+  let unchangedChecks = 0;
   do {
     acquired = await withGuard(directory, async () => {
       let existing;
@@ -41,19 +39,26 @@ export default async function acquireSharedValidationLock(directory, options = {
         if (error.code !== "ENOENT") throw error;
       }
       if (existing) {
+        const snapshot = JSON.stringify([existing.lockId, existing.heartbeatAt]);
+        unchangedChecks = observation === snapshot ? unchangedChecks + 1 : 0;
+        observation = snapshot;
         const age = Date.now() - Date.parse(existing.heartbeatAt);
         if (
           existing.recoveryRequired ||
+          unchangedChecks < 3 ||
           !(age >= staleMs && isOwnerTerminated(existing, hostIdentity))
         )
           return false;
         await unlink(path);
       }
+      observation = undefined;
+      unchangedChecks = 0;
+      owner.startedAt = owner.heartbeatAt = new Date().toISOString();
       identity = await acquireLockFile(path, owner);
       return Boolean(identity);
     });
     if (acquired || Date.now() >= deadline || options.signal?.aborted) break;
-    await delay(Math.min(250, Math.max(1, deadline - Date.now())));
+    await delay(Math.min(heartbeatMs, Math.max(1, deadline - Date.now())));
   } while (Date.now() < deadline);
   if (!acquired) return null;
   let pending = Promise.resolve();

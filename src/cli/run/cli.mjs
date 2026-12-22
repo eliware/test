@@ -47,7 +47,7 @@ export default async function runCli(
     });
     if (!releaseLock) {
       write(
-        `Cannot run eliware-test because the lock file exists: ${lockPath}. ` +
+        `Timed out waiting for the validation lock: ${lockPath}. ` +
           "If no validation run is active, remove the stale lock file and retry.",
       );
       return 1;
