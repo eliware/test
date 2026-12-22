@@ -1,6 +1,6 @@
 {
   "name": "@eliware/test",
-  "version": "24.0.0",
+  "version": "25.0.0",
   "type": "module",
   "description": "Runs profile-based checks for Eliware repositories that cover lint, formatting, dependency audits, package validation, and smoke tests.",
   "keywords": [
@@ -50,9 +50,9 @@
     "ajv-formats": "^3.0.1",
     "istanbul-lib-instrument": "^6.0.3",
     "jest": "^30.5.2",
-    "minimatch": "^11.0.19",
+    "minimatch": "^11.0.21",
     "mysql2": "^3.27.0",
-    "oxlint": "^1.98.0",
+    "oxlint": "^1.99.0",
     "prettier": "^3.10.3",
     "semver": "^7.8.6",
     "yaml": "^2.9.1"
@@ -118,6 +118,6 @@
   },
   "overrides": {
     "glob": "14.0.9",
-    "minimatch": "^11.0.19"
+    "minimatch": "^11.0.21"
   }
 }

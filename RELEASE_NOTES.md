@@ -1,5 +1,12 @@
 # Release Notes
 
+## 25.0.0 — 2026-12-22
+
+### Changed
+
+- Update minimatch to 11.0.21 and oxlint to 1.99.0.
+- Align the minimatch override with the direct dependency.
+
 ## 24.0.0 — 2026-12-20
 
 ### Added
