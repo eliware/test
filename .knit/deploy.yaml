@@ -2,3 +2,6 @@ version: 1
 on:
   push:
     deployments: []
+  tags:
+    v*:
+      deployments: []

@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Configure empty Knit version-tag deployments for future notification support.
+
 - Wait a maximum of three minutes for validation locks in all environments.
 - Refresh locks every 5 seconds and remove stale locks after verified local owner termination.
 
