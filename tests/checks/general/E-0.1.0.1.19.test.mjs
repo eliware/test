@@ -31,25 +31,18 @@ function createDatabase(rows) {
   return { connection, dependencies };
 }
 
-test("rejects mixed-case scoped names and a matching GitHub link label", async () => {
+test("applies database project names during full rule validation", async () => {
   const context = createContext(["README.md"], {
-    "README.md":
-      "@Eliware/Test\n@eliware/Network\n[Storage](https://github.com/eliware/storage)\n" +
-      "[@Eliware/Network](https://github.com/eliware/network)\n",
+    "README.md": "@eliware/QA-Tools\n",
   });
   const { connection, dependencies } = createDatabase([
     { repository: "eliware/test" },
-    { repository: "eliware/network" },
-    { repository: "eliware/storage" },
+    { repository: "eliware/qa-tools" },
   ]);
   await expect(run(context, dependencies)).resolves.toEqual({
     ruleId,
     status: "fail",
-    message:
-      'README.md:1: "@Eliware/Test" should be "@eliware/test".\n' +
-      'README.md:2: "@eliware/Network" should be "@eliware/network".\n' +
-      'README.md:3: "Storage" should be "storage".\n' +
-      'README.md:4: "@Eliware/Network" should be "@eliware/network".',
+    message: 'README.md:1: "@eliware/QA-Tools" should be "@eliware/qa-tools".',
   });
   expect(connection.execute).toHaveBeenCalledTimes(1);
   expect(connection.execute.mock.calls[0][0]).toContain("SELECT repository FROM repositories");

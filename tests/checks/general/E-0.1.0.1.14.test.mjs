@@ -1,27 +1,35 @@
-import { expect, test } from "@jest/globals";
-import { ruleId } from "../../../src/checks/general/E-0.1.0.1.14.mjs";
-import run from "../../../src/checks/general/E-0.1.0.1.14.mjs";
+import { beforeEach, expect, jest, test } from "@jest/globals";
 
-test("reports package lock errors under its own rule", async () => {
-  await expect(run({ root: "missing", packageJson: {} })).resolves.toMatchObject({
+const validatePackageLock = jest.fn();
+jest.unstable_mockModule(
+  "../../../src/checks/general/E-0.1.0.1.1/validate/package/lock.mjs",
+  () => ({
+    default: validatePackageLock,
+  }),
+);
+const { ruleId, default: run } = await import("../../../src/checks/general/E-0.1.0.1.14.mjs");
+beforeEach(() => validatePackageLock.mockReset());
+
+test("reports lockfile validation errors under its own rule", async () => {
+  validatePackageLock.mockResolvedValue(["package-lock.json must exist and contain valid JSON."]);
+  await expect(run({ root: "missing", packageJson: {} })).resolves.toEqual({
     ruleId,
     status: "fail",
+    message: "package-lock.json must exist and contain valid JSON.",
   });
 });
 
-test("accepts matching lock metadata", async () => {
-  const packageJson = { name: "@eliware/example", version: "1.0.0" };
-  const lockfile = {
-    name: packageJson.name,
-    version: packageJson.version,
-    lockfileVersion: 3,
-    packages: { "": { name: packageJson.name, version: packageJson.version } },
-  };
-  await expect(
-    run({ root: "/repo", packageJson }, { read: async () => JSON.stringify(lockfile) }),
-  ).resolves.toEqual({ ruleId, status: "pass", message: "" });
+test("passes when lockfile validation succeeds", async () => {
+  validatePackageLock.mockResolvedValue([]);
+  await expect(run({ root: "/repo", packageJson: { name: "@eliware/example" } })).resolves.toEqual({
+    ruleId,
+    status: "pass",
+    message: "",
+  });
 });
 
 test("uses the default context and dependency reader", async () => {
+  validatePackageLock.mockResolvedValue(["invalid lock"]);
   await expect(run()).resolves.toMatchObject({ ruleId, status: "fail" });
+  expect(validatePackageLock).toHaveBeenCalledWith(process.cwd(), undefined, {});
 });

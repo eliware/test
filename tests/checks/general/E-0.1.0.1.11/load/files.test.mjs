@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import findYamlExampleFiles from "../../../../../src/checks/general/E-0.1.0.1.11/load/example-files.mjs";
+import findYamlExampleFiles from "../../../../../src/checks/general/E-0.1.0.1.11/load/files.mjs";
 
 test("finds nested YAML examples and skips other file types", async () => {
   const list = jest.fn(async (directory) =>

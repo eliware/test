@@ -64,3 +64,16 @@ test("reports invalid transitive package entries", async () => {
     validatePackageLock("/repo", pkg, { read: async () => JSON.stringify(lockfile) }),
   ).resolves.toContain("package-lock.json entry node_modules/broken must be an object.");
 });
+test("reports unreadable JSON before metadata checks", async () => {
+  await expect(
+    validatePackageLock("/repo", pkg, { read: async () => "not JSON" }),
+  ).resolves.toEqual(["package-lock.json must exist and contain valid JSON."]);
+});
+
+test("reports package metadata mismatches", async () => {
+  await expect(
+    validatePackageLock("/repo", pkg, {
+      read: async () => JSON.stringify({ ...validLock, version: "2.0.0" }),
+    }),
+  ).resolves.toEqual(["package-lock.json name and version must match package.json."]);
+});

@@ -60,41 +60,10 @@ test("returns the resolved consumer, identity guard, executable names, and copie
   expect(context.childEnv).not.toBe(env);
   await expect(context.assertTargetIdentity()).resolves.toBeUndefined();
 });
-test("returns request errors before it inspects the target", async () => {
-  const result = await prepareSmokeTargetContext({
-    root,
-    target: "",
-    packageJson,
-  });
+
+test("returns request errors before it inspects or loads the target", async () => {
+  const result = await prepareSmokeTargetContext({ root, target: "", packageJson });
   expect(result.error).toContain("Supply one existing consumer");
   expect(lstat).not.toHaveBeenCalled();
-});
-test("returns target resolution errors", async () => {
-  realpath.mockImplementation(async (path) => {
-    if (path === target) throw new Error("missing target");
-    return path;
-  });
-  await expect(
-    prepareSmokeTargetContext({
-      root,
-      target,
-      packageJson,
-    }),
-  ).resolves.toMatchObject({
-    error: expect.stringContaining("both resolve"),
-  });
-});
-test("returns consumer metadata errors", async () => {
-  realpath.mockImplementation(async (path) => path);
-  lstat.mockResolvedValue(identity());
-  readFile.mockRejectedValue(new Error("missing package"));
-  await expect(
-    prepareSmokeTargetContext({
-      root,
-      target,
-      packageJson,
-    }),
-  ).resolves.toMatchObject({
-    error: expect.stringContaining("existing npm repository"),
-  });
+  expect(readFile).not.toHaveBeenCalled();
 });

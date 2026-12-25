@@ -1,8 +1,8 @@
 import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { parseAllDocuments } from "yaml";
-import findYamlExampleFiles from "./example-files.mjs";
-import collectExactExamples from "./collect-exact-examples.mjs";
+import findYamlExampleFiles from "./files.mjs";
+import loadYamlDocuments from "./documents.mjs";
+import collectYamlExamples from "./collect.mjs";
 const conventionsPath = fileURLToPath(new URL("../../../../../specs/conventions", import.meta.url));
 export default async function loadExactExamples(options, defaults) {
   const settings = options ?? {};
@@ -16,17 +16,6 @@ export default async function loadExactExamples(options, defaults) {
   const read = settings.read ?? fallback.read;
   const files = await findYamlExampleFiles(directory, list);
   const exact = new Set();
-  for (const path of files) {
-    let documents;
-    try {
-      documents = parseAllDocuments(await read(path, "utf8"));
-    } catch {
-      continue;
-    }
-    for (const document of documents) {
-      if (document.errors.length) continue;
-      collectExactExamples(document.contents, exact);
-    }
-  }
+  for (const path of files) collectYamlExamples(await loadYamlDocuments(path, read), exact);
   return exact;
 }
