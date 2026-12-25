@@ -61,6 +61,9 @@ export default function runChild(command, args, options = {}) {
         markSettled: () => {
           settled = true;
         },
+        onChildClosed: () => {
+          if (cancellation) cancellation.unconfirmed = false;
+        },
         settleError,
         setTermination: (handler) => {
           termination = handler;

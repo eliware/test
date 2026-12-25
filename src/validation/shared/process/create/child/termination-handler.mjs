@@ -9,9 +9,11 @@ export default function createChildTerminationHandler({
   resolve,
   isSettled,
   markSettled,
+  onChildClosed = () => {},
 }) {
   let timedOut = false;
   let terminationConfirmed = false;
+  let unconfirmedResult;
   let cancelTermination;
   const settleUnconfirmed = createUnconfirmedTerminationSettlement({
     isSettled,
@@ -19,6 +21,9 @@ export default function createChildTerminationHandler({
     timeout,
     output,
     resolve,
+    onSettled: (result) => {
+      unconfirmedResult = result;
+    },
   });
   return {
     onTimeout(notify = true) {
@@ -52,6 +57,11 @@ export default function createChildTerminationHandler({
     },
     terminationConfirmed() {
       return terminationConfirmed;
+    },
+    confirmClose() {
+      terminationConfirmed = true;
+      if (unconfirmedResult) unconfirmedResult.terminationConfirmed = true;
+      onChildClosed();
     },
   };
 }

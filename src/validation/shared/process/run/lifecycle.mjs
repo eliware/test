@@ -15,6 +15,7 @@ export default function registerChildLifecycle(
     markSettled,
     settleError,
     setTermination,
+    onChildClosed,
   },
 ) {
   timeoutController.start();
@@ -27,6 +28,7 @@ export default function registerChildLifecycle(
     resolve,
     isSettled,
     markSettled,
+    onChildClosed,
   });
   setTermination(termination);
   const progress = createChildProgress(

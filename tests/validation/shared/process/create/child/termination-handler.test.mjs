@@ -1,5 +1,8 @@
 import { expect, jest, test } from "@jest/globals";
 import createChildTerminationHandler from "../../../../../../src/validation/shared/process/create/child/termination-handler.mjs";
+import runChild from "../../../../../../src/validation/shared/process/run/child.mjs";
+import cancellationStorage from "../../../../../../src/validation/shared/process/run/cancellation.mjs";
+import { EventEmitter } from "node:events";
 function createHandler(
   options = {},
   settledState = {
@@ -131,7 +134,39 @@ test("reports a confirmed termination without sending a timeout notification", (
     const { handler } = createHandler({ terminateChild: () => true });
     handler.onTimeout(false);
     expect(handler.terminationConfirmed()).toBe(true);
+    handler.confirmClose();
     handler.cancel();
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
+test("confirms a child that closes just after the confirmation deadline", async () => {
+  jest.useFakeTimers();
+  try {
+    const controller = new AbortController();
+    const state = { signal: controller.signal, unconfirmed: false };
+    const child = Object.assign(new EventEmitter(), {
+      stdout: new EventEmitter(),
+      stderr: new EventEmitter(),
+    });
+    const result = cancellationStorage.run(state, () =>
+      runChild("fixture", [], {
+        spawnProcess: () => child,
+        terminateChild: () => false,
+        terminationGraceMs: 0,
+        forceKillConfirmationMs: 0,
+      }),
+    );
+    controller.abort();
+    await jest.advanceTimersByTimeAsync(1);
+    expect(state.unconfirmed).toBe(true);
+    child.emit("close", null, "SIGKILL");
+    await expect(result).resolves.toMatchObject({
+      terminationConfirmed: true,
+      signal: "SIGKILL",
+    });
+    expect(state.unconfirmed).toBe(false);
   } finally {
     jest.useRealTimers();
   }

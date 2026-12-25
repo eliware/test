@@ -49,10 +49,13 @@ test("flushes and resolves output when the child closes normally", () => {
   });
 });
 test("ignores close events after the child has settled", () => {
+  const termination = { confirmClose: jest.fn() };
   const { handleClose, dependencies } = createHandler({
     isSettled: () => true,
+    termination,
   });
   handleClose(1, null);
+  expect(termination.confirmClose).toHaveBeenCalledTimes(1);
   expect(dependencies.flushOutput).not.toHaveBeenCalled();
   expect(dependencies.resolve).not.toHaveBeenCalled();
 });

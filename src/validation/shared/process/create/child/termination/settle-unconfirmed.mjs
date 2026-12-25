@@ -4,19 +4,22 @@ export default function createUnconfirmedTerminationSettlement({
   timeout,
   output,
   resolve,
+  onSettled = () => {},
 }) {
   return () => {
     if (isSettled()) return;
     markSettled();
     timeout.stop();
     output.flush();
-    resolve({
+    const result = {
       code: null,
       signal: "SIGKILL",
       ...output.result(),
       timedOut: true,
       terminationRequested: true,
       terminationConfirmed: false,
-    });
+    };
+    onSettled(result);
+    resolve(result);
   };
 }

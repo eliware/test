@@ -9,6 +9,7 @@ export default function createChildCloseHandler({
   resolve,
 }) {
   return (code, signal) => {
+    termination.confirmClose?.();
     if (isSettled()) return;
     flushOutput();
     timeout.stop();
