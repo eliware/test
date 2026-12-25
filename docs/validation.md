@@ -156,7 +156,10 @@ A 15-second watchdog also covers startup and pauses between suites.
 Output does not change the limits.
 The CLI requests a graceful stop after a timeout.
 It forces a stop after one second.
-The CLI reports an error if the child command does not close.
+It waits one more second for the child to close.
+
+If the child does not close, the CLI reports an error and retains the lock.
+If a close event arrives later, the CLI records the termination as confirmed.
 
 ## Read the summary
 
@@ -179,6 +182,15 @@ It does not fetch external links or fragments.
 It ignores links in code spans and fenced code blocks.
 Read the general convention files for the supported link forms.
 
+## Project names in Markdown
+
+The general profile checks `eliware` and known project names in Markdown prose.
+Write `eliware` in lowercase.
+When you name a project, use `@eliware/<repository>` with its lowercase repository name.
+The check preserves code, URLs, link destinations, technical paths, and email addresses.
+It reports each issue with its file and line number.
+When database lookup is unavailable, it checks the current package name and `eliware`.
+
 ## Repository specifications
 
 The CLI parses all YAML files in `specs/`.
@@ -198,6 +210,8 @@ Set `fetch-depth: 0` on `actions/checkout` in GitHub Actions.
 
 The General profile checks `.knit/deploy.yaml`.
 Test accepts empty deployment lists and validates commands and timeouts for each configured target.
+Test rejects the exact target `dev` in push and tag deployment lists.
+It accepts `dev` as part of a longer target name or deployment path.
 Test does not run deployments or send Discord notifications.
 Read [Usage](usage.md#configure-knit) for the supported fields.
 

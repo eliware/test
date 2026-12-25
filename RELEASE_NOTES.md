@@ -4,13 +4,21 @@
 
 ### Changed
 
-- Update convention specifications and package metadata to version 26.0.
+- Update package metadata and deterministic convention specifications to version 26.0.
+- Enforce lowercase `eliware` and lowercase scoped project names in Markdown prose.
+- Reject the exact `dev` target in push and tag deployments in `.knit/deploy.yaml`.
+- Continue package and convention checks after initial package-stage failures, then skip Jest.
 - Update minimatch to 11.0.23.
-- Enforce lowercase eliware and explicit project names in Markdown validation.
-- Align project references in documentation and release notes with the shared naming rule.
-- Preserve technical identifiers and formatted project references in Markdown checks.
-- Reject the retired `dev` target in push and tag deployment lists.
-- Align platform, skill path, image smoke, configuration, and private record guidance.
+
+### Fixed
+
+- Stop a shared lock wait promptly when validation is cancelled.
+- Confirm child termination when a close event arrives after the confirmation deadline.
+
+### Migration
+
+- Write project references in Markdown as `@eliware/<repository>` with lowercase names.
+- Replace `dev` as a deployment target. Keep `dev` in other target names or paths when needed.
 
 ## 25.0.0 — 2026-12-22
 
