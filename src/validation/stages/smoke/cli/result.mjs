@@ -1,4 +1,8 @@
-export default function writeSmokeCliResult(result, write) {
+export default function writeSmokeCliResult(result, write = console.log) {
+  if (typeof result?.message === "string" && Number.isInteger(result.exitCode)) {
+    write(result.message);
+    return result.exitCode;
+  }
   if (result instanceof Error) {
     write(`Tarball consumer smoke failed: ${result.message}`);
     return 17;

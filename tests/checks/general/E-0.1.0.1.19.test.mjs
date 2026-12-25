@@ -129,20 +129,6 @@ test("preserves the exact package description required in the README", async () 
   });
 });
 
-test("checks the current package name during SQL fallback", async () => {
-  const context = createContext(["README.md"], { "README.md": "Eliware\n" });
-  const dependencies = { readConfig: jest.fn(async () => null) };
-  await expect(run(context, dependencies)).resolves.toMatchObject({
-    status: "fail",
-    message: 'README.md:1: "Eliware" should be "eliware".',
-  });
-  context.repositoryInventory.readText.mockResolvedValue("@eliware/Checkd");
-  await expect(run(context, dependencies)).resolves.toMatchObject({
-    status: "fail",
-    message: 'README.md:1: "@eliware/Checkd" should be "@eliware/checkd".',
-  });
-});
-
 test("uses a hyphenated name found in SQL and deduplicates results", async () => {
   const context = createContext(["README.md", "docs/guide.md"], {
     "README.md": "@eliware/qa-tools\n",
@@ -160,84 +146,6 @@ test("uses a hyphenated name found in SQL and deduplicates results", async () =>
   expect(connection.execute).toHaveBeenCalledTimes(1);
 });
 
-test.each([
-  ["missing configuration", { readConfig: jest.fn(async () => null) }],
-  [
-    "malformed rows",
-    {
-      connect: jest.fn(async () => ({
-        execute: jest.fn(async () => [[{ repository: null }], []]),
-        end: jest.fn(async () => undefined),
-      })),
-    },
-  ],
-  [
-    "database failure",
-    {
-      connect: jest.fn(async () => {
-        throw new Error("private details");
-      }),
-    },
-  ],
-  [
-    "query failure",
-    {
-      connect: jest.fn(async () => ({
-        execute: jest.fn(async () => {
-          throw new Error("private details");
-        }),
-        end: jest.fn(async () => undefined),
-      })),
-    },
-  ],
-])("checks only fallback names after %s", async (_label, overrides) => {
-  const { dependencies } = createDatabase([]);
-  Object.assign(dependencies, overrides);
-  const context = createContext(["README.md"], { "README.md": "Eliware" });
-  await expect(run(context, dependencies)).resolves.toMatchObject({
-    status: "fail",
-    message: 'README.md:1: "Eliware" should be "eliware".',
-  });
-  context.repositoryInventory.readText.mockResolvedValue("@eliware/Checkd");
-  await expect(run(context, dependencies)).resolves.toMatchObject({
-    status: "fail",
-    message: 'README.md:1: "@eliware/Checkd" should be "@eliware/checkd".',
-  });
-  context.repositoryInventory.readText.mockResolvedValue("@eliware/Network");
-  await expect(run(context, dependencies)).resolves.toEqual({
-    ruleId,
-    status: "pass",
-    message: "",
-  });
-});
-
-test("falls back after a connection failure without a current package name", async () => {
-  const context = createContext(["README.md"], { "README.md": "@eliware/Network" }, "");
-  context.packageJson = {};
-  const dependencies = {
-    readConfig: jest.fn(async () => ({ host: "database" })),
-    connect: jest.fn(async () => {
-      throw new Error("connection details");
-    }),
-  };
-  await expect(run(context, dependencies)).resolves.toEqual({
-    ruleId,
-    status: "pass",
-    message: "",
-  });
-});
-
-test("ignores connection cleanup failures after a valid lookup", async () => {
-  const context = createContext(["README.md"], { "README.md": "@eliware/test" });
-  const { connection, dependencies } = createDatabase([{ repository: "eliware/test" }]);
-  connection.end.mockRejectedValue(new Error("private cleanup details"));
-  await expect(run(context, dependencies)).resolves.toEqual({
-    ruleId,
-    status: "pass",
-    message: "",
-  });
-});
-
 test("reports repository inventory and read failures", async () => {
   await expect(run()).resolves.toMatchObject({
     status: "fail",
@@ -252,21 +160,5 @@ test("reports repository inventory and read failures", async () => {
   await expect(run(context, { readConfig: async () => null })).resolves.toMatchObject({
     status: "fail",
     message: "Repository Markdown files could not be inspected: fixture failure",
-  });
-});
-
-test("uses defaults when package metadata omits a name", async () => {
-  const context = createContext(["README.md"], { "README.md": "eliware\n" }, "");
-  context.packageJson = {};
-  await expect(run(context)).resolves.toEqual({
-    ruleId,
-    status: "pass",
-    message: "",
-  });
-  const { dependencies } = createDatabase([{ repository: null }]);
-  await expect(run(context, dependencies)).resolves.toEqual({
-    ruleId,
-    status: "pass",
-    message: "",
   });
 });

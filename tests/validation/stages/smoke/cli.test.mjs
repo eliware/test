@@ -53,19 +53,6 @@ test("reports usage without reading package metadata for invalid arguments", asy
   expect(readFile).not.toHaveBeenCalled();
   expect(write).toHaveBeenCalledWith("Usage: npm run smoke -- --target <existing-consumer-path>");
 });
-test("uses the default output writer when arguments are invalid", async () => {
-  const write = jest.spyOn(console, "log").mockImplementation(() => {});
-  try {
-    await expect(
-      runSmokeCli({
-        args: [],
-      }),
-    ).resolves.toBe(18);
-    expect(write).toHaveBeenCalledWith("Usage: npm run smoke -- --target <existing-consumer-path>");
-  } finally {
-    write.mockRestore();
-  }
-});
 test("reports smoke failures and package read errors", async () => {
   readFile.mockResolvedValue(
     JSON.stringify({
@@ -90,4 +77,22 @@ test("reports smoke failures and package read errors", async () => {
     }),
   ).resolves.toBe(17);
   expect(write).toHaveBeenCalledWith(expect.stringContaining("Tarball consumer smoke failed"));
+});
+
+test("uses the default root and writer for valid arguments", async () => {
+  readFile.mockResolvedValue(JSON.stringify({ name: "@eliware/test" }));
+  const write = jest.spyOn(console, "log").mockImplementation(() => {});
+  const smoke = jest.fn(async () => "Smoke passed: consumer");
+  try {
+    await expect(runSmokeCli({ args: ["--target", "consumer"], smoke })).resolves.toBe(0);
+    expect(smoke).toHaveBeenCalledWith({
+      root: process.cwd(),
+      packageJson: { name: "@eliware/test" },
+      target: "consumer",
+      write,
+    });
+    expect(write).toHaveBeenCalledWith("Smoke passed: consumer");
+  } finally {
+    write.mockRestore();
+  }
 });

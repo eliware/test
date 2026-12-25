@@ -8,10 +8,8 @@ export default async function runSmokeCli({
   smoke,
 }) {
   const argumentsResult = validateSmokeCliArguments(args);
-  if (argumentsResult.error) {
-    write(argumentsResult.error);
-    return 18;
-  }
+  if (argumentsResult.error)
+    return writeSmokeCliResult({ message: argumentsResult.error, exitCode: 18 }, write);
   try {
     const result = await runSmokeCommand({
       root,
