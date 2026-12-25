@@ -18,12 +18,6 @@ export default async function executeConventionChecks(checks, context, exemption
   const selected = filterConventionChecksForExecution(checks, context, exemptions);
   context.timing?.stage?.("initial package stages");
   const initialStageResults = await executeInitialPackageStages(context);
-  if (initialStageResults.some(({ status }) => status === "fail")) {
-    context.validationSummary ??= {};
-    context.validationSummary.checkCount = countCompletedPackageStages(context);
-    skipJest(context);
-    return initialStageResults;
-  }
   context.validationSummary ??= {};
   context.timing?.stage?.("remaining package stages and convention checks");
   const [remainingStageResults, checkResults] = await Promise.all([

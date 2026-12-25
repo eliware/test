@@ -55,9 +55,9 @@ test("runs the two pre-Jest barriers and Jest with cached stage output", async (
   expect(calls).toEqual([...stages, "E-first", "E-second", "jest"]);
   expect(context.validationSummary.checkCount).toBe(9);
 });
-test("stops after initial stages fail and skips checks and Jest", async () => {
+test("runs remaining stages and checks after initial stages fail, then skips Jest", async () => {
   const calls = [];
-  const context = createStageContext(["lint"], calls, "lint");
+  const context = createStageContext(["lint", "pack", "typecheck", "build"], calls, "lint");
   const checks = [
     makeCheck("E-before", calls),
     {
@@ -66,10 +66,10 @@ test("stops after initial stages fail and skips checks and Jest", async () => {
     },
   ];
   const results = await executeConventionChecks(checks, context, new Set());
-  expect(calls).toEqual(["lint"]);
-  expect(checks[1].run).not.toHaveBeenCalled();
+  expect(calls).toEqual(["lint", "pack", "typecheck", "build", "E-before", "E-after"]);
+  expect(checks[1].run).toHaveBeenCalled();
   expect(context.stageResults.jest.status).toBe("skip");
-  expect(results.map(({ status }) => status)).toEqual(["fail"]);
+  expect(results.map(({ status }) => status)).toEqual(["fail", "pass", "pass"]);
 });
 test("waits for all initial stages before starting remaining checks", async () => {
   const calls = [];

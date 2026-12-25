@@ -112,6 +112,34 @@ test("stops waiting when the run is cancelled", async () => {
   await expect(lock(directory, { waitMs: 1000, signal: controller.signal })).resolves.toBeNull();
 });
 
+test("stops the current wait when the run is cancelled", async () => {
+  files.set(path, JSON.stringify({ pid: 123, heartbeatAt: new Date().toISOString() }));
+  const controller = new AbortController();
+  let markWaitStarted;
+  const waitStarted = new Promise((resolve) => (markWaitStarted = resolve));
+  delay.mockImplementationOnce((_ms, _value, { signal }) => {
+    markWaitStarted();
+    return new Promise((_resolve, reject) => {
+      signal.addEventListener(
+        "abort",
+        () => reject(Object.assign(new Error("aborted"), { name: "AbortError" })),
+        { once: true },
+      );
+    });
+  });
+  const waiting = lock(directory, { waitMs: 1000, signal: controller.signal });
+  await waitStarted;
+  controller.abort();
+  await expect(waiting).resolves.toBeNull();
+  expect(delay).toHaveBeenCalledTimes(1);
+});
+
+test("propagates wait timer failures when the run is not cancelled", async () => {
+  files.set(path, JSON.stringify({ pid: 123, heartbeatAt: new Date().toISOString() }));
+  delay.mockRejectedValueOnce(new Error("timer failed"));
+  await expect(lock(directory, { waitMs: 1000 })).rejects.toThrow("timer failed");
+});
+
 test("handles missing locks and propagates storage errors during release", async () => {
   const finish = await lock(directory);
   files.delete(path);

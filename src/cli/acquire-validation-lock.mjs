@@ -58,7 +58,12 @@ export default async function acquireSharedValidationLock(directory, options = {
       return Boolean(identity);
     });
     if (acquired || Date.now() >= deadline || options.signal?.aborted) break;
-    await delay(Math.min(heartbeatMs, Math.max(1, deadline - Date.now())));
+    try {
+      await waitForRetry(Math.min(heartbeatMs, Math.max(1, deadline - Date.now())), options.signal);
+    } catch (error) {
+      if (options.signal?.aborted) break;
+      throw error;
+    }
   } while (Date.now() < deadline);
   if (!acquired) return null;
   let pending = Promise.resolve();
@@ -103,4 +108,8 @@ export default async function acquireSharedValidationLock(directory, options = {
     });
   };
   return release;
+}
+
+function waitForRetry(ms, signal) {
+  return signal ? delay(ms, undefined, { signal }) : delay(ms);
 }
