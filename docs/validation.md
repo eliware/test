@@ -210,7 +210,7 @@ Set `fetch-depth: 0` on `actions/checkout` in GitHub Actions.
 
 The General profile checks `.knit/deploy.yaml`.
 Test accepts empty deployment lists and validates commands and timeouts for each configured target.
-Test rejects the exact target `dev` in push and tag deployment lists.
+@eliware/test rejects the exact target `dev` in push and tag deployment lists.
 It accepts `dev` as part of a longer target name or deployment path.
 Test does not run deployments or send Discord notifications.
 Read [Usage](usage.md#configure-knit) for the supported fields.
