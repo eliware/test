@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { requiredIgnoreCases } from "../../../../../../../../src/checks/general/E-0.1.0.1.8/validate/ignore-patterns.mjs";
+import requiredIgnoreCases from "../../../../../../../../src/checks/general/E-0.1.0.1.8/validate/ignore-patterns/required-cases.mjs";
 import compareRequiredIgnoreProbes from "../../../../../../../../src/checks/general/E-0.1.0.1.8/validate/git/ignore/probes/compare-required-probes.mjs";
 
 test("reports required paths that do not match their ignore policy", () => {

@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { requiredIgnoreCases } from "../../../../../../src/checks/general/E-0.1.0.1.8/validate/ignore-patterns.mjs";
+import requiredIgnoreCases from "../../../../../../src/checks/general/E-0.1.0.1.8/validate/ignore-patterns/required-cases.mjs";
 const execFile = jest.fn();
 const runMockGit = jest.fn(async (_command, args) => {
   if (args.includes("check-ignore"))

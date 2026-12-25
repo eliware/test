@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { requiredIgnoreCases } from "../../../../../../../src/checks/general/E-0.1.0.1.8/validate/ignore-patterns.mjs";
+import requiredIgnoreCases from "../../../../../../../src/checks/general/E-0.1.0.1.8/validate/ignore-patterns/required-cases.mjs";
 import parseGitIgnoreProbeResults from "../../../../../../../src/checks/general/E-0.1.0.1.8/validate/git/ignore/parse-probe-results.mjs";
 test("accepts valid output for required paths from the repository ignore file", () => {
   const path = requiredIgnoreCases.find(([, shouldIgnore]) => shouldIgnore)[0];

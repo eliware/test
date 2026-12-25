@@ -1,4 +1,5 @@
 import isSensitivePath from "../../../checks/general/E-0.1.0.1.8/validate/tracked/is/sensitive-path.mjs";
+import isPackEnvironmentFile from "./path-policy/environment-file.mjs";
 const prohibitedNames = new Set([
   "tests",
   "test",
@@ -26,16 +27,13 @@ const prohibitedNames = new Set([
 export default function findProhibitedPackFiles(paths = []) {
   return paths.filter((path) => {
     const segments = path.toLowerCase().replaceAll("\\", "/").split("/");
-    const nonEnvironmentSegments = segments.filter((segment) => !isEnvironmentFile(segment));
+    const nonEnvironmentSegments = segments.filter((segment) => !isPackEnvironmentFile(segment));
     return (
       segments.some((segment) => prohibitedNames.has(segment)) ||
       isSensitivePath(nonEnvironmentSegments.join("/")) ||
       segments.some(isPackSecretName)
     );
   });
-}
-function isEnvironmentFile(segment) {
-  return /^\.env(?:$|\.)/u.test(segment) || segment === ".envrc";
 }
 function isPackSecretName(segment) {
   const fileName = segment.replace(/\.[^.]+$/u, "");

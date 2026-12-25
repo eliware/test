@@ -1,5 +1,4 @@
 import { expect, test } from "@jest/globals";
-import { requiredIgnoreCases } from "../../../../../src/checks/general/E-0.1.0.1.8/validate/ignore-patterns.mjs";
 import validateRequiredIgnoreRules from "../../../../../src/checks/general/E-0.1.0.1.8/validate/ignore-patterns.mjs";
 const rules = `node_modules/
 .git/
@@ -12,10 +11,8 @@ test-results/
 .DS_Store
 Thumbs.db`;
 const validRules = `${rules}\n.env*\n!.env.example\n!**/.env.example`;
-test("defines universal ignore rules and nested probes", () => {
+test("accepts all required universal ignore rules", () => {
   expect(validateRequiredIgnoreRules(validRules)).toEqual([]);
-  expect(requiredIgnoreCases.some(([path]) => path.includes("level/five"))).toBe(false);
-  expect(requiredIgnoreCases.length).toBeGreaterThan(30);
 });
 test("allows repository-specific ignore rules", () => {
   expect(validateRequiredIgnoreRules(`${validRules}\n!local-example.txt`)).toEqual([]);

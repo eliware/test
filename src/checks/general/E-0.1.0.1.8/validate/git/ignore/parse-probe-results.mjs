@@ -1,5 +1,5 @@
 import { relative, resolve } from "node:path";
-import { requiredIgnoreCases } from "../../ignore-patterns.mjs";
+import requiredIgnoreCases from "../../ignore-patterns/required-cases.mjs";
 export default function parseGitIgnoreProbeResults(output, root) {
   return new Set(output.split(/\r?\n/u).flatMap((line) => parseIgnoredPath(line, root)));
 }

@@ -1,36 +1,23 @@
 import isUniversalIgnoreRule from "./ignore-patterns/is-universal-ignore-rule.mjs";
+import requiredIgnoreCases from "./ignore-patterns/required-cases.mjs";
 import validateProtectedIgnoreNegations from "./ignore-patterns/validate-protected-negations.mjs";
-const ignoredDirectories = [
-  "node_modules",
-  ".git",
-  "coverage",
-  "dist",
-  "build",
-  "generated",
-  "artifacts",
-  "test-results",
-];
-const nestedRoots = ["nested", "nested/deep", "nested/deep/layer", "nested/deep/layer/four"];
-export const requiredIgnoreCases = [
-  ["package.json", false],
-  [".env", true],
-  [".env.production.local", true],
-  [".env.example", false],
-  ["nested/.env.local", true],
-  ["nested/.env.example", false],
-  ...nestedRoots.flatMap((root) =>
-    ignoredDirectories.map((directory) => [`${root}/${directory}/item.txt`, true]),
+
+const requiredDirectories = [
+  ...new Set(
+    requiredIgnoreCases.flatMap(([path, shouldIgnore]) => {
+      const match = /^nested\/([^/]+)\/item\.txt$/u.exec(path);
+      return shouldIgnore && match ? [match[1]] : [];
+    }),
   ),
-  ["nested/.DS_Store", true],
-  ["nested/Thumbs.db", true],
 ];
+
 export default function validateRequiredIgnoreRules(content) {
   const rules = content
     .split(/\r?\n/u)
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith("#"));
-  const requiredDirectories = ignoredDirectories.filter((name) => name !== ".git");
-  const missing = requiredDirectories.filter(
+  const required = requiredDirectories.filter((name) => name !== ".git");
+  const missing = required.filter(
     (name) => !rules.some((rule) => isUniversalIgnoreRule(rule, name)),
   );
   if (!rules.some((rule) => isUniversalIgnoreRule(rule, ".git"))) missing.push(".git");

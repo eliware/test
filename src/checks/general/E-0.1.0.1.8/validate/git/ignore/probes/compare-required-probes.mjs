@@ -1,4 +1,4 @@
-import { requiredIgnoreCases } from "../../../ignore-patterns.mjs";
+import requiredIgnoreCases from "../../../ignore-patterns/required-cases.mjs";
 
 export default function compareRequiredIgnoreProbes(ignored) {
   return requiredIgnoreCases.flatMap(([path, shouldIgnore]) => {

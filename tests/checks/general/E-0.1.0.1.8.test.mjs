@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { requiredIgnoreCases } from "../../../src/checks/general/E-0.1.0.1.8/validate/ignore-patterns.mjs";
+import requiredIgnoreCases from "../../../src/checks/general/E-0.1.0.1.8/validate/ignore-patterns/required-cases.mjs";
 import { ruleId } from "../../../src/checks/general/E-0.1.0.1.8.mjs";
 import run from "../../../src/checks/general/E-0.1.0.1.8.mjs";
 const ignoreText = `node_modules/\n.git/\ncoverage/\ndist/\nbuild/\ngenerated/\nartifacts/\ntest-results/\n.DS_Store\nThumbs.db\n.env*\n!.env.example\n!**/.env.example`;

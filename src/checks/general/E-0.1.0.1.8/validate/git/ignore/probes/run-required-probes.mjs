@@ -1,4 +1,4 @@
-import { requiredIgnoreCases } from "../../../ignore-patterns.mjs";
+import requiredIgnoreCases from "../../../ignore-patterns/required-cases.mjs";
 import parseGitIgnoreProbeResults from "../parse-probe-results.mjs";
 
 export default async function runRequiredIgnoreProbes(root, runGit) {
