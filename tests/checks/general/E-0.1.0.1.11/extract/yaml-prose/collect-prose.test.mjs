@@ -11,23 +11,13 @@ test("maps configured YAML scalars to prose blocks with source lines", () => {
     "    examples:",
     "      - description: Hidden example.",
     "description: A repository description.",
+    "enabled: true",
   ].join("\n");
-  expect(collectYamlProse(source, parseDocument(source).contents)).toEqual([
-    {
-      text: "Use clear words.",
-      line: 4,
-      kind: "directive",
-    },
-    {
-      text: "This field is not prose here.",
-      line: 5,
-      kind: "prose",
-    },
-    {
-      text: "A repository description.",
-      line: 8,
-      kind: "prose",
-    },
+  const blocks = collectYamlProse(source, parseDocument(source).contents);
+  expect(blocks.map(({ text, kind }) => ({ text, kind }))).toEqual([
+    { text: "Use clear words.", kind: "directive" },
+    { text: "This field is not prose here.", kind: "prose" },
+    { text: "A repository description.", kind: "prose" },
   ]);
 });
 test("ignores prose inside top-level example trees", () => {

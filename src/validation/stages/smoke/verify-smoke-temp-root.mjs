@@ -1,7 +1,7 @@
 import { lstat, realpath, rmdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import isFreshSmokeTempChild from "./validate/fresh-temp-root.mjs";
-import cleanUpInvalidSmokeTempDirectory from "./verify-smoke-temp-root/clean-up-invalid-directory.mjs";
+import cleanUpInvalidSmokeTempDirectory from "./verify-smoke-temp-root/cleanup.mjs";
 export default async function verifySmokeTempRoot(
   root,
   createdPath,

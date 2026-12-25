@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import cleanUpInvalidSmokeTempDirectory from "../../../../../src/validation/stages/smoke/verify-smoke-temp-root/clean-up-invalid-directory.mjs";
+import cleanUpInvalidSmokeTempDirectory from "../../../../../src/validation/stages/smoke/verify-smoke-temp-root/cleanup.mjs";
 
 test("removes an invalid directory and reports the original verification error", async () => {
   const remove = jest.fn();
