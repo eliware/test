@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import validateApplicationLayout from "../../../../../../src/checks/general/E-0.1.0.1.17/validate/application/layout.mjs";
+import validateApplicationLayout from "../../../../../../../src/checks/general/E-0.1.0.1.17/validate/application/layout/application.mjs";
 test("runs layout validators against the repository inventory", async () => {
   await expect(
     validateApplicationLayout({

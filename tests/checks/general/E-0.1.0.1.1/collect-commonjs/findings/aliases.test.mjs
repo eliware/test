@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import collectCommonJsAliases from "../../../../../src/checks/general/E-0.1.0.1.1/collect-commonjs/aliases.mjs";
+import collectCommonJsAliases from "../../../../../../src/checks/general/E-0.1.0.1.1/collect-commonjs/findings/aliases.mjs";
 test("collects chained require, module, and exports aliases in one traversal", () => {
   const tree = {
     type: "Program",

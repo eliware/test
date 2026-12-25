@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
-import { commonJsFindingsAst as ast } from "../../../../../test-fixtures/commonjs-findings-ast.mjs";
-import collectCommonJsFindings from "../../../../../src/checks/general/E-0.1.0.1.1/collect-commonjs/findings.mjs";
+import { commonJsFindingsAst as ast } from "../../../../../../test-fixtures/commonjs-findings-ast.mjs";
+import collectCommonJsFindings from "../../../../../../src/checks/general/E-0.1.0.1.1/collect-commonjs/findings/collect.mjs";
 test("finds CommonJS calls, exports, identifiers, and import.meta.require", () => {
   const findings = [];
   collectCommonJsFindings(ast, findings, "source.mjs");

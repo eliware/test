@@ -1,4 +1,4 @@
-import visitCommonJsAst from "./ast-visitor.mjs";
+import visitCommonJsAst from "../ast-visitor.mjs";
 export default function collectCommonJsAliases(root) {
   const aliases = {
     require: new Set(["require"]),

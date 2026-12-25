@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
 const validate = jest.fn();
 jest.unstable_mockModule(
-  "../../../src/checks/general/E-0.1.0.1.17/validate/code/launcher-layout.mjs",
+  "../../../src/checks/general/E-0.1.0.1.17/validate/code/launcher/layout.mjs",
   () => ({
     default: validate,
   }),

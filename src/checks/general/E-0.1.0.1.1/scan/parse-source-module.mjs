@@ -3,7 +3,7 @@ import {
   moduleParserOptions,
   repositorySourceParserOptions,
 } from "../../../../validation/shared/ast/create-repository-ast/cache.mjs";
-import collectCommonJsFindings from "../collect-commonjs/findings.mjs";
+import collectCommonJsFindings from "../collect-commonjs/findings/collect.mjs";
 export default async function scanCommonJsSourceModule({ root, file, parseAst, readSource }) {
   const findings = [];
   try {

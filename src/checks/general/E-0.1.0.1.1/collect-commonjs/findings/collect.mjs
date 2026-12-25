@@ -1,5 +1,5 @@
 import collectCommonJsAliases from "./aliases.mjs";
-import visitCommonJsAst from "./ast-visitor.mjs";
+import visitCommonJsAst from "../ast-visitor.mjs";
 export default function collectCommonJsFindings(node, findings, file) {
   if (!node || typeof node !== "object") return;
   const {

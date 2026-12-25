@@ -1,6 +1,6 @@
-import hasWorkspaceCode from "./has-code.mjs";
-import isWorkspaceValidationScript from "./is-validation-script.mjs";
-import validateWorkspaceLauncherFile from "./validate-launcher-file.mjs";
+import hasWorkspaceCode from "../has-code.mjs";
+import isWorkspaceValidationScript from "../is-validation-script.mjs";
+import validateWorkspaceLauncherFile from "../validate-launcher-file.mjs";
 
 export default async function validateWorkspaceLayout(context) {
   const inventory = context.repositoryInventory;

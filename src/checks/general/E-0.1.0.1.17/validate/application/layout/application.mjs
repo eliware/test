@@ -1,8 +1,8 @@
-import validateInternalExportBarrels from "../../../../shared/validate-internal-export-barrels.mjs";
-import validateImplementationPlacement from "../implementation-placement.mjs";
-import validateSharedTestLayout from "../../../../shared/layout/validate-test-layout.mjs";
-import validateExecutableTests from "../executable-tests.mjs";
-import validateSingleDefaultMethods from "../../../../shared/single-default-methods.mjs";
+import validateInternalExportBarrels from "../../../../../shared/validate-internal-export-barrels.mjs";
+import validateImplementationPlacement from "../../implementation-placement.mjs";
+import validateSharedTestLayout from "../../../../../shared/layout/validate-test-layout.mjs";
+import validateExecutableTests from "../../executable-tests.mjs";
+import validateSingleDefaultMethods from "../../../../../shared/single-default-methods.mjs";
 export default async function validateApplicationLayout(context = {}) {
   const files = await context.repositoryInventory.files("all");
   const read = context.repositoryInventory.readText;

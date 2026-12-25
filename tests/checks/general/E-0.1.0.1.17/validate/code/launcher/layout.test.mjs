@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
 const validateLayout = (
-  await import("../../../../../../src/checks/general/E-0.1.0.1.17/validate/code/launcher-layout.mjs")
+  await import("../../../../../../../src/checks/general/E-0.1.0.1.17/validate/code/launcher/layout.mjs")
 ).default;
 
 function context(paths, contents = {}) {
