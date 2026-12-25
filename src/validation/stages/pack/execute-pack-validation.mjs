@@ -1,5 +1,6 @@
 import execute from "../../shared/process/execute-child-process.mjs";
 import validatePackManifest from "./validate/pack/manifest.mjs";
+import getPackProcessDiagnostic from "./pack/process-diagnostic.mjs";
 export default async function executePackValidation({
   root,
   packageJson,
@@ -11,10 +12,8 @@ export default async function executePackValidation({
   if (!(executePack || mode === "pack") || (mode !== null && mode !== "pack")) return null;
   try {
     const result = await runPack(root, execute, undefined, toolArgs);
-    if (result.code !== 0) {
-      const detail = [result.stdout, result.stderr].filter(Boolean).join("\n").trim();
-      return detail ? `npm pack failed: ${detail}` : "npm pack failed without diagnostics.";
-    }
+    const processDiagnostic = getPackProcessDiagnostic(result);
+    if (processDiagnostic) return processDiagnostic;
     const manifestError = validatePackManifest(
       result.stdout ?? "",
       packageJson?.files,

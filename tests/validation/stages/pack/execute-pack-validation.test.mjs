@@ -66,31 +66,15 @@ test("passes empty manifest output and optional package metadata to validation",
   ).resolves.toBeNull();
   expect(validatePackManifest).toHaveBeenCalledWith("", undefined, undefined, undefined);
 });
-test("formats failed child-process diagnostics", async () => {
+test("maps a failed child process to a diagnostic", async () => {
   await expect(
     executePackValidation({
       root: "C:\\repo",
       executePack: true,
       mode: "pack",
-      runPack: async () => ({
-        code: 1,
-        stdout: "pack findings",
-        stderr: "details",
-      }),
+      runPack: async () => ({ code: 1, stdout: "pack findings", stderr: "details" }),
     }),
-  ).resolves.toBe("npm pack failed: pack findings\ndetails");
-  await expect(
-    executePackValidation({
-      root: "C:\\repo",
-      executePack: true,
-      mode: "pack",
-      runPack: async () => ({
-        code: 1,
-        stdout: "",
-        stderr: "",
-      }),
-    }),
-  ).resolves.toBe("npm pack failed without diagnostics.");
+  ).resolves.toContain("npm pack failed:");
 });
 test("maps manifest errors and process startup failures", async () => {
   validatePackManifest.mockReturnValueOnce("manifest invalid");

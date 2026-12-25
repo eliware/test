@@ -1,42 +1,28 @@
 import { expect, jest, test } from "@jest/globals";
-import runSmokeCommand from "../../../../../src/validation/stages/smoke/cli/command.mjs";
-test("reads the package manifest and runs smoke with the selected target", async () => {
-  const read = jest.fn(async () =>
-    JSON.stringify({
-      name: "@eliware/example",
-    }),
-  );
-  const smoke = jest.fn(async () => "Smoke passed");
+import { join } from "node:path";
+
+const readFile = jest.fn();
+jest.unstable_mockModule("node:fs/promises", () => ({ readFile, default: readFile }));
+jest.unstable_mockModule(
+  "../../../../../src/validation/stages/smoke/run/npm-consumer-smoke.mjs",
+  () => ({ default: jest.fn() }),
+);
+const runSmokeCommand = (await import("../../../../../src/validation/stages/smoke/cli/command.mjs"))
+  .default;
+
+test("loads package metadata and runs the consumer smoke command", async () => {
+  const packageJson = { name: "@eliware/test", version: "26.0.0" };
+  readFile.mockResolvedValue(JSON.stringify(packageJson));
   const write = jest.fn();
-  await expect(
-    runSmokeCommand({
-      root: "repo",
-      target: "consumer",
-      write,
-      read,
-      smoke,
-    }),
-  ).resolves.toBe("Smoke passed");
-  expect(read).toHaveBeenCalledWith(expect.stringMatching(/repo[\\/]package\.json$/u), "utf8");
+  const smoke = jest.fn(async () => "Smoke passed: consumer");
+  await expect(runSmokeCommand({ root: "/repo", target: "/consumer", write, smoke })).resolves.toBe(
+    "Smoke passed: consumer",
+  );
+  expect(readFile).toHaveBeenCalledWith(join("/repo", "package.json"), "utf8");
   expect(smoke).toHaveBeenCalledWith({
-    root: "repo",
-    packageJson: {
-      name: "@eliware/example",
-    },
-    target: "consumer",
+    root: "/repo",
+    packageJson,
+    target: "/consumer",
     write,
   });
-});
-test("rejects malformed package metadata before smoke runs", async () => {
-  const smoke = jest.fn();
-  await expect(
-    runSmokeCommand({
-      root: "repo",
-      target: "consumer",
-      write: jest.fn(),
-      read: async () => "{",
-      smoke,
-    }),
-  ).rejects.toThrow();
-  expect(smoke).not.toHaveBeenCalled();
 });

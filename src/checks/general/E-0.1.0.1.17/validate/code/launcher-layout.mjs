@@ -1,7 +1,6 @@
-import { join } from "node:path";
 import hasWorkspaceCode from "./has-code.mjs";
 import isWorkspaceValidationScript from "./is-validation-script.mjs";
-import validateWorkspaceLauncher from "./launcher.mjs";
+import validateWorkspaceLauncherFile from "./validate-launcher-file.mjs";
 
 export default async function validateWorkspaceLayout(context) {
   const inventory = context.repositoryInventory;
@@ -25,13 +24,10 @@ export default async function validateWorkspaceLayout(context) {
   }
   const root = context.root ?? process.cwd();
   for (const path of files.filter((file) => file.startsWith("scripts/"))) {
-    try {
-      const text = await inventory.readText(join(root, path));
-      if (!/\.m?js$/u.test(path) || !validateWorkspaceLauncher(text, path, sources))
-        errors.push(`${path} must only launch source modules and pass inputs or results.`);
-    } catch {
-      errors.push(`${path} could not be read as a workspace launcher.`);
-    }
+    const error = await validateWorkspaceLauncherFile(path, root, sources, (file) =>
+      inventory.readText(file),
+    );
+    if (error) errors.push(error);
   }
   return errors;
 }
