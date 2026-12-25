@@ -1,5 +1,5 @@
-import validateApplicationTestTools from "./metadata/test-tools.mjs";
-import validateApplicationTestToolScripts from "./commands/test-tool-scripts.mjs";
+import validateApplicationTestTools from "./metadata/policy.mjs";
+import validateApplicationTestToolScripts from "./commands/policy.mjs";
 
 export default function validateApplicationRunnerMetadata(packageJson) {
   return [

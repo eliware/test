@@ -1,6 +1,7 @@
 import removeMarkdownCode from "../../../general/E-0.1.0.1.4/extract-markdown/remove/markdown-code.mjs";
 import readCanonicalOrder from "../../../../validation/shared/conventions/read-canonical-order.mjs";
 import readReadmeSection from "../../readme/section.mjs";
+import validateReadmeFooterCopy from "./footer-copy.mjs";
 export default function validateReadmeLinks(readme, packageJson = {}) {
   const markdown = removeMarkdownCode(readme);
   const order = readCanonicalOrder("readme-sections.yaml");
@@ -26,11 +27,7 @@ export default function validateReadmeLinks(readme, packageJson = {}) {
   const linksBody = readReadmeSection(markdown, "Links").trim().split(/\r?\n/u);
   if (JSON.stringify(linksBody) !== JSON.stringify(expectedLinks))
     return "README.md Links must contain only the canonical links in the required order.";
-  if (readReadmeSection(markdown, "License").trim() !== order.licenseLink)
-    return "README.md License must contain the exact MIT link.";
-  if (readReadmeSection(markdown, "Support").trim() !== order.supportBlock)
-    return "README.md Support must contain the exact support section.";
-  return null;
+  return validateReadmeFooterCopy(markdown);
 }
 function getRepository(packageJson) {
   const value =

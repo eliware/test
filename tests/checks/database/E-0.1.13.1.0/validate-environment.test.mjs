@@ -24,6 +24,14 @@ test("accepts canonical settings with empty credentials", async () => {
       }),
     ),
   ).toEqual([]);
+  expect(
+    await validate({
+      repositoryInventory: {
+        files: async () => [],
+        readText: async () => "",
+      },
+    }),
+  ).toEqual([]);
   expect(await validate(context({ "src/main.mjs": "export default 1;" }))).toEqual([]);
   expect(
     await validate(

@@ -1,5 +1,5 @@
 import captureSmokePath from "./entry.mjs";
-import selectSmokePaths from "./select-paths.mjs";
+import selectSmokePaths from "./selection.mjs";
 export default async function captureSmokePaths(
   root,
   packageName,

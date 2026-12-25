@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
 import isAllowedHarnessTestTool from "../../../../../../../../src/checks/general/E-0.1.0.1.18/validate/application/metadata/test-tools/harness-exceptions.mjs";
-import validateApplicationTestTools from "../../../../../../../../src/checks/general/E-0.1.0.1.18/validate/application/metadata/test-tools.mjs";
+import validateApplicationTestTools from "../../../../../../../../src/checks/general/E-0.1.0.1.18/validate/application/metadata/policy.mjs";
 test("allows only the harness test and coverage dependencies", () => {
   expect(isAllowedHarnessTestTool("@eliware/test", "@jest/globals")).toBe(true);
   expect(isAllowedHarnessTestTool("@eliware/test", "jest")).toBe(true);

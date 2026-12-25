@@ -1,4 +1,5 @@
 import { join } from "node:path";
+
 export default function selectSmokePaths(root, packageName, binNames) {
   const packagePath = join(root, "node_modules", ...packageName.split("/"));
   const paths = [

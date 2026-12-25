@@ -78,3 +78,7 @@ test("requires a package name for the optional npm link", () => {
     }),
   ).toContain("package.json.name");
 });
+
+test("uses empty package metadata by default", () => {
+  expect(validateReadmeLinks("")).toContain("canonical GitHub repository");
+});
