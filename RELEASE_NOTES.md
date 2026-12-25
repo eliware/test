@@ -1,5 +1,12 @@
 # Release Notes
 
+## 26.0.0 — 2026-12-25
+
+### Changed
+
+- Update convention specifications and package metadata to version 26.0.
+- Update minimatch to 11.0.23.
+
 ## 25.0.0 — 2026-12-22
 
 ### Breaking changes

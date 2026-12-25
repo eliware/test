@@ -1,4 +1,4 @@
-version: "25.0"
+version: "26.0"
 # Database, publication and private profiles add no standalone content sections.
 description: >-
   Defines README section order. Profile sections follow profileOrder. Shared sections come

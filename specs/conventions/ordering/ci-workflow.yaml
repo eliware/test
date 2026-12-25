@@ -1,4 +1,4 @@
-version: "25.0"
+version: "26.0"
 description: Defines shared CI validation step order.
 orders:
   validationSteps:

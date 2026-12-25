@@ -1,4 +1,4 @@
-version: "25.0"
+version: "26.0"
 description: Defines publication profile order and workflow names.
 orders:
   profiles:
