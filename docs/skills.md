@@ -56,7 +56,7 @@ Use static arguments for tool aliases.
 
 The workspace check discovers skill folders from files under `skills/`.
 It reports missing files, invalid YAML, unsupported frontmatter keys, mismatched names, invalid descriptions, and unfinished placeholders with repository-relative paths.
-It reads only files from the repository inventory and does not access the Eliware `.github` checkout.
+It reads only files from the repository inventory and does not access the eliware `.github` checkout.
 
 Run `npm test` to run the workspace check with the repository's other selected checks.
 Read [Profiles](profiles.md) to learn when to apply the `workspace` profile.

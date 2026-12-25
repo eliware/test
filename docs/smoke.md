@@ -1,7 +1,7 @@
 # Smoke test
 
 Use the smoke command to test a package tarball in a consumer repository.
-Run the command from the Eliware Test checkout or an installed package directory.
+Run the command from the @eliware/test checkout or an installed package directory.
 
 ## Prepare a consumer
 
@@ -19,13 +19,13 @@ Pass the consumer path with `--target`:
 npm run smoke -- --target <consumer-path>
 ```
 
-The command packs the current Eliware Test package.
+The command packs the current @eliware/test package.
 It installs that tarball in the consumer's local `node_modules`.
 It does not save a dependency or rewrite the lockfile.
 It verifies the installed package name and version.
 It then runs the consumer's `npm test` command.
 
-It creates temporary working files in the Eliware Test checkout.
+It creates temporary working files in the @eliware/test checkout.
 It removes those files after smoke completes when their identity is unchanged.
 It leaves them untouched when it cannot verify their identity.
 

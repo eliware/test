@@ -2,7 +2,7 @@
 
 ## Project
 
-`@eliware/test` validates Eliware repositories with deterministic checks.
+`@eliware/test` validates eliware repositories with deterministic checks.
 Keep repository-specific policy in the selected specifications.
 
 ## Scope and boundaries

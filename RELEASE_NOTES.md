@@ -6,6 +6,8 @@
 
 - Update convention specifications and package metadata to version 26.0.
 - Update minimatch to 11.0.23.
+- Enforce lowercase eliware and explicit project names in Markdown validation.
+- Align project references in documentation and release notes with the shared naming rule.
 
 ## 25.0.0 — 2026-12-22
 
@@ -588,7 +590,7 @@
 
 - Move the CLI to native ESM and keep command behavior stable.
 - Run only checks required by each repository's selected profiles.
-- Align docs, specs, checks, and tests with Eliware rules.
+- Align docs, specs, checks, and tests with eliware rules.
 - Update package validation for npm 12 and publication workflows.
 
 ### Fixed
@@ -623,7 +625,7 @@
 ### Added
 
 - Check structure, metadata, README links, specs, environment files, and examples.
-- Add Eliware identity checks, a specs layout, scope rules, and consumer examples.
+- Add eliware identity checks, a specs layout, scope rules, and consumer examples.
 - Enforce module line limits and configured package stages.
 
 ### Changed
@@ -731,7 +733,7 @@
 
 ### Changed
 
-- Align CI and release workflows with Eliware release rules.
+- Align CI and release workflows with eliware release rules.
 
 ## 1.0.3 — 2026-08-24
 
@@ -753,7 +755,7 @@
 
 ### Added
 
-- Add declaration typechecking and align package docs with Eliware rules.
+- Add declaration typechecking and align package docs with eliware rules.
 
 ## 1.0.0 — 2026-08-24
 

@@ -85,7 +85,7 @@ Check tests and setup files for code that leaves `process.exitCode` set.
 ### The smoke command fails
 
 Use an existing disposable consumer with dependencies installed.
-Run smoke from the source checkout or installed Eliware Test package.
+Run smoke from the source checkout or installed @eliware/test package.
 Read [Smoke test](smoke.md) for command details and results.
 
 ## Read exit codes

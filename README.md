@@ -23,7 +23,7 @@ Runs profile-based checks for Eliware repositories that cover lint, formatting, 
 
 ## Features
 
-Eliware Test validates repositories with deterministic checks selected by `package.json.eliware.apply`.
+@eliware/test validates repositories with deterministic checks selected by `package.json.eliware.apply`.
 
 ## Requirements
 
@@ -31,7 +31,7 @@ Use Enterprise Linux with Node.js 26 or newer and npm 12 or newer.
 
 ## Setup
 
-Install Eliware Test as a development dependency:
+Install @eliware/test as a development dependency:
 
 ```text
 npm install --save-dev @eliware/test

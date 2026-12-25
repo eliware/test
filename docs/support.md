@@ -1,6 +1,6 @@
 # Support
 
-Post questions in the [Eliware Discord community](https://discord.gg/M6aTR9eTwN).
+Post questions in the [eliware Discord community](https://discord.gg/M6aTR9eTwN).
 Report a defect in [GitHub issues](https://github.com/eliware/test/issues).
 Email `eliware@eliware.org` for support.
 

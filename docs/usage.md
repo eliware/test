@@ -6,7 +6,7 @@ Use Enterprise Linux with Node.js 26 or newer and npm 12 or newer.
 The CLI checks the active npm version before validation.
 It skips this check for `--help` and `--version`.
 
-## Install Eliware Test
+## Install @eliware/test
 
 Install the package with a development dependency in the consumer repository:
 
@@ -14,7 +14,7 @@ Install the package with a development dependency in the consumer repository:
 npm install --save-dev @eliware/test
 ```
 
-This command updates `package.json` and `package-lock.json` and installs Eliware Test.
+This command updates `package.json` and `package-lock.json` and installs @eliware/test.
 Commit both files with the change.
 
 Use `npm ci` in CI to install the locked dependencies.

@@ -44,6 +44,16 @@ directives:
       - Compare RELEASE_NOTES.md with changes since the prior repository tag.
       - Update each GitHub Action to its latest major version when Eli learns about a
         newer major version.
+      - Write `eliware` and official project names in lowercase in reader-facing prose.
+      - >-
+        When you name a project, use `@eliware/<repository>` with its lowercase
+        repository name.
+      - >-
+        Use ordinary words for general concepts, and preserve third-party names, role titles, and
+        technical identifiers.
+      - >-
+        Ask semantic reviewers to resolve ambiguous names, missing qualifiers, and informal
+        references.
     donts:
       - Do not use misleading identities, stale instructions, or unsupported package claims.
       - Do not require a fixed keyword list or all query terms.
@@ -53,6 +63,15 @@ directives:
       - Do not claim that unpublished versions are available.
       - Do not omit user-impacting changes from RELEASE_NOTES.md.
       - Do not duplicate requirements in RELEASE_NOTES.md.
+      - >-
+        Do not infer project identity from capitalization, sentence order, headings, or generic
+        words alone.
+      - Do not fail a build because prose omits a preferred project qualifier.
+    examples:
+      - "Write `@eliware/test` instead of `eliware test` when you name this project."
+      - "Write `@eliware/network` instead of `the network repository` when you name that project."
+      - "Accept `Network connectivity failed.` because the sentence does not identify a project."
+      - "Preserve `Send notifications to Discord.` because Discord is a third-party name."
 
   - id: E-0.1.0.0.1
     dos:

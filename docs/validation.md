@@ -1,6 +1,6 @@
 # Validation
 
-Eliware Test runs deterministic checks for the selected profiles.
+@eliware/test runs deterministic checks for the selected profiles.
 It does not change external systems.
 It does not run semantic reviews.
 
@@ -14,7 +14,7 @@ eliware-test
 
 The CLI selects checks from `package.json.eliware.apply`.
 The audit stage has a 30-second runtime limit.
-If it reaches the limit, Eliware Test stops the process and reports a warning.
+If it reaches the limit, @eliware/test stops the process and reports a warning.
 Validation continues, and the timeout does not change the aggregate exit code.
 If npm audit fails, the CLI reports severity counts and advisory details from npm's JSON report.
 Use an approved `stage:audit` exemption to allow listed advisory IDs until its expiry date.
@@ -268,7 +268,7 @@ Read the General convention files for release-note format and content rules.
 The General profile rejects empty directories outside ignored paths.
 Add `.gitkeep` when a directory needs a tracked placeholder.
 
-Eliware Test runs validation only. It does not change external systems.
+@eliware/test runs validation only. It does not change external systems.
 
 ## Code in workspaces and infrastructure
 

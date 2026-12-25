@@ -1,6 +1,6 @@
-# Eliware Test User Guide
+# @eliware/test User Guide
 
-Use these guides to set up Eliware Test and validate a repository.
+Use these guides to set up @eliware/test and validate a repository.
 
 ## Start here
 

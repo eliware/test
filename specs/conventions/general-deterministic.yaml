@@ -503,3 +503,33 @@ directives:
       - Require a human reviewer to verify side-effect isolation.
     examples:
       - /eliware/application-template/package.json
+
+  - id: E-0.1.0.1.19
+    dos:
+      - Check lowercase `eliware` spelling in Markdown prose.
+      - Check explicit scoped references to known project names.
+      - Check a project link label when its GitHub destination names that project.
+      - >-
+        Query active repository names one time in each run through the existing read-only SQL
+        connection.
+      - Include completed repositories and exclude archived repositories from name lookup.
+      - Use the current package name and `eliware` when SQL lookup is unavailable or invalid.
+      - Report each violation with its file, line, spelling, and lowercase correction.
+      - Preserve inline code, Markdown code blocks, URL text, and link destinations.
+      - >-
+        Preserve exact required text, commands, paths, configuration keys, package identifiers,
+        and third-party spellings.
+      - Share the sorted, deduplicated project names across Markdown files.
+    donts:
+      - >-
+        Do not infer a project reference from a standalone word, capitalization, heading, or
+        generic context.
+      - Do not log repository names or SQL details.
+      - Do not invoke the repo-map CLI or query other repository fields.
+    examples:
+      - "Reject `@Eliware/Test` and accept `@eliware/test`."
+      - "Reject `[Storage](https://github.com/eliware/storage)` and accept its lowercase label."
+      - >-
+        Accept `Test the backup.` and `Network connectivity failed.` without explicit project
+        context.
+      - "Accept a Discord mention and a link to `discord.com`."

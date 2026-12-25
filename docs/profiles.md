@@ -13,7 +13,7 @@ The npm publishing workflow uses GitHub-hosted runners for trusted publishing.
 
 Profiles identify a repository type and select its deterministic checks.
 Set the profiles in `package.json.eliware.apply`.
-Eliware Test does not infer profiles from repository files.
+@eliware/test does not infer profiles from repository files.
 All repositories must apply `general`.
 Use `general` alone when no other profile fits.
 
@@ -126,7 +126,7 @@ A CLI package published to npm can use this list:
 
 ## Read profile rules
 
-Eliware Test runs deterministic checks for selected profiles.
+@eliware/test runs deterministic checks for selected profiles.
 It does not run semantic checks.
 Read the deterministic file for the exact enforced rules.
 Read the semantic file for the rules that the CLI does not enforce.

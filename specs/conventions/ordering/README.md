@@ -2,7 +2,7 @@
 
 - [AGENTS sections](agents-sections.yaml)
 - [CI workflow](ci-workflow.yaml)
-- [Eliware apply profiles](eliware-apply.yaml)
+- [eliware apply profiles](eliware-apply.yaml)
 - [Ordering data schema](ordering-data-schema.yaml)
 - [Package files](package-files.yaml)
 - [Package JSON keys](package-json.yaml)
