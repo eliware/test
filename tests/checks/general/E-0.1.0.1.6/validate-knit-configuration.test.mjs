@@ -2,7 +2,7 @@ import { expect, test } from "@jest/globals";
 import validateKnitConfiguration from "../../../../src/checks/general/E-0.1.0.1.6/validate-knit-configuration.mjs";
 const validCommands = ["git pull", "npm ci", "npm test"];
 const deploy = (commands = validCommands) =>
-  `version: 1\non:\n  push:\n    deployments:\n      - target: dev\n        cwd: /app\n        timeoutMs: 300000\n        commands:\n${commands.map((item) => `          - ${item}`).join("\n")}\n`;
+  `version: 1\non:\n  push:\n    deployments:\n      - target: nas\n        cwd: /app\n        timeoutMs: 300000\n        commands:\n${commands.map((item) => `          - ${item}`).join("\n")}\n`;
 const inventory = (text, files = [".knit/deploy.yaml"]) => ({
   files: async () => files,
   readText: async () => text,
@@ -84,7 +84,7 @@ test("accepts empty deployments and independent target commands", async () => {
 on:
   push:
     deployments:
-      - target: dev
+      - target: nas
         cwd: /app
         commands: [git pull]
       - target: windows

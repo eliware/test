@@ -1,5 +1,5 @@
 version: "26.0"
-description: Lists deterministic rules for private Eliware access.
+description: Lists deterministic rules for private eliware access.
 directives:
   - id: E-0.1.12.1.0
     dos:

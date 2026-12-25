@@ -1,5 +1,5 @@
 version: "26.0"
-description: Defines semantic requirements shared by Eliware repositories.
+description: Defines semantic requirements shared by eliware repositories.
 directives:
   - id: E-0.1.0.0.0
     dos:
@@ -54,6 +54,13 @@ directives:
       - >-
         Ask semantic reviewers to resolve ambiguous names, missing qualifiers, and informal
         references.
+      - Use Enterprise Linux as the default platform for server workloads.
+      - >-
+        When a project does not support Windows, remove Windows-only branches, dependencies,
+        tests, and instructions.
+      - >-
+        Preserve Windows support when a project explicitly supports Windows clients, hosts,
+        or integrations.
     donts:
       - Do not use misleading identities, stale instructions, or unsupported package claims.
       - Do not require a fixed keyword list or all query terms.
@@ -67,11 +74,13 @@ directives:
         Do not infer project identity from capitalization, sentence order, headings, or generic
         words alone.
       - Do not fail a build because prose omits a preferred project qualifier.
+      - Do not remove Windows support for an explicitly supported client, host, or integration.
     examples:
       - "Write `@eliware/test` instead of `eliware test` when you name this project."
       - "Write `@eliware/network` instead of `the network repository` when you name that project."
       - "Accept `Network connectivity failed.` because the sentence does not identify a project."
       - "Preserve `Send notifications to Discord.` because Discord is a third-party name."
+      - "Use Enterprise Linux for servers and keep Windows support for supported clients."
 
   - id: E-0.1.0.0.1
     dos:

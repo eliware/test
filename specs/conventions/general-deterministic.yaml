@@ -1,5 +1,5 @@
 version: "26.0"
-description: Defines deterministic requirements shared by Eliware repositories.
+description: Defines deterministic requirements shared by eliware repositories.
 directives:
   - id: E-0.1.0.1.0
     dos:
@@ -17,7 +17,7 @@ directives:
       - Ignore exemption order and object key order when records match.
       - Compare approval timestamps by their UTC instant.
       - Compare exemption paths and advisory IDs as unordered sets.
-      - If a completed query finds no Eliware repository record, fail validation.
+      - If a completed query finds no eliware repository record, fail validation.
       - Fail when a completed query returns an invalid result or response.
       - Read connection settings from the current user's .test/.env file.
       - Apply the database profile only when repository code needs database rules.
@@ -236,6 +236,9 @@ directives:
       - "Keep exactly one YAML file in .knit/: .knit/deploy.yaml."
       - If a push or tag deployment list is set, use an array.
       - Allow empty deployment lists when no target requires commands.
+      - Check parsed push and tag deployment lists for the retired exact target `dev`.
+      - Report the affected event, deployment, and retired target.
+      - Accept valid targets and paths that contain `dev`.
       - Set timeoutMs to an integer from 1 to 300000 when a deployment specifies a timeout.
       - Keep the deployment path repository-specific.
       - Give each deployment a target, an absolute cwd, and a nonempty commands array.
@@ -243,6 +246,7 @@ directives:
       - Allow declared package scripts to call installed tools.
     donts:
       - Do not require a command prefix.
+      - Do not reject targets or paths because they contain `dev`.
       - Do not include npm publication or explicit GHCR image-publication commands.
       - Do not run undeclared package scripts.
     examples:
@@ -387,7 +391,7 @@ directives:
       - Show each match, its file, line, and suggested alternatives.
       - Tell writers that alternatives are examples, not requirements.
       - Tell writers to rewrite each sentence without the listed term.
-      - Load unapproved.csv from the installed eliware-test package.
+      - Load unapproved.csv from the installed `@eliware/test` package.
       - Ignore code, commands, identifiers, URLs, examples, and the dictionary itself.
       - Ignore exact sentences from bundled convention examples.
     donts:
@@ -516,6 +520,9 @@ directives:
       - Use the current package name and `eliware` when SQL lookup is unavailable or invalid.
       - Report each violation with its file, line, spelling, and lowercase correction.
       - Preserve inline code, Markdown code blocks, URL text, and link destinations.
+      - Preserve technical paths and email addresses in Markdown prose.
+      - Check bold and italic scoped project references without changing their formatting.
+      - Report correct line numbers after emoji and multiline code blocks.
       - >-
         Preserve exact required text, commands, paths, configuration keys, package identifiers,
         and third-party spellings.
@@ -528,6 +535,8 @@ directives:
       - Do not invoke the repo-map CLI or query other repository fields.
     examples:
       - "Reject `@Eliware/Test` and accept `@eliware/test`."
+      - "Reject `**@eliware/Test**` and `*@eliware/Test*` once each."
+      - "Accept `/opt/Eliware/bin` and `admin@Eliware.org` as technical identifiers."
       - "Reject `[Storage](https://github.com/eliware/storage)` and accept its lowercase label."
       - >-
         Accept `Test the backup.` and `Network connectivity failed.` without explicit project

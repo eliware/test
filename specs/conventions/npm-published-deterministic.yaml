@@ -1,5 +1,5 @@
 version: "26.0"
-description: Defines deterministic repository requirements for Eliware npm publication.
+description: Defines deterministic repository requirements for eliware npm publication.
 directives:
   - id: E-0.1.10.1.0
     dos:
@@ -48,11 +48,11 @@ directives:
   - id: E-0.1.10.1.2
     dos:
       - Use .github/workflows/npm.yaml as the consumer publication workflow.
-      - "Match it byte for byte with the bundled Eliware Test file
+      - "Match it byte for byte with the bundled @eliware/test file
         specs/workflows/npm.yaml."
       - Include line endings and the final newline in each match.
       - "Grant `id-token: write` only to the publish job."
-      - Keep specs/workflows/npm.yaml in the Eliware Test package.
+      - Keep specs/workflows/npm.yaml in the @eliware/test package.
     donts:
       - Do not use .github/workflows/publish.yaml for npm publication.
       - Do not create specs/workflows/ in a consumer repository.

@@ -1,5 +1,5 @@
 version: "26.0"
-description: Lists semantic rules for Eliware workspace repositories.
+description: Lists semantic rules for eliware workspace repositories.
 directives:
   - id: E-0.1.2.0.0
     dos:
@@ -14,9 +14,20 @@ directives:
       - Keep durable workspace decisions in indexed specifications.
       - Compare skill instructions and results with role boundaries in
         workspace specifications.
+      - Follow symbolic links to find the actual `SKILL.md` file.
+      - Resolve relative skill resources from the directory that contains `SKILL.md`.
+      - Keep project commands and project file paths relative to the target checkout.
+      - Require the root `.gitignore` to cover private runtime records inside the checkout.
+      - Keep private runtime records out of Git.
+      - Do not require CI to read private runtime records.
       - Examine launchers for business logic outside tested source modules.
       - Compare each launcher with its source module and tests.
     donts:
       - Do not claim authority that the assigned scope does not grant.
       - Do not maintain a competing company-wide task tracker.
       - Do not require private messages or prior conversation to follow a skill.
+      - Do not rely on `.git/info/exclude` or personal Git settings for private records.
+    examples:
+      - >-
+        A shared skill can link to `../../docs/inspection-policy.md` from its skill
+        directory.

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import validateDeploymentTimeout from "../../../../../src/checks/general/E-0.1.0.1.6/validate-knit-configuration/deployment-timeouts.mjs";
+import validateDeploymentTimeout from "../../../../../../src/checks/general/E-0.1.0.1.6/validate-knit-configuration/deployment/timeouts.mjs";
 test("accepts optional timeouts within the supported range", () => {
   for (const timeoutMs of [undefined, 1, 1000, 300000])
     expect(validateDeploymentTimeout({ timeoutMs }, "deployment")).toEqual([]);

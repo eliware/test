@@ -1,6 +1,6 @@
 export default function checkMarkdownNames(file, content, projectNames, packageDescription) {
   const failures = [];
-  const masked = [...content];
+  const masked = content.split("");
   maskMatches(masked, /MIT © Eliware(?=\]\(LICENSE\))/gu);
   const definitionPattern = /^\s{0,3}\[([^\]\r\n]+)\]:\s*(?:<([^>\r\n]+)>|(\S+))/gmu;
   const definitionMatches = [...content.matchAll(definitionPattern)];
@@ -48,6 +48,8 @@ export default function checkMarkdownNames(file, content, projectNames, packageD
     maskRange(masked, match.index + match[0].lastIndexOf(destination), destination.length);
   }
   maskMatches(masked, /https?:\/\/[^\s)>]+/giu);
+  maskMatches(masked, /(?:^|[^A-Za-z0-9_])\/(?:[^/\s]+\/)+[^/\s]*/gu);
+  maskMatches(masked, /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/giu);
   if (file === "README.md" && typeof packageDescription === "string" && packageDescription) {
     const descriptionIndex = content.indexOf(packageDescription);
     if (descriptionIndex >= 0) maskRange(masked, descriptionIndex, packageDescription.length);
@@ -56,9 +58,12 @@ export default function checkMarkdownNames(file, content, projectNames, packageD
   const referencePattern = /@([^/\s]+)\/([^/\s.,!?;:)\]]+)/gu;
   for (const match of prose.matchAll(referencePattern)) {
     const scope = match[1];
-    const project = match[2];
+    const rawProject = match[2];
+    const project = projectNames.has(rawProject.toLowerCase())
+      ? rawProject
+      : rawProject.replace(/[*_]+$/u, "");
     if (scope.toLowerCase() !== "eliware" || !projectNames.has(project.toLowerCase())) continue;
-    const actual = match[0];
+    const actual = `@${scope}/${project}`;
     const correction = `@eliware/${project.toLowerCase()}`;
     if (actual !== correction)
       failures.push(formatFailure(file, content, match.index + 1, actual, correction));

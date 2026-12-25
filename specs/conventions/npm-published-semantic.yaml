@@ -1,5 +1,5 @@
 version: "26.0"
-description: Lists semantic rules for publicly distributed Eliware npm packages.
+description: Lists semantic rules for publicly distributed eliware npm packages.
 directives:
   - id: E-0.1.10.0.0
     dos:

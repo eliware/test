@@ -1,5 +1,5 @@
 version: "26.0"
-description: Defines deterministic repository requirements for Eliware GHCR publication.
+description: Defines deterministic repository requirements for eliware GHCR publication.
 directives:
   - id: E-0.1.11.1.0
     dos:
@@ -27,7 +27,7 @@ directives:
       - For private repositories, use specs/workflows/ghcr-private.yaml.
       - For private publication, run configure-buildx and select the arc-buildkit builder.
       - Include line endings and the final newline in each match.
-      - Keep both templates in the Eliware Test package.
+      - Keep both templates in the @eliware/test package.
       - Compare workflow content locally without publishing an image.
     donts:
       - Do not use .github/workflows/publish.yaml for GHCR publication.

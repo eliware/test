@@ -1,5 +1,5 @@
 version: "26.0"
-description: Defines semantic repository requirements for Eliware container publication.
+description: Defines semantic repository requirements for eliware container publication.
 directives:
   - id: E-0.1.11.0.0
     dos:
@@ -13,7 +13,19 @@ directives:
       - Use a mutable latest alias only when publication policy allows it.
       - Compare image claims with workflow files, build definitions, package metadata, and
         deployment documentation.
+      - Link the shared container smoke procedure in examples.
+      - Keep configured startup checks when an image can start without external services.
+      - >-
+        For eligible externally dependent images, prove an offline function and the exact
+        expected startup failure on the same image.
+      - Keep connected verification in the deployment handoff.
     donts:
       - Do not imply publication permission from profile selection or workflow inclusion.
       - Do not identify releases or deployments solely by mutable tags.
       - Do not embed automatic deployment in the publication workflow.
+      - Do not pass an image because startup failed alone.
+    examples:
+      - https://github.com/eliware/skills/blob/main/docs/inspection-policy.md#test-container-images
+      - >-
+        Test an image's offline function and documented startup failure before handing off
+        connected verification.

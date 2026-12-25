@@ -1,5 +1,5 @@
 version: "26.0"
-description: Lists semantic rules for Eliware applications and services.
+description: Lists semantic rules for eliware applications and services.
 directives:
   - id: E-0.1.4.0.0
     dos:
@@ -13,6 +13,10 @@ directives:
       - For each environment variable in code or schemas, show its name, default, and
         required status with placeholder values.
       - Name each configuration value without a default.
+      - Name missing and invalid settings in diagnostics without exposing their values.
+      - Preserve unrelated settings when a configuration writer changes a file.
+      - Validate a proposed configuration before replacing a working file.
+      - Document recovery steps when a configuration change fails.
       - Give each example's prerequisites, commands, and results that tests or code
         show.
       - Compare README.md, linked documents, package metadata, configuration schemas,
@@ -23,6 +27,10 @@ directives:
         show it.
       - Do not omit settings declared by code or schemas.
       - Do not enable optional environment variables in templates.
+      - Do not replace a working configuration file before the proposed settings pass validation.
+    examples:
+      - "Report a missing setting by name without including its value."
+      - "Keep the existing file until the full proposed configuration passes validation."
 
   - id: E-0.1.4.0.1
     dos:

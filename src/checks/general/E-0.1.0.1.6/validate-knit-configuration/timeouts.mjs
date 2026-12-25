@@ -1,4 +1,4 @@
-import validateDeploymentTimeout from "./deployment-timeouts.mjs";
+import validateDeploymentTimeout from "./deployment/timeouts.mjs";
 export default function validateDeploymentTimeouts(document) {
   const errors = [];
   const deployments = document?.on?.push?.deployments;

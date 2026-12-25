@@ -2,6 +2,7 @@ import parseBoundedYamlDocuments from "../../../validation/shared/yaml/parse-bou
 import validateCommandList from "./validate-knit-configuration/command-lists.mjs";
 import findCommandLists from "./validate-knit-configuration/find-command-lists.mjs";
 import validateDeploymentTimeouts from "./validate-knit-configuration/timeouts.mjs";
+import validateDeploymentTargets from "./validate-knit-configuration/deployment/targets.mjs";
 export default async function validateKnitConfiguration(inventory, packageJson = {}) {
   if (!inventory?.files || !inventory.readText)
     return ["Knit configuration could not be inspected."];
@@ -23,6 +24,7 @@ export default async function validateKnitConfiguration(inventory, packageJson =
       return [...errors, ".knit/deploy.yaml must contain exactly one document."];
     const document = documents[0].toJS();
     errors.push(...validateDeploymentTimeouts(document));
+    errors.push(...validateDeploymentTargets(document));
     const commandLists = findCommandLists(document);
     if (document?.version !== 1 || !Array.isArray(document?.on?.push?.deployments))
       errors.push(".knit/deploy.yaml must define version 1 and push deployments.");

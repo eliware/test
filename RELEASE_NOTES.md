@@ -8,6 +8,9 @@
 - Update minimatch to 11.0.23.
 - Enforce lowercase eliware and explicit project names in Markdown validation.
 - Align project references in documentation and release notes with the shared naming rule.
+- Preserve technical identifiers and formatted project references in Markdown checks.
+- Reject the retired `dev` target in push and tag deployment lists.
+- Align platform, skill path, image smoke, configuration, and private record guidance.
 
 ## 25.0.0 — 2026-12-22
 

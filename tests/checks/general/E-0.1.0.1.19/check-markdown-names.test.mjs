@@ -1,5 +1,50 @@
 import { expect, test } from "@jest/globals";
+import {
+  markdownFormattedProjectNames,
+  markdownTechnicalIdentifiers,
+} from "../../../../test-fixtures/conventions/issue-266.mjs";
+import run from "../../../../src/checks/general/E-0.1.0.1.19.mjs";
 import checkMarkdownNames from "../../../../src/checks/general/E-0.1.0.1.19/check-markdown-names.mjs";
+
+function createContext(content, packageName = "@eliware/checkd") {
+  return {
+    packageJson: { name: packageName },
+    repositoryInventory: {
+      files: async () => ["README.md"],
+      readText: async () => content,
+    },
+  };
+}
+
+test("preserves technical identifiers and reports prose lines after emoji and code blocks", async () => {
+  await expect(
+    run(createContext(markdownTechnicalIdentifiers), { readConfig: async () => null }),
+  ).resolves.toMatchObject({
+    status: "fail",
+    message:
+      'README.md:1: "Eliware" should be "eliware".\n' +
+      'README.md:6: "Eliware" should be "eliware".',
+  });
+});
+
+test("checks emphasized project references without changing their formatting", async () => {
+  await expect(
+    run(createContext(markdownFormattedProjectNames, "@eliware/test"), {
+      readConfig: async () => null,
+    }),
+  ).resolves.toMatchObject({
+    status: "fail",
+    message:
+      'README.md:1: "@eliware/Test" should be "@eliware/test".\n' +
+      'README.md:2: "@eliware/Test" should be "@eliware/test".',
+  });
+});
+
+test("accepts current package references when SQL configuration is unavailable", async () => {
+  await expect(
+    run(createContext("@eliware/checkd\n@eliware/Network\n"), { readConfig: async () => null }),
+  ).resolves.toMatchObject({ status: "pass" });
+});
 
 test("checks inline and reference labels against known GitHub destinations", () => {
   const content =

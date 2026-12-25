@@ -1,13 +1,17 @@
 import { expect, test } from "@jest/globals";
+import {
+  allowedDeploymentTargets,
+  retiredDeploymentTargets,
+} from "../../../test-fixtures/conventions/issue-266.mjs";
 import { ruleId } from "../../../src/checks/general/E-0.1.0.1.6.mjs";
 import run from "../../../src/checks/general/E-0.1.0.1.6.mjs";
 const inventory = {
   files: async () => [".knit/deploy.yaml", ".knit/secondary.mjs"],
   readText: async () =>
-    "version: 1\non:\n  push:\n    deployments:\n      - target: dev\n        cwd: /app\n        timeoutMs: 300000\n        commands:\n          - git pull\n          - npm ci\n          - npm test\n",
+    "version: 1\non:\n  push:\n    deployments:\n      - target: nas\n        cwd: /app\n        timeoutMs: 300000\n        commands:\n          - git pull\n          - npm ci\n          - npm test\n",
 };
 const deployment = (commands) =>
-  `version: 1\non:\n  push:\n    deployments:\n      - target: dev\n        cwd: /app\n        timeoutMs: 300000\n        commands: ${commands}\n`;
+  `version: 1\non:\n  push:\n    deployments:\n      - target: nas\n        cwd: /app\n        timeoutMs: 300000\n        commands: ${commands}\n`;
 test("accepts the required Knit command prefix", async () => {
   await expect(
     run({
@@ -18,6 +22,31 @@ test("accepts the required Knit command prefix", async () => {
     status: "pass",
     message: "",
   });
+});
+test("rejects retired targets in push and tag deployment lists", async () => {
+  const result = await run({
+    repositoryInventory: {
+      files: async () => [".knit/deploy.yaml"],
+      readText: async () => retiredDeploymentTargets,
+    },
+  });
+  expect(result).toMatchObject({
+    ruleId,
+    status: "fail",
+    message:
+      '.knit/deploy.yaml push deployment 2 uses retired target "dev".\n' +
+      '.knit/deploy.yaml tag v* deployment 1 uses retired target "dev".',
+  });
+});
+test("accepts valid targets and paths that contain dev", async () => {
+  await expect(
+    run({
+      repositoryInventory: {
+        files: async () => [".knit/deploy.yaml"],
+        readText: async () => allowedDeploymentTargets,
+      },
+    }),
+  ).resolves.toEqual({ ruleId, status: "pass", message: "" });
 });
 test("reports invalid Knit files and command lists", async () => {
   const result = await run({
@@ -94,7 +123,7 @@ test("rejects missing commands, non-string items, and publishing commands", asyn
     });
   await expect(
     validate(
-      "version: 1\non:\n  push:\n    deployments:\n      - target: dev\n        cwd: /app\n        timeoutMs: 300000",
+      "version: 1\non:\n  push:\n    deployments:\n      - target: nas\n        cwd: /app\n        timeoutMs: 300000",
     ),
   ).resolves.toMatchObject({
     message: expect.stringContaining("must define a target, absolute cwd, and commands"),

@@ -1,5 +1,5 @@
 version: "26.0"
-description: Lists semantic rules for Eliware libraries.
+description: Lists semantic rules for eliware libraries.
 directives:
   - id: E-0.1.3.0.0
     dos:

@@ -1,5 +1,5 @@
 version: "26.0"
-description: Lists semantic rules for Eliware web applications.
+description: Lists semantic rules for eliware web applications.
 directives:
   - id: E-0.1.6.0.0
     dos:
