@@ -22,6 +22,10 @@
 
 - Before upgrading from 26.x, change `[MIT © Eliware](LICENSE)` to `[MIT © eliware](LICENSE)`. Keep the legal text in `LICENSE`.
 
+### Fixed
+
+- Correct the validation guide links to the root `LICENSE` file.
+
 ## 26.0.0 — 2026-12-25
 
 ### Changed
