@@ -53,7 +53,7 @@ function createReadme(sections = generalSections) {
     "- [Bug Reports](https://github.com/eliware/fixture/issues)",
     "- [Discord](https://discord.gg/M6aTR9eTwN)",
     "## License",
-    "[MIT © Eliware](LICENSE)",
+    "[MIT © eliware](LICENSE)",
   ].join("\n");
 }
 const read = async () => createReadme();

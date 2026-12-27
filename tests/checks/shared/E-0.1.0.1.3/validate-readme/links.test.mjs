@@ -7,7 +7,7 @@ const pkg = {
 const invite = "https://discord.gg/M6aTR9eTwN";
 const support = `For help, questions, or to chat with the author and community, visit:\n\n[![Discord](https://eliware.org/logos/discord_96.png)](${invite})[![eliware.org](https://eliware.org/logos/eliware_96.png)](${invite})\n\n**[eliware.org on Discord](${invite})**`;
 const links = `- [Home Page](https://eliware.org)\n- [GitHub Org](https://github.com/eliware)\n- [GitHub Repo](https://github.com/eliware/fixture)\n- [Bug Reports](https://github.com/eliware/fixture/issues)\n- [Discord](${invite})`;
-const license = "[MIT © Eliware](LICENSE)";
+const license = "[MIT © eliware](LICENSE)";
 test("requires the exact canonical footer", () => {
   const readme = `## Support\n\n${support}\n\n## Links\n\n${links}\n\n## License\n\n${license}`;
   expect(validateReadmeLinks(readme, pkg)).toBeNull();
@@ -54,7 +54,7 @@ test("rejects changed support copy, link order, labels, targets, and license tex
     footer.replace("For help", "For support"),
     footer.replace("GitHub Org", "GitHub organization"),
     footer.replace("Home Page", "GitHub Home"),
-    footer.replace("[MIT © Eliware](LICENSE)", "[license](LICENSE)"),
+    footer.replace("[MIT © eliware](LICENSE)", "[license](LICENSE)"),
     footer.replace(links, reordered),
   ])
     expect(validateReadmeLinks(invalid, pkg)).not.toBeNull();

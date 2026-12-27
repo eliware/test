@@ -1,7 +1,7 @@
 export default function checkMarkdownNames(file, content, projectNames, packageDescription) {
   const failures = [];
   const masked = content.split("");
-  maskMatches(masked, /MIT © Eliware(?=\]\(LICENSE\))/gu);
+  maskMatches(masked, /MIT © eliware(?=\]\(LICENSE\))/gu);
   const definitionPattern = /^\s{0,3}\[([^\]\r\n]+)\]:\s*(?:<([^>\r\n]+)>|(\S+))/gmu;
   const definitionMatches = [...content.matchAll(definitionPattern)];
   const definitions = new Map(

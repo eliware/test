@@ -2,7 +2,7 @@
 
 ## @eliware/test [![npm](https://img.shields.io/npm/v/@eliware/test)](https://www.npmjs.com/package/@eliware/test) [![License](https://img.shields.io/github/license/eliware/test)](https://github.com/eliware/test/blob/main/LICENSE) [![CI](https://github.com/eliware/test/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/test/actions/workflows/ci.yaml)
 
-Runs profile-based checks for Eliware repositories that cover lint, formatting, dependency audits, package validation, and smoke tests.
+Runs profile-based checks for eliware repositories that cover lint, formatting, dependency audits, package validation, and smoke tests.
 
 ## Table of Contents
 
@@ -98,4 +98,4 @@ For help, questions, or to chat with the author and community, visit:
 
 ## License
 
-[MIT © Eliware](LICENSE)
+[MIT © eliware](LICENSE)

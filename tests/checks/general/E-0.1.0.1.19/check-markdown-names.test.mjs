@@ -64,7 +64,7 @@ test("checks company spelling in visible labels and preserves exact required tex
   expect(
     checkMarkdownNames(
       "README.md",
-      "[Eliware](https://example.com)\n[MIT © Eliware](LICENSE)\nRuns Eliware checks.\n",
+      "[Eliware](https://example.com)\n[MIT © eliware](LICENSE)\nRuns Eliware checks.\n",
       new Set(),
       "Runs Eliware checks.",
     ),
