@@ -63,7 +63,9 @@ directives:
       - Use .github/workflows/ghcr.yaml when ghcr-published applies.
       - Publish only on canonical `vMAJOR.MINOR.PATCH` tags that match
         package.json.version.
-      - Require one unconditional Ubuntu validation job before publication.
+      - Require one unconditional validation job before publication.
+      - For private GHCR workflows, validate on centos10-node26.
+      - For public GHCR and npm workflows, validate on ubuntu-latest.
       - Give publication jobs only the permissions required by their selected profiles.
       - Do not run npm test again in a publisher job.
       - Do not use continue-on-error for publication or required verification steps.

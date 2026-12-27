@@ -1,5 +1,5 @@
 version: "26.0"
-description: Defines shared CI validation step order.
+description: Defines CI step order. Private runners omit setup-node and install-npm.
 orders:
   validationSteps:
     - checkout

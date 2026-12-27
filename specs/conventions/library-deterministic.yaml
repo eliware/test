@@ -14,8 +14,9 @@ directives:
       - Keep examples/README.md.
       - Link examples/README.md from root README.md.
       - Keep and index one or more native-ESM .mjs or .js examples in examples/.
+      - Index each maintained example.
     donts:
-      - Do not require .cjs examples. Index all discovered examples.
+      - Do not require .cjs examples.
     examples:
       - /eliware/library-template/AGENTS.md
       - /eliware/library-template/README.md
@@ -28,7 +29,7 @@ directives:
       - Store each .d.ts declaration and its same-basename .mjs implementation in one directory.
       - Use one typecheck command that invokes a declared typechecker package.
       - Run typecheck during aggregate validation.
-      - Allow pure export barrels only for primary public entrypoints or indexes.
+      - Allow pure export barrels only at public entrypoints under E-0.1.0.1.17.
     donts:
       - Do not chain typecheck.
       - Do not redirect typecheck.
@@ -40,7 +41,7 @@ directives:
     dos:
       - Apply the source, test, and line rules in E-0.1.0.1.17.
       - Keep library implementation in src/.
-      - Allow pure export barrels for primary public entrypoints or indexes.
+      - Apply the same public entrypoint test to index files.
       - Allow the library main export module to expose multiple methods.
     donts:
       - Do not use internal convenience barrels.

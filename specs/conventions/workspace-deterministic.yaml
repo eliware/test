@@ -8,7 +8,8 @@ directives:
       - Store each task skill in skills/<skill-name>/SKILL.md.
       - Match each skill folder name to its frontmatter name.
       - Require Markdown instructions after each skill's frontmatter.
-      - Require agents/openai.yaml with policy.allow_implicit_invocation set to false.
+      - Require agents/openai.yaml in each skill directory.
+      - Set policy.allow_implicit_invocation to false in that file.
       - Validate skill frontmatter and required metadata with the workspace check.
     donts:
       - Do not omit workspace-specific headings.
@@ -30,7 +31,7 @@ directives:
       - Reject missing counterparts and orphan tests, and mismatched paths.
     donts:
       - Do not put implementation logic in scripts/.
-      - Do not accept missing source or test files when scripts exist.
+      - For local launchers, do not accept missing source or test files.
       - Do not accept orphan tests or unmatched source files.
     examples:
       - "Pass: a skills-only workspace with no local scripts, src/, or tests/."

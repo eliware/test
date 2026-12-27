@@ -5,6 +5,7 @@ directives:
     dos:
       - Add a CLI section to AGENTS.md.
       - Add an Exit codes section to README.md.
+      - Include the shared Commands section once under ordering/readme-sections.yaml.
       - Require package.json.bin to declare each public CLI executable.
       - Give each declared public executable --help and --version.
       - Make --help return nonempty output and exit code 0.

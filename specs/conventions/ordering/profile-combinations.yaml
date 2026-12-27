@@ -1,7 +1,9 @@
 version: "26.0"
-# Requirements and prohibitions apply in both directions across selected profiles.
-# GHCR publication may stand alone with general or private. It grants no deployment permission.
-# Database workspaces require private. Database applications require application.
+# Evaluate each selected profile separately. Never add profiles automatically.
+# Require every entry in requires and at least one entry in each nonempty requiresAny.
+# Reject any selected entry in prohibits. A requirement does not imply its converse.
+# GHCR publication requires general. The private profile is optional. Deployment stays separate.
+# Select database with either application or workspace. Workspaces also require private.
 profiles:
   general:
     requires: []

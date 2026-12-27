@@ -7,18 +7,19 @@ directives:
         deployment use from the image workflow, package settings, and access policy.
       - Name each build input and architecture decision from repository settings and
         workflow files.
-      - Do not combine publication and deployment permissions.
       - Check that publication workflows do not start automatic deployments through called
         workflows or external services.
-      - Use a mutable latest alias only when publication policy allows it.
+      - Document only the version tags that the canonical workflow publishes.
       - Compare image claims with workflow files, build definitions, package metadata, and
         deployment documentation.
       - Keep configured startup checks when an image can start without external services.
-      - >-
-        For eligible externally dependent images, prove an offline function and the exact
-        expected startup failure on the same image.
+      - If startup requires live access, test a representative offline operation with fixtures.
+      - On that image, verify the default command, missing prerequisite, exact diagnostic and exit.
+      - Reject unrelated errors, unexplained timeouts and version output alone.
       - Keep connected verification in the deployment handoff.
     donts:
+      - Do not combine publication and deployment permissions.
+      - Do not advertise latest or require consumer links to private guidance.
       - Do not imply publication permission from profile selection or workflow inclusion.
       - Do not identify releases or deployments solely by mutable tags.
       - Do not embed automatic deployment in the publication workflow.

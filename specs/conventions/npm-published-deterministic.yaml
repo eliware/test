@@ -3,7 +3,7 @@ description: Defines deterministic repository requirements for eliware npm publi
 directives:
   - id: E-0.1.10.1.0
     dos:
-      - Set private false and publishConfig.provenance true.
+      - Set package.json.private to false and publishConfig.provenance to true.
       - Put the canonical npm badge and public package link in the README header.
       - For consumer repositories, set pack mode to `eliware-test --pack`.
       - Run package validation during aggregate validation.
@@ -15,11 +15,11 @@ directives:
 
   - id: E-0.1.10.1.1
     dos:
-      - Require unique nonempty repository-relative file paths without dot-segment traversal.
+      - Require unique nonempty repository-relative paths in package.json.files without traversal.
       - Include required entries from ordering/package-files.yaml.
       - Include specs/ in all npm-published repositories.
       - Include package.json, README.md, AGENTS.md, LICENSE, and specs/ in the tarball.
-      - "Include targets from `main`, `module`, `types`, `typings`, `bin`, `exports`,
+      - "Include local runtime targets from `main`, `module`, `types`, `typings`, `bin`, `exports`,
         `browser`, `unpkg`, `jsdelivr`, `typesVersions`, and `imports`."
       - Allow runtime files and folders at all depths unless excluded.
       - Exclude tests, test, __tests__, and test-fixtures directories at all depths.

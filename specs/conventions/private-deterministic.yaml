@@ -3,7 +3,8 @@ description: Lists deterministic rules for private eliware access.
 directives:
   - id: E-0.1.12.1.0
     dos:
-      - Set private true.
+      - Set package.json.private to true.
+      - Apply the npm restrictions independently of GHCR publication.
       - Add a `Private distribution` section to AGENTS.md.
       - Reject npm publication commands in package scripts and GitHub workflows.
       - Reject NPM_TOKEN and NODE_AUTH_TOKEN settings in package scripts and GitHub

@@ -7,7 +7,8 @@ directives:
         publication limits from package.json, exports, and the publish workflow.
       - Include each runtime asset loaded by a package entrypoint or named in consumer
         documentation.
-      - Include each environment variable declared by code or schemas in package examples.
+      - Document each runtime variable in package examples.
+      - Keep optional settings disabled in templates.
       - Use placeholder values for each credential and private endpoint in examples.
       - Compare consumer claims with package metadata, entrypoint code, tests, and workflow
         files.

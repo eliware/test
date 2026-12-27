@@ -79,6 +79,7 @@ orders:
         - ci-workflow.yaml
         - ordering-data-schema.yaml
         - package-files.yaml
+        - publication-workflow.yaml
         - readme-sections.yaml
       requiredTypes:
         - profile-combinations.yaml

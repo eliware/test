@@ -3,11 +3,13 @@ description: Lists deterministic rules for eliware Discord applications.
 directives:
   - id: E-0.1.7.1.0
     dos:
-      - Use canonical order for Discord commands, events, and permissions.
+      - Use ordering/readme-sections.yaml for Discord headings.
+      - If cli also applies, share Commands at its first required location.
     donts:
-      - Do not change the canonical Discord order.
+      - Do not add a second Commands heading or move Exit codes after Events.
     examples:
-      - "discord: [Commands, Events, Intents and permissions]"
+      - "Discord only: Commands, Events, Intents and permissions."
+      - "CLI and Discord: Commands, Exit codes, Events, Intents and permissions."
 
   - id: E-0.1.7.1.1
     dos:
@@ -30,8 +32,8 @@ directives:
       - Use the supported locale list in the examples for locale records and command
         localization.
       - Put each locale record in locales/<locale>.json.
-      - Include each supported locale in this list.
       - Keep each locale record's keys equal to locales/en-US.json keys.
+      - If an optional event adapter exists, require a matching handler.
       - Put each event adapter in events/<name>.mjs.
       - Put each event handler in src/events/<name>.mjs.
       - Include clientReady.mjs and interactionCreate.mjs event adapters and handlers.
@@ -43,7 +45,6 @@ directives:
       - Do not add an unsupported locale record.
       - Do not add locale keys that are missing from locales/en-US.json.
       - Do not require optional Discord event adapters.
-      - Require a matching handler for each optional event adapter.
       - Do not import or execute repository handlers during validation.
     examples:
       - >-

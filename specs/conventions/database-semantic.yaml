@@ -5,11 +5,11 @@ directives:
     dos:
       - Apply these rules to repositories with database access or schema ownership.
       - Mock database boundaries in unit tests.
-      - Use a dedicated disposable local database for integration tests.
+      - For database integration tests, use a dedicated disposable local database.
       - Use localhost, 127.0.0.1, or ::1 with synthetic records.
       - Create and delete the test database for each integration run.
       - Delete the test database after failures too.
-      - Allow CI to start a local database server.
+      - Start any local server outside the test process through CI or an integration script.
       - Compare test targets, credentials, and cleanup with code and CI.
     donts:
       - Do not use production endpoints, records, or credentials in tests or CI.

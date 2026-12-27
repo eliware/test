@@ -20,13 +20,13 @@ directives:
       - If a completed query finds no eliware repository record, fail validation.
       - Fail when a completed query returns an invalid result or response.
       - Read connection settings from the current user's .test/.env file.
-      - Apply the database profile only when repository code needs database rules.
+      - For database access or schema ownership, apply database under the combination policy.
       - Honor the configured TLS options.
       - Use parameterized queries and close each connection.
       - Give convention exemptions unique known check IDs, nonempty reasons, approver Eli,
         valid approvalTimestamp, and valid expiry or null.
-      - Allow stage:audit exemptions with unique GitHub Advisory IDs and a valid expiry.
-      - Allow an optional unique paths array of repository-relative paths in each exemption.
+      - For stage:audit, require unique GitHub Advisory IDs and an expiry date.
+      - Allow unique repository-relative paths only in convention exemptions.
       - Allow advisory IDs only for stage:audit exemptions.
       - Require advisory IDs and omit paths for stage:audit exemptions.
       - Allow only listed advisories in audit findings with high severity or above.
@@ -37,15 +37,16 @@ directives:
       - Let ** match zero or more path segments.
       - Apply each path exemption only to its named rule.
       - Apply path exemptions to checks that read the Git index.
-      - Skip the rule and child checks when paths are omitted or empty.
+      - For convention exemptions without paths, skip the rule and its children.
+      - Apply the same scope to an empty paths array.
       - Skip listed paths only in the named rule's check.
     examples:
       - '{"id":"E-38","apply":["general"],"exempt":[]}'
       - >-
-        Narrow: {"ruleId":"E-0.1.4.1.3","paths":["src/legacy.mjs"],"reason":"Migration",
+        Narrow: {"ruleId":"E-0.1.0.1.11","paths":["src/legacy.mjs"],"reason":"Migration",
         "approver":"Eli","approvalTimestamp":"2026-01-01T00:00:00Z","expiry":null}
       - >-
-        Whole rule: {"ruleId":"E-0.1.4.1.3","paths":[],"reason":"Migration",
+        Whole rule: {"ruleId":"E-0.1.0.1.11","paths":[],"reason":"Migration",
         "approver":"Eli","approvalTimestamp":"2026-01-01T00:00:00Z","expiry":null}
     donts:
       - Do not add unknown eliware keys.
@@ -62,10 +63,15 @@ directives:
       - Define a scoped @eliware name, nonempty description, no more than 20 unique
         nonempty keywords, and boolean private.
       - Require Node.js 26 or newer with package.json.engines.node set to ">=26".
-      - Use the canonical author, repository, homepage, license, module type, and Node.js
-        metadata shown in the example.
+      - Set type to module and license to MIT.
+      - Use `Eliware <eliware@eliware.org>` for author.
+      - Set repository.type to git.
+      - Set repository.url to `git+https://github.com/eliware/<repo>.git`.
+      - Set homepage to `https://github.com/eliware/<repo>#readme`.
+      - Replace <repo> with the repository name without the scope.
       - Set package.json.bugs.url to the matching GitHub repository issues URL.
-      - Use numeric `MAJOR.MINOR.PATCH` matching the applied convention version.
+      - Use numeric `MAJOR.MINOR.PATCH` without leading zeros.
+      - Match the major and minor numbers to the bundled convention version.
       - Keep each Node.js dependency current. The outdated stage must report newer releases
         without failing validation.
       - Use the MIT license text with Copyright (c) 2026 Eliware.
@@ -92,9 +98,10 @@ directives:
 
   - id: E-0.1.0.1.15
     dos:
-      - Do not use CommonJS module syntax in maintained implementation.
+      - Use native ESM in maintained implementation.
     donts:
       - Do not use CommonJS package entrypoints or exports.
+    examples:
       - /eliware/workspace-template/package.json
 
   - id: E-0.1.0.1.16
@@ -109,11 +116,11 @@ directives:
 
   - id: E-0.1.0.1.2
     dos:
-      - Start AGENTS.md with the exact title shown in the example.
-      - Include all required headings shown in the example.
+      - Start AGENTS.md with `# AGENTS.md`.
+      - Use the base and selected profile headings in ordering/agents-sections.yaml.
       - Give each required section some text.
-      - Include the literal markers Node.js 26 and native ESM and all required shared
-        validation command.
+      - Include the literal markers Node.js 26 and native ESM.
+      - List npm test, npm run lint, npm run audit, npm run format and npm run format:check.
     donts:
       - Do not omit or rename a required heading.
       - Do not create README.md in .knit/.
@@ -121,7 +128,7 @@ directives:
   - id: E-0.1.0.1.3
     dos:
       - Use the README header and footer order in ordering/readme-sections.yaml.
-      - Use the canonical README header order in ordering/readme-sections.yaml.
+      - Include each shared heading once before the first applicable profile section.
       - Use the exact package.json.name for title text. Format it with `##
         @eliware/<repo-name>` followed by badges on the same line.
       - Use the npm, License, and CI badges in that order. Include npm only when
@@ -129,7 +136,7 @@ directives:
       - For repositories that apply the private profile, use the private License badge and
         package.json.license as its message.
       - For repositories without the private profile, use the public License badge.
-      - Use the exact brand image, badge targets, and title markers shown in the examples.
+      - Use headerTemplates from ordering/readme-sections.yaml for the brand, badges and title.
       - Include all sections resolved from package.json.eliware.apply and
         ordering/readme-sections.yaml.
       - Give each required README section some text.
@@ -144,9 +151,12 @@ directives:
         in the header or footer.
       - Include the exact package description in the header.
       - Link specs/README.md from a content section.
-      - Use the exact License section and link text shown in the examples.
-      - Use the exact Support text shown in the examples.
-      - Use Links labels and targets from ordering/readme-sections.yaml.
+      - Use licenseLink from ordering/readme-sections.yaml in the License section.
+      - From 27.0.0, set licenseLink and the README label to `[MIT © eliware](LICENSE)`.
+      - Preserve the legal text in LICENSE.
+      - Use supportBlock from ordering/readme-sections.yaml without edits.
+      - Use linksSectionOrder from ordering/readme-sections.yaml for the Links labels.
+      - Match link targets to the package, repository and organization.
       - Include npm in Links only when package.json.eliware.apply includes npm-published.
       - Keep the Links section to canonical links in order.
     donts:
@@ -201,7 +211,9 @@ directives:
 
   - id: E-0.1.0.1.5
     dos:
-      - For consumer repositories, use the five shared scripts from the examples.
+      - For consumers, set scripts.test to `eliware-test`.
+      - Set lint, format, format:check and audit to the corresponding commands in the example.
+      - For @eliware/test itself, replace the executable with `node bin/eliware-test.mjs`.
       - Run `npm test` for aggregate validation with lint and format checks.
       - Give other scripts nonempty commands.
       - Put local validator files called by package scripts under scripts/.
@@ -211,10 +223,10 @@ directives:
         or audit.
       - Allow package scripts to call installed tools directly.
       - Check direct local script invocations in package scripts.
-      - Do not require scripts/ when package scripts do not call local validator files.
+      - Require scripts/ for local validators only when package scripts call them.
       - Pass lint with zero errors and warnings.
       - Keep .mjs, .json, .yml, .yaml, and .md files valid and formatted to match examples.
-      - Match package.json.prettier to its example.
+      - Match package.json.prettier to the JSON example in this rule.
       - Use package.json.prettier for all formatting settings.
     donts:
       - Do not replace shared scripts with checks that omit required stages.
@@ -227,6 +239,14 @@ directives:
       - Do not allow inline workspace logic to bypass source and test rules.
       - Do not parse shell wrappers or command chains to find script paths.
     examples:
+      - >-
+        {"lint":"eliware-test --lint","format":"eliware-test --format",
+        "format:check":"eliware-test --format-check","audit":"eliware-test --audit"}
+      - >-
+        {"printWidth":100,"tabWidth":2,"useTabs":false,"semi":true,"singleQuote":false,
+        "quoteProps":"as-needed","jsxSingleQuote":false,"trailingComma":"all",
+        "bracketSpacing":true,"bracketSameLine":false,"arrowParens":"always",
+        "proseWrap":"preserve","endOfLine":"lf"}
       - 'Pass: "report": "node scripts/report.mjs" with a tested source module.'
       - 'Pass: "report": "installed-tool --help" for a tool-only alias.'
       - 'Fail: "report": "node -e runBusinessLogic()" in a workspace.'
@@ -236,7 +256,7 @@ directives:
       - "Keep exactly one YAML file in .knit/: .knit/deploy.yaml."
       - If a push or tag deployment list is set, use an array.
       - Allow empty deployment lists when no target requires commands.
-      - Check parsed push and tag deployment lists for the retired exact target `dev`.
+      - Reject the exact target `dev` in push and tag deployment lists.
       - Report the affected event, deployment, and retired target.
       - Accept valid targets and paths that contain `dev`.
       - Set timeoutMs to an integer from 1 to 300000 when a deployment specifies a timeout.
@@ -246,7 +266,7 @@ directives:
       - Allow declared package scripts to call installed tools.
     donts:
       - Do not require a command prefix.
-      - Do not reject targets or paths because they contain `dev`.
+      - Do not reject other targets or paths because they contain `dev`.
       - Do not include npm publication or explicit GHCR image-publication commands.
       - Do not run undeclared package scripts.
     examples:
@@ -262,7 +282,10 @@ directives:
     dos:
       - Apply this rule's CI job and command requirements only to ci.yaml.
       - Keep one ci.yaml document in .github/workflows/.
-      - Enable push and `pull_request` events for main.
+      - Enable push and `pull_request` events for main in the workflow.
+      - Check event names only in the workflow file.
+      - Use the private runner when the private profile applies.
+      - Without the private profile, use the public runner.
       - Set repository-and-ref concurrency with cancel-in-progress true.
       - Set workflow and validation-job permissions to contents read only.
       - Run public validation on ubuntu-latest and private validation on centos10-node26.
@@ -284,8 +307,7 @@ directives:
       - Allow `echo` or `printf` only when commands report literal text.
       - Allow shell operators as text only inside quoted arguments.
       - Use single quotes for literal dollar signs and double quotes without expansion.
-      - Do not set environment, shell, or working-directory overrides on required install
-        and test steps.
+      - Use the default environment, shell and working directory for npm ci and npm test.
       - Accept inline lists and indented YAML lists with matching values.
     donts:
       - Do not repeat an aggregate validation stage after `npm test`.
@@ -313,15 +335,14 @@ directives:
       - Use name, **/name, or **/name/** patterns.
       - Ignore .DS_Store and Thumbs.db.
       - Keep tracked and staged files unignored by the root .gitignore.
-      - Do not include symlinks in tracked paths.
       - Allow only .env.example in tracked environment files.
       - Reject tracked .env and .env.<name> files. Allow .env.example.
       - Reject paths with a component named id_rsa, secret, secrets, credential,
         credentials, token, or tokens.
       - Reject files with .pem, .key, .p12, or .pfx extensions.
       - Use only the root .gitignore.
-      - Do not add nested .gitignore files.
     donts:
+      - Do not add nested .gitignore files.
       - Do not add ignored files or symlinks to the Git index.
       - Do not ignore package.json.
 
@@ -378,7 +399,7 @@ directives:
       - Skip template literals with expressions and all other JavaScript string values.
       - "Check Markdown, plain-text, YAML, JSON, JavaScript, and JSX files with these
         extensions: `.md`, `.txt`, `.yaml`, `.yml`, `.json`, `.mjs`, `.js`, and `.jsx`."
-      - Do not check other file extensions.
+      - Skip other file extensions.
       - "Check these JSON prose fields: `description`, `title`, `purpose`,
         `boundaries`, `prerequisites`, `steps`, `prompt`, `message`, `help`, `summary`,
         `note`, `notes`, and `content`."
@@ -387,7 +408,7 @@ directives:
       - Exclude code blocks, code spans, and link destinations from word counts.
       - Match dictionary entries in uppercase or lowercase, at whole-word or exact-phrase
         boundaries.
-      - Do not match a dictionary term in a hyphenated compound.
+      - Skip dictionary terms inside hyphenated compounds.
       - Show each match, its file, line, and suggested alternatives.
       - Tell writers that alternatives are examples, not requirements.
       - Tell writers to rewrite each sentence without the listed term.
@@ -416,7 +437,8 @@ directives:
     dos:
       - Keep RELEASE_NOTES.md.
       - Link RELEASE_NOTES.md from README.md Usage.
-      - Use the exact level-one title and level-two entry formats shown.
+      - Use `# Release Notes` and `## MAJOR.MINOR.PATCH — YYYY-MM-DD` for the title and entries.
+      - Fold changes from untagged drafts into the current entry above the last tagged release.
       - Use versioned level-two entries only.
       - Keep one or more versioned release entries.
       - Match the newest versioned entry with package.json.version.
@@ -441,21 +463,18 @@ directives:
 
   - id: E-0.1.0.1.17
     dos:
-      - Keep implementation in src/ and launchers in bin/.
-      - Put implementation modules in src/. Put launchers in bin/.
+      - Put implementation modules in src/.
+      - Use bin/ for launchers unless the workspace or infrastructure profile requires scripts/.
       - Allow package-script validator files under scripts/.
       - Put tests in tests/, fixtures in test-fixtures/, and examples in
         examples/.
       - Apply source and test rules to shared modules and executable code.
-      - Keep application launchers in bin/ and workspace launchers in scripts/.
       - Mirror each src/ .mjs file with exactly one same-path tests/ .test.mjs file.
-      - Export no more than one method from each implementation module.
-      - Use a default export for that method.
+      - Except for public library entrypoints under E-0.1.3.1.2, export at most one method.
+      - For a single method, use a default export.
       - Keep helper methods private to the implementation module.
       - Allow public barrels only in libraries under E-0.1.3.1.2.
       - Normalize barrel paths before matching package.json targets.
-      - Mark barrels public only when their paths match package.json targets.
-      - Limit public barrel paths to main, bin, or exports targets.
       - Give each test file a matching source path and an executable Jest test callback.
       - Keep unmatched fixtures, snapshots, generators, and test support in root
         test-fixtures/.
@@ -482,7 +501,9 @@ directives:
 
   - id: E-0.1.0.1.18
     dos:
-      - Run required Jest tests through eliware-test with the exact configuration shown.
+      - For repositories with executable code, run Jest through eliware-test.
+      - Use only the five package.json.jest keys in the JSON example.
+      - For configuration-only repositories without code, omit the Jest requirement.
       - Apply test-tool allowances from specs/directives.yaml only to @eliware/test.
       - Allow developers to edit test source and assertions for approved behavior.
       - Verify test isolation during development.
@@ -509,6 +530,11 @@ directives:
       - Do not require separate human approval for test isolation.
     examples:
       - /eliware/application-template/package.json
+      - >-
+        {"testEnvironment":"node","testMatch":["**/tests/**/*.test.mjs"],
+        "collectCoverageFrom":["src/**/*.mjs"],"coverageReporters":["text","json-summary"],
+        "coverageThreshold":{"global":{"branches":100,"functions":100,"lines":100,
+        "statements":100}}}
       - Developers may change an expected error message. Running tests must mock file writes.
 
   - id: E-0.1.0.1.19
@@ -534,8 +560,8 @@ directives:
       - >-
         Do not infer a project reference from a standalone word, capitalization, heading, or
         generic context.
-      - Do not log repository names or SQL details.
-      - Do not invoke the repo-map CLI or query other repository fields.
+      - Do not print the repository list or SQL details.
+      - For name checks, do not invoke the repo-map CLI or query unrelated fields.
     examples:
       - "Reject `@Eliware/Test` and accept `@eliware/test`."
       - "Reject `**@eliware/Test**` and `*@eliware/Test*` once each."

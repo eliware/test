@@ -4,15 +4,21 @@ directives:
   - id: E-0.1.11.1.0
     dos:
       - Add a GHCR publication section to AGENTS.md.
-      - Include the exact Usage markers shown with package-derived image identity and
-        version.
+      - In that section, use the four literal lines in the examples.
+      - Replace <name> with package.json.name without the @eliware/ scope.
+      - Replace <version> with package.json.version.
       - Use only version tags because the canonical workflow does not publish latest.
     donts:
       - Do not use stale identity markers.
       - Do not list latest as a supported tag.
     examples:
       - /eliware/application-template/AGENTS.md
-      - /eliware/application-template/README.md
+      - "Image: ghcr.io/eliware/<name>"
+      - "Pull command: docker pull ghcr.io/eliware/<name>:v<version>"
+      - "Supported tags: vMAJOR.MINOR.PATCH"
+      - >-
+        Deployment boundary: Publication does not deploy. Use an immutable version tag and
+        record its SHA-256 digest.
 
   - id: E-0.1.11.1.1
     dos:
@@ -23,9 +29,9 @@ directives:
       - Compare the pushed image digest with the immutable registry digest.
       - Inspect the image by its immutable digest and add the digest to the workflow summary.
       - Match the workflow byte for byte with the template for the repository profile.
-      - For public repositories, use specs/workflows/ghcr.yaml.
-      - For private repositories, use specs/workflows/ghcr-private.yaml.
-      - For private publication, run configure-buildx and select the arc-buildkit builder.
+      - Without the private profile, use specs/workflows/ghcr.yaml.
+      - With the private profile, use specs/workflows/ghcr-private.yaml.
+      - With the private profile, run configure-buildx and select the arc-buildkit builder.
       - Include line endings and the final newline in each match.
       - Keep both templates in the @eliware/test package.
       - Compare workflow content locally without publishing an image.

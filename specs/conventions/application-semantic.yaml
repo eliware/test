@@ -7,7 +7,7 @@ directives:
         values listed in README.md, linked documents, or package metadata.
       - Keep documentation current and complete for those workflows and values.
       - Distinguish runtime settings from metadata and deployment configuration.
-      - Document when runtime configuration is missing.
+      - If the application has no runtime settings, state that in Configuration.
       - Describe each environment variable, default, option, and required or optional
         status declared by code or configuration schemas.
       - For each environment variable in code or schemas, show its name, default, and
@@ -47,10 +47,9 @@ directives:
       - Keep launchers simple.
       - Remove superseded compatibility branches, aliases, and fallbacks.
       - When application code imports a shared export, add `@eliware/common` as a direct dependency.
-      - Import logging, redaction, signal, error, path, and Snowflake utilities from
-        `@eliware/common`.
-      - Use shared redaction, structured logging, path, and Snowflake utilities from
-        `@eliware/common`.
+      - Except for `@eliware/test`, use `@eliware/common` for shared utilities.
+      - Exclude `@eliware/test` from the signal and error handler requirements.
+      - Apply the shared utility rule to logging, redaction, path and Snowflake functions.
       - When the runtime supports process signals, call `registerSignals` from
         `@eliware/common/signals`.
       - When the runtime supports process error events, call `registerHandlers` from
@@ -58,7 +57,6 @@ directives:
       - When signal handling requires cleanup, connect the signal shutdown callback to
         repeatable application shutdown.
       - When consumers accept Snowflake IDs, prefer them to UUIDs.
-      - Use functions from `@eliware/common`.
       - Allow the `@eliware/test` repository to use direct dependencies on lower-level
         packages because it is the dependency root.
       - Test outputs and side effects stated in documentation or workflow contracts.

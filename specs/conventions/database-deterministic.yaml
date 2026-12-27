@@ -9,8 +9,7 @@ directives:
       - Use MYSQL_READHOST and MYSQL_READPORT for an optional read replica.
       - Use the same names in every repository.
       - For Cloudflare D1, use the configured binding without MySQL credentials.
-      - Declare each referenced connection variable in .env.example.
-      - Declare each MySQL connection variable once.
+      - Declare each referenced MySQL connection variable once in .env.example.
       - Use empty values for credentials in .env.example.
       - Check static environment names in src/, bin/, and scripts/.
       - Check names in .env.example when the file exists.
@@ -18,7 +17,7 @@ directives:
       - Do not use database connection URLs or connection strings in environment settings.
       - Do not use other names for these settings.
       - Do not add repository or application names to MySQL connection variables.
-      - Do not require database settings when code has no MySQL settings.
+      - Without MySQL access, do not require MySQL settings or a MySQL example file.
       - Do not store credentials in .env.example.
     examples:
       - "Pass: MYSQL_HOST, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE."

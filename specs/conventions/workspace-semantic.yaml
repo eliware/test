@@ -19,10 +19,10 @@ directives:
       - Keep project commands and project file paths relative to the target checkout.
       - Require the root `.gitignore` to cover private runtime records inside the checkout.
       - Keep private runtime records out of Git.
-      - Do not require CI to read private runtime records.
       - Examine launchers for business logic outside tested source modules.
       - Compare each launcher with its source module and tests.
     donts:
+      - Do not require CI to read private runtime records.
       - Do not claim authority that the assigned scope does not grant.
       - Do not maintain a competing company-wide task tracker.
       - Do not require private messages or prior conversation to follow a skill.

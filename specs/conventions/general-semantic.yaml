@@ -5,6 +5,8 @@ directives:
     dos:
       - Describe repository purpose, scope, and boundaries from package metadata,
         maintained code, and canonical repository documents.
+      - Push changes directly to main.
+      - Keep workflow event settings separate from contributor instructions.
       - Use package.json keywords for GitHub topic sync.
       - Use each keyword to name a package purpose, platform, protocol, technology, or
         subject that code and package behavior provide.
@@ -41,9 +43,9 @@ directives:
       - Describe each user-visible change in RELEASE_NOTES.md.
       - List breaking changes, migration steps, and `Security` changes shown by repository
         changes.
-      - Compare RELEASE_NOTES.md with changes since the prior repository tag.
-      - Update each GitHub Action to its latest major version when Eli learns about a
-        newer major version.
+      - Compare RELEASE_NOTES.md with changes since the prior tagged release.
+      - Use the action versions in the canonical CI order and publication workflows.
+      - Update shared requirements before adopting a different major version.
       - Write `eliware` and official project names in lowercase in reader-facing prose.
       - >-
         When you name a project, use `@eliware/<repository>` with its lowercase
@@ -52,8 +54,7 @@ directives:
         Use ordinary words for general concepts, and preserve third-party names, role titles, and
         technical identifiers.
       - >-
-        Ask semantic reviewers to resolve ambiguous names, missing qualifiers, and informal
-        references.
+        Resolve unclear project names from package metadata and explicit link targets.
       - Use Enterprise Linux as the default platform for server workloads.
       - >-
         When a project does not support Windows, remove Windows-only branches, dependencies,
@@ -62,10 +63,11 @@ directives:
         Preserve Windows support when a project explicitly supports Windows clients, hosts,
         or integrations.
     donts:
+      - Do not create pull requests or use branches other than main.
+      - Do not create tags manually for validation or publication.
       - Do not use misleading identities, stale instructions, or unsupported package claims.
       - Do not require a fixed keyword list or all query terms.
-      - Do not add private repository links or more public branding to repository
-        READMEs.
+      - Do not link to other private repositories or add more branding in README.md.
       - Do not confuse npm publishability with source-hosting visibility.
       - Do not claim that unpublished versions are available.
       - Do not omit user-impacting changes from RELEASE_NOTES.md.

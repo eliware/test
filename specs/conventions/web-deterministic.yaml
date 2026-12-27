@@ -7,7 +7,7 @@ directives:
       - Add Routes, Assets, Development server, Build, and Deployment sections to
         README.md.
       - Require the Build section for the canonical Webpack build.
-      - Use Not used for other sections only when the section does not apply.
+      - For other web sections that do not apply, use the literal text `Not used`.
     donts:
       - Do not omit web-specific headings.
     examples:
