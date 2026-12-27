@@ -19,7 +19,7 @@ Validation continues, and the timeout does not change the aggregate exit code.
 If npm audit fails, the CLI reports severity counts and advisory details from npm's JSON report.
 Use an approved `stage:audit` exemption to allow listed advisory IDs until its expiry date.
 
-An expired exemption stops validation before the audit and Jest stages.
+An expired exemption stops validation before any stage starts.
 An approved audit exemption suppresses matching advisories without printing a warning.
 
 The audit omits development dependencies and rejects any unlisted issue at or above high severity.
@@ -37,10 +37,8 @@ These findings do not fail validation.
 If the command cannot run or its output is invalid, validation fails with exit code 8.
 
 The CLI waits until all four stages complete.
-If any stage fails, the CLI skips the remaining checks and Jest.
-
-If all four stages pass, the CLI runs the enabled package stages and convention checks at the
-same time:
+After those stages pass or fail, the CLI runs enabled package stages and convention checks at
+the same time:
 
 1. Package check when `npm-published` applies.
 2. Typecheck when `library` applies.

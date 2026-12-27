@@ -11,6 +11,7 @@
 - Align the package and convention specifications with version 27.0.
 - Use lowercase `eliware` in the package description and canonical license link.
 - Document the internal Jest console report path in the validation guide.
+- Clarify validation stage order and expired-exemption behavior in the validation guide.
 - Clarify that developers may edit test source while test runs must mock file writes.
 - Document the 26.x to 27.0.0 README license label migration and test both labels.
 
