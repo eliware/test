@@ -117,6 +117,10 @@ The CLI saves redacted Jest output as plain text in `jest.log` under the resolve
 The file does not contain harness progress records.
 On failure, the CLI shows the failed suite and its assertion or error details.
 
+The CLI sets `ELIWARE_TEST_JEST_CONSOLE_REPORT` for its Jest process to the
+`jest-console-events.json` file in the resolved coverage directory. Do not set this internal
+variable directly.
+
 The package lock check accepts a transitive version outside its parent range when a root override selects that version.
 It checks that the locked version satisfies the override.
 Scoped overrides follow dependency paths when npm hoists packages.

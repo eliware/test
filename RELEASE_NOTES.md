@@ -10,6 +10,7 @@
 - Clarify test isolation, file write mocks, and shared container smoke guidance.
 - Align the package and convention specifications with version 27.0.
 - Use lowercase `eliware` in the package description and canonical license link.
+- Document the internal Jest console report path in the validation guide.
 
 ### Fixed
 
