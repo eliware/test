@@ -1,5 +1,19 @@
 # Release Notes
 
+## 27.0.0 — 2026-12-27
+
+### Changed
+
+- Organize harness requirements into focused specifications for planning, profiles, execution, reporting, packaging, and verification.
+- Clarify profile prerequisites, prohibited combinations, and shared convention requirements.
+- Collect package and convention failures before skipping Jest after an initial failure.
+- Clarify test isolation, file write mocks, and shared container smoke guidance.
+- Align the package and convention specifications with version 27.0.
+
+### Fixed
+
+- Keep validation behavior aligned with the updated harness directives and verification scenarios.
+
 ## 26.0.0 — 2026-12-25
 
 ### Changed

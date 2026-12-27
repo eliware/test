@@ -1,4 +1,4 @@
-version: "26.0"
+version: "27.0"
 description: Profile composition and shared checks.
 directives:
   - id: E-0.0.11

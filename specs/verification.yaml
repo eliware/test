@@ -1,4 +1,4 @@
-version: "26.0"
+version: "27.0"
 description: Verification scenarios for the public command and the validation stages.
 directives:
   - id: E-0.0.13

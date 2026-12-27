@@ -1,4 +1,4 @@
-version: "26.0"
+version: "27.0"
 description: Defines CI step order. Private runners omit setup-node and install-npm.
 orders:
   validationSteps:

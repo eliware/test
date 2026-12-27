@@ -1,4 +1,4 @@
-version: "26.0"
+version: "27.0"
 description: Defines deterministic repository requirements for eliware npm publication.
 directives:
   - id: E-0.1.10.1.0
