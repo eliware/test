@@ -20,6 +20,13 @@ test("requires the exact canonical footer", () => {
     }),
   ).toBeNull();
 });
+test("accepts the 27.0 label and rejects the 26.x label", () => {
+  const readme = `## Support\n${support}\n## Links\n${links}\n## License\n${license}`;
+  expect(validateReadmeLinks(readme, pkg)).toBeNull();
+  expect(validateReadmeLinks(readme.replace(license, "[MIT © Eliware](LICENSE)"), pkg)).toContain(
+    "README.md License must contain the exact MIT link.",
+  );
+});
 test("requires the npm link only for npm-published repositories", () => {
   const npmLinks = links.replace(
     `- [Discord](${invite})`,

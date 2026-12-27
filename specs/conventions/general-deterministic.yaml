@@ -152,6 +152,8 @@ directives:
       - Include the exact package description in the header.
       - Link specs/README.md from a content section.
       - Use licenseLink from ordering/readme-sections.yaml in the License section.
+      - For 26.x convention validation, preserve the legacy label `[MIT © Eliware](LICENSE)`.
+      - Before switching to 27.0.0, replace the legacy label with `[MIT © eliware](LICENSE)`.
       - From 27.0.0, set licenseLink and the README label to `[MIT © eliware](LICENSE)`.
       - Preserve the legal text in LICENSE.
       - Use supportBlock from ordering/readme-sections.yaml without edits.

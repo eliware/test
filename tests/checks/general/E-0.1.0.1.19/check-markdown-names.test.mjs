@@ -69,6 +69,9 @@ test("checks company spelling in visible labels and preserves exact required tex
       "Runs Eliware checks.",
     ),
   ).toEqual(['README.md:1: "Eliware" should be "eliware".']);
+  expect(checkMarkdownNames("README.md", "[MIT © Eliware](LICENSE)\n", new Set())).toEqual([
+    'README.md:1: "Eliware" should be "eliware".',
+  ]);
 });
 
 test("accepts canonical labels and leaves unrelated text and links alone", () => {
