@@ -2,22 +2,25 @@
 
 ## 27.0.0 — 2026-12-27
 
+### Added
+
+- Organize harness requirements into focused specifications for CLI modes, coverage, execution, inventory, Jest, packaging, planning, profiles, reporting, and verification.
+
 ### Changed
 
-- Organize harness requirements into focused specifications for planning, profiles, execution, reporting, packaging, and verification.
-- Clarify profile prerequisites, prohibited combinations, and shared convention requirements.
-- Collect package and convention failures before skipping Jest after an initial failure.
-- Clarify test isolation, file write mocks, and shared container smoke guidance.
 - Align the package and convention specifications with version 27.0.
-- Use lowercase `eliware` in the package description and canonical license link.
-- Document the internal Jest console report path in the validation guide.
-- Clarify validation stage order and expired-exemption behavior in the validation guide.
-- Clarify that developers may edit test source while test runs must mock file writes.
-- Document the 26.x to 27.0.0 README license label migration and test both labels.
+- Require lowercase `eliware` in package descriptions and Markdown project references.
+- Clarify that developers may edit test source while tests must mock file writes.
+- Clarify validation guidance for stage order and expired exemptions.
+- Update AJV to 8.21.0 and minimatch to 11.0.28.
 
-### Fixed
+### Breaking changes
 
-- Keep validation behavior aligned with the updated harness directives and verification scenarios.
+- Require the README license label `[MIT © eliware](LICENSE)` for version 27.0.0.
+
+### Migration
+
+- Before upgrading from 26.x, change `[MIT © Eliware](LICENSE)` to `[MIT © eliware](LICENSE)`. Keep the legal text in `LICENSE`.
 
 ## 26.0.0 — 2026-12-25
 
