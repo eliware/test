@@ -1,0 +1,29 @@
+version: "26.0"
+description: Package contents and consumer smoke tests.
+directives:
+  - id: E-0.0.10
+    dos:
+      - Use npm pack with scripts disabled, JSON output and dry-run mode for --pack.
+      - Check the manifest against package.json.files and the selected publication rules.
+      - Reject credentials, lockfiles, tests, fixtures and build output in the package.
+      - Keep --pack for local package-content validation only.
+      - Set this package's pack command to node bin/eliware-test.mjs --pack.
+      - Provide opt-in smoke execution through npm run smoke -- --target
+        <repository-path>.
+      - Support smoke from the source checkout or installed harness directory.
+      - Resolve source and target before changes.
+      - Require an existing consumer with dependencies installed.
+      - Pack the harness.
+      - Install that exact tarball with npm install --no-save --package-lock=false.
+      - Verify installed resolution and version.
+      - In smoke mode, run the consumer's npm test after tarball installation and
+        verification.
+    donts:
+      - Do not install tarballs during --pack.
+      - Do not run consumer suites during --pack.
+      - Do not accept targets that resolve to the source checkout or its child directories.
+      - Do not rewrite dependency declarations or regenerate consumer lockfiles.
+      - Do not change system-wide links, create worktrees, run profile matrices, or
+        align consumers.
+    examples:
+      - "npm run smoke -- --target ../disposable-consumer"

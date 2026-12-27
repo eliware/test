@@ -1,0 +1,40 @@
+version: "26.0"
+description: Repository files and input limits.
+directives:
+  - id: E-0.0.5
+    dos:
+      - Find tracked and untracked files in each declared scope.
+      - Skip Git-ignored paths during ordinary discovery at every depth.
+      - Exclude .git, node_modules, coverage, dist, build, artifacts and test-results
+        directories from ordinary repository discovery.
+      - Traverse directories iteratively.
+      - Keep paths and resource use bounded.
+      - Parse all documents in generic YAML streams.
+      - Reject YAML files larger than 100000 UTF-8 bytes before parsing.
+      - Reject YAML lines longer than 100 characters. Do not count line endings.
+      - Set the YAML alias expansion limit to 100 for each document.
+      - Report the file path, observed value, and required limit for each YAML limit
+        failure.
+      - Inspect supported README links that are not in code spans or fenced blocks.
+      - Support inline Markdown links and images.
+      - Support full link definitions and quoted HTML href and src attributes.
+      - Limit specification discovery to 10000 entries and 128 directory levels.
+      - Support angle-bracket HTTP, HTTPS, and mailto links.
+      - Resolve local targets in the checkout and local Markdown fragments against
+        headings and HTML IDs.
+      - Validate lockfile dependency-map shapes and references locally.
+      - Resolve linked lockfile entries through their declared target package paths.
+      - Inspect ignored tracked paths and symlink modes through the Git index.
+      - Fail a check when a required local input or Git index cannot be read.
+    donts:
+      - Do not parse YAML above the stated byte, line, or alias limits.
+      - Do not add a second memory cap for YAML parsing.
+      - Do not reject valid YAML streams solely for containing multiple documents.
+      - Do not use unsupported Markdown extensions or structured-data paths to identify
+        documentation links.
+      - Do not fetch external documentation targets or fragments.
+      - Do not contact registries while validating lockfiles.
+      - Do not resolve symlink targets to determine tracked symlink status.
+    examples:
+      - "git ls-files --cached --stage -z"
+      - "Git index mode 120000 identifies a tracked symlink."

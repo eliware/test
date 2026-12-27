@@ -1,0 +1,52 @@
+version: "26.0"
+description: Coverage reports and directory locks.
+directives:
+  - id: E-0.0.8
+    dos:
+      - Under a shared root, use GITHUB_REPOSITORY as owner/repository.
+      - Require reports from the current run for the selected source files.
+      - For each metric, divide covered entries by all applicable entries.
+      - Apply each required threshold separately to statements, branches, functions and lines.
+      - Default to the consumer's coverage directory when ELIWARE_TEST_COVERAGE_ROOT is missing.
+      - When the root is set, require an absolute path and a valid GITHUB_REPOSITORY.
+      - Resolve the repository directory under the configured root.
+      - Reject traversal and symbolic links before writing coverage data.
+      - Delete prior reports before Jest runs. Preserve the cache, lock and timing log.
+      - Write coverage reports, logs and Jest arguments to the resolved directory.
+      - Get the directory lock before cleanup or log access.
+      - Record the lock ID, host, process and heartbeat.
+      - Refresh the heartbeat every 5 seconds.
+      - Wait a maximum of 180 seconds in all environments. Check the lock every 5 seconds.
+      - After 15 seconds without a heartbeat, verify local owner termination under the guard.
+      - Serialize lock changes and verify ownership before release.
+      - Keep the lock when child termination cannot be confirmed.
+      - Write Jest console output while Jest runs.
+      - Keep real files read-only during test execution.
+      - Use unit tests with mocked filesystem or process results for file and process
+        behavior.
+      - Keep current-run coverage reports and Jest output after Jest completes.
+      - Keep incomplete Jest output after a timeout or forced stop.
+      - Read coverage data from the resolved directory.
+      - Validate maps and counters against source-derived Istanbul instrumentation.
+      - Accept empty maps only when the matching instrumentation shape is empty.
+      - Count positively executed entries for coverage without weighting execution
+        frequency.
+      - Report file metrics, uncovered lines, and available statement, branch, and
+        function details.
+      - Include guidance to extend tests or refactor when needed for testability.
+    donts:
+      - Do not merge candidates or select them by recency.
+      - Do not combine coverage reports or validation output with test
+        side effects.
+      - Do not delete current-run coverage reports or Jest output after Jest completes.
+      - Do not delete the current-run timing log before or after Jest runs.
+      - Do not preserve or restore prior coverage reports.
+      - Do not remove locks based on age or a remote process ID alone.
+      - Do not create validation or smoke temporary files in system temp or user
+        folders.
+      - Do not let test code create files or directories.
+      - Do not use temporary fixture repositories in tests.
+      - Do not use in-memory filesystems in tests.
+      - Do not accept omitted instrumentation entries or unmatched map and counter
+        keys.
+      - Do not convert failures to an exit code or one percentage.

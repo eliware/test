@@ -13,7 +13,6 @@ directives:
       - Use a mutable latest alias only when publication policy allows it.
       - Compare image claims with workflow files, build definitions, package metadata, and
         deployment documentation.
-      - Link the shared container smoke procedure in examples.
       - Keep configured startup checks when an image can start without external services.
       - >-
         For eligible externally dependent images, prove an offline function and the exact

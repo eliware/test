@@ -484,6 +484,8 @@ directives:
     dos:
       - Run required Jest tests through eliware-test with the exact configuration shown.
       - Apply test-tool allowances from specs/directives.yaml only to @eliware/test.
+      - Allow developers to edit test source and assertions for approved behavior.
+      - Verify test isolation during development.
       - Use mocked file-system calls in each test suite.
       - Mock file-handle write methods or inject mocked file handles.
       - Allow network requests to localhost only.
@@ -495,7 +497,7 @@ directives:
       - Check test syntax, configuration, and detectable tool use.
       - Keep passing test runs without console or child-command output.
     donts:
-      - Do not modify files in tests.
+      - Do not let running tests modify real files.
       - Do not access external network services in tests.
       - Do not launch OS commands or command-line tools in tests.
       - Do not use wall-clock waits, sleeps, or uncontrolled timers in tests.
@@ -504,9 +506,10 @@ directives:
       - Do not use a different coverage engine.
       - Do not add more Jest configuration.
       - Do not use production coverage exclusions or Istanbul ignore directives.
-      - Require a human reviewer to verify side-effect isolation.
+      - Do not require separate human approval for test isolation.
     examples:
       - /eliware/application-template/package.json
+      - Developers may change an expected error message. Running tests must mock file writes.
 
   - id: E-0.1.0.1.19
     dos:

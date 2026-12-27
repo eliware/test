@@ -1,0 +1,72 @@
+version: "26.0"
+description: CLI modes and focused tests.
+directives:
+  - id: E-0.0.2
+    dos:
+      - Expose eliware-test through bin/eliware-test.mjs.
+      - Without a mode or test path, run aggregate validation.
+      - Print the installed harness version for --version.
+      - Select only one tool mode for each invocation.
+      - Use Oxlint for --lint and Prettier for both format modes.
+      - Write formatted files only for --format.
+      - For --audit, accept only --no-fund and --no-progress.
+      - For --pack, allow logging options such as --loglevel=error.
+      - Reject changes to package selection, output location or dry-run behavior.
+      - Expose --help, --version, --debug-timing, --lint, --format, --format-check,
+        --audit, and --pack.
+      - Return informational output and exit code 0 for --help and --version without
+        validation.
+      - Require locally active npm 12 or newer before validation.
+      - In this harness package, use node bin/eliware-test.mjs in the five shared
+        scripts.
+      - Accept --debug-timing one time and only before a focused path or tool mode.
+      - Accept only --threads=<positive-count> for lint input.
+      - Validate other mode arguments against documented mode-specific allowlists.
+      - Preserve wrapper-selected formatting behavior, configuration, and required
+        file coverage.
+      - Run audit in aggregate validation.
+      - Expose --audit for audit-only validation.
+    donts:
+      - Do not require npm verification for informational commands.
+      - Do not accept wrapper options after the -- separator.
+      - Do not forward unsupported arguments or let format-check write files.
+      - Do not expose implementation tools or second public commands.
+      - Do not let diagnostic options change selected profiles or stages.
+    examples:
+      - "eliware-test --help"
+      - "eliware-test --debug-timing --lint --threads=2"
+      - "eliware-test --format-check"
+      - "eliware-test --pack"
+
+  - id: E-0.0.3
+    dos:
+      - Accept .test and .spec names with js, jsx, ts, tsx, mjs, cjs, mts or cts extensions.
+      - Resolve every test and its matching source before starting work.
+      - Require regular source files inside the repository without symbolic links.
+      - Reject tool modes with test paths.
+      - After --, reject Jest options that replace selection, configuration, reporters or coverage.
+      - Accept one or more focused test paths through the public CLI in tests/.
+      - Require repository-relative paths.
+      - Reject absolute paths and parent traversal before resolution.
+      - Reject missing, ambiguous, unsupported, or escaping focused paths before
+        unrelated execution.
+      - Skip audit, outdated, pack, typecheck and build during focused validation.
+      - Limit focused discovery, coverage, and diagnostics to all requested test and
+        source paths.
+      - Run lint and format checks only on all requested test and source paths.
+      - Run application or library layout checks only on all requested test and source
+        paths.
+      - Include mirrored-test, source-placement, barrel, and line-limit checks in
+        focused layout validation.
+      - Run other focused checks only when their full rules can use the focused file
+        inventory.
+      - Forward arguments after -- only through the selected invocation contract.
+      - Fail focused formatting when resolution returns no valid paths.
+    donts:
+      - Do not interpret package scripts for test selection.
+      - Do not broaden invalid focus to repository-wide execution.
+      - Do not report unrelated-module coverage failures during focused execution.
+    examples:
+      - "eliware-test tests/example.test.mjs"
+      - "eliware-test tests/first.test.mjs tests/second.test.mjs"
+      - "eliware-test --debug-timing tests/example.test.mjs"

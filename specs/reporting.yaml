@@ -1,0 +1,47 @@
+version: "26.0"
+description: Diagnostics and exit codes.
+directives:
+  - id: E-0.0.4
+    dos:
+      - Report each failure's ID, observed result, and full matching directive.
+      - Include all directive examples and child rules.
+      - List diagnostics in a fixed order.
+      - Use code 0 for success and code 1 for other failures.
+      - Use code 2 for Jest failure, code 3 for unexpected test output, and code 4 for
+        low coverage.
+      - Use 5 for lint, 6 for format, 7 for audit and 8 for outdated command failures.
+      - Use 9 for pack, 10 for typecheck, 11 for build and 12 for convention failures.
+      - Stop before Jest for invalid settings, arguments, or stage selection.
+      - Use the highest applicable failure code without discarding diagnostics.
+      - Report stages in execution.yaml order regardless of which stage finishes first.
+      - Run all convention checks before Jest.
+      - Run Jest only after all earlier stages pass.
+      - Cache each completed stage result for convention checks.
+      - Print an aggregate success summary after clean aggregate validation.
+      - Report the number of convention checks that ran.
+      - Report the number of Jest test suites and tests that ran.
+      - Report zero lint warnings, format issues, audit issues, and pack issues after
+        success.
+      - Report total checks time by subtracting Jest time from validation time.
+      - Report Jest time and total validation time in seconds to three decimal places.
+      - "Put Exit-code: 0 on the final line of the aggregate success summary."
+      - Count Jest test suites and tests from Jest run-complete results.
+      - Count executed convention checks and completed non-Jest stages in the checks total.
+      - Report the same counts and times after clean focused validation.
+      - Report only the selected mode after mode-specific success.
+      - Print the resolved timing log path when validation checks start.
+      - Print the resolved Jest log path only when Jest is about to run.
+    donts:
+      - Do not truncate or paraphrase matched directives.
+      - Do not change public exit semantics incidentally.
+      - Do not show aggregate success when diagnostics or failures occur.
+      - Do not show incidental logs or subprocess output during a clean standard run,
+        except for required log destination lines.
+    examples:
+      - "Aggregate validation passed."
+      - "Checks: 42 | Test suites: 8 | Tests: 120"
+      - "Lint warnings: 0 | Format issues: 0 | Audit issues: 0 | Pack issues: 0"
+      - "Checks time: 1.200s | Jest time: 3.400s | Total time: 4.600s"
+      - "Exit-code: 0"
+      - "Failures retain all diagnostics."
+      - "Failures return the highest applicable exit code."

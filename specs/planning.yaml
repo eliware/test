@@ -1,0 +1,58 @@
+version: "26.0"
+description: Validation plans and exemptions.
+directives:
+  - id: E-0.0.0
+    dos:
+      - Validate package.json.eliware against eliware-schema.yaml before selecting checks.
+      - Reject unknown profiles and duplicate entries.
+      - Load each selected deterministic and semantic pair from specs/conventions/.
+      - Validate directive documents against directives-schema.yaml.
+      - Reject missing implementations for selected deterministic rules.
+      - Reject duplicate exemption IDs and expired approvals before any stage runs.
+      - Require an explicit expiry date or null for each approval.
+      - For stage:audit, require exact advisory IDs and reject paths.
+      - Parse settings and arguments before validation.
+      - Load specs/conventions/ordering/profile-combinations.yaml during preflight planning.
+      - Validate required and prohibited profiles before check discovery.
+      - Require one listed profile when a requiresAny list has values.
+      - Allow an empty requiresAny list without an added requirement.
+      - Fail preflight before check discovery when no listed profile is selected.
+      - Require every repository to select general as a separate planning invariant.
+      - Validate applied profile order with ordering/eliware-apply.yaml.
+      - Match each profile pair's version.
+      - Find profile check modules in src/checks/<profile>/ by directive ID filename.
+      - Find combination check modules in src/checks/shared/ by directive ID filename.
+      - Apply cross-profile rules from these harness directives.
+      - Match each module name, exported ruleId, directive, and reported ID.
+      - Show directive ancestry in check subfolders.
+      - Check exemptions against the full bundled check tree.
+      - For full exemptions, skip the named check and its discovered children.
+      - If paths are missing or empty, apply the waiver to the full rule.
+      - Omit each listed repository-relative path from that rule's file inventory.
+      - Match a path exactly when it has no wildcard.
+      - Let * match in one path segment.
+      - Let ** match zero or more path segments.
+      - Apply path matches only to the named rule.
+      - Apply path matches to checks that read the Git index.
+      - Give each rule only its own path exclusions.
+      - Expose excluded paths to checks that read fixed paths directly.
+      - Query the repo_map database with mysql2 when the user configuration is available.
+      - Skip SQL repository checks when the user configuration is unavailable.
+      - Skip SQL repository checks when the connection or query fails.
+      - Match a SQL repository record to the package's full repository name.
+      - Compare SQL identity, description, keywords, profiles, and exemptions to metadata.
+      - Compare SQL keywords and profiles as unordered sets.
+      - Compare exemption lists without relying on database row order.
+      - Read MySQL settings from the current user's .test/.env file.
+    donts:
+      - Do not infer profiles from repository contents or runtime behavior.
+      - Do not run validation with invalid required settings.
+      - Do not accept duplicate, unknown, malformed, or misprofiled checks.
+      - Do not load profile-combination policy from a consumer repository.
+      - Do not create semantic, advisory, or placeholder check modules.
+      - Do not maintain generated directive copies or a second canonical check
+        registry.
+      - Do not let checks select profiles or apply exemptions.
+      - Do not require SQL repository data when the connection or query fails.
+      - Do not expose database credentials or connection details.
+      - Do not use invalid SQL repository results.

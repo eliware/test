@@ -1,0 +1,37 @@
+version: "26.0"
+description: Stage dependencies and failure handling.
+directives:
+  - id: E-0.0.1
+    dos:
+      - Start enabled lint, format check, audit and outdated stages together.
+      - Wait for all four results before package checks.
+      - After success or failure, run enabled package stages and convention checks together.
+      - Run pack for npm-published, typecheck for library and build for web.
+      - Require a configured direct command for each applicable typecheck or build script.
+      - Disable npm lifecycle hooks for the build.
+      - Wait for both package stages and convention checks before Jest.
+      - Run Jest for application and library profiles.
+      - For other profiles, run Jest when the repository contains code.
+      - Report available dependency updates together as one warning.
+      - If npm outdated fails or returns invalid data, return code 8 unless a higher code applies.
+      - Run npm audit with JSON output and omit development dependencies.
+      - Fail on findings at high severity or above unless an active exemption covers the advisory.
+      - Report severity counts and advisory details for audit failures.
+      - Run selected work in dependency order.
+      - Run each enabled stage and convention check before Jest.
+      - Keep all failures.
+      - Skip Jest when an earlier stage fails.
+      - Report thrown checks with failure status.
+      - Continue other executable checks.
+      - Continue aggregate validation after an npm audit timeout.
+      - Stop npm audit after 30 seconds and release its process lock.
+      - Report the audit timeout warning without changing the aggregate exit code.
+      - Keep each completed stage result for convention checks.
+      - Derive aggregate stages from selected deterministic rules.
+    donts:
+      - Do not omit selected checks or downgrade failures to warnings.
+      - Do not report skipped, unfinished, unknown, or inapplicable work with passing status.
+      - Do not let exemptions suppress unrelated required work.
+      - Do not invoke the consumer's aggregate test script during aggregate validation.
+      - Do not add undeclared registry, release, deployment, or sync checks.
+      - Do not invoke CodeScope from automatic validation.

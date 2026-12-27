@@ -1,0 +1,35 @@
+version: "26.0"
+description: Verification scenarios for the public command and the validation stages.
+directives:
+  - id: E-0.0.13
+    dos:
+      - Test each scenario through the public command boundary with injected dependencies.
+      - Assert the exit code, diagnostics, selected work and effects for each case.
+      - Without npm or consumer metadata, verify that --help and --version succeed.
+      - With invalid profiles, verify that planning stops before discovery or execution.
+      - With two focused tests, verify that both source files contribute to coverage.
+      - With one invalid path, verify that no test runs.
+      - Verify exact, single-segment and recursive exemptions against the same file list.
+      - Verify that a different rule sees each excluded file.
+      - With an expired approval, verify that no stage starts.
+      - With an unavailable database, verify that local validation continues.
+      - With multiple failures, verify stable output when commands complete in different orders.
+      - Verify that an audit timeout alone permits Jest and produces a warning.
+      - Verify that a second advisory outside an exemption fails the audit.
+      - Simulate a suite timeout and a separate startup timeout with a controlled clock.
+      - Verify that an unconfirmed child exit prevents lock release.
+      - Verify that a stale heartbeat alone cannot authorize lock removal.
+      - Verify that a second run cannot erase the first run's reports.
+      - With missing counters, reject coverage when the summary claims full coverage.
+      - With a synthetic key in Jest output, verify redaction after the child closes.
+      - If the scan fails, verify that the diagnostic warns about possible secrets.
+      - Verify that --pack skips installation and consumer tests.
+      - If installed resolution differs from the smoke target, stop before consumer tests.
+    donts:
+      - Do not use real credentials, remote services or child processes in these tests.
+      - Do not count skipped work as a pass.
+    examples:
+      - A lint failure and a convention failure produce both diagnostics and code 12.
+      - A missing focused source produces code 1 without a full run.
+      - A **/generated/** exclusion matches generated/a.mjs and src/generated/a.mjs.
+      - A src/* exclusion matches src/a.mjs but leaves src/lib/a.mjs visible.

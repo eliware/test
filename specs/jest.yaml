@@ -1,0 +1,41 @@
+version: "26.0"
+description: Jest execution and time limits.
+directives:
+  - id: E-0.0.7
+    dos:
+      - Read Jest settings from package.json and reject separate Jest configuration files.
+      - Require string reporter names without option objects.
+      - For --detectOpenHandles, run in one process with a 4096 MB heap limit.
+      - Use consumer-resolvable Jest when available and bundled Jest when it is not.
+      - Keep Jest execution rooted in the consumer repository.
+      - Supply harness reporters and detailed coverage output without weakening
+        configured requirements.
+      - Allow Jest to use its default worker pool.
+      - Enable the Jest cache and store it in the resolved directory's cache subdirectory.
+      - Allow --runInBand and --detectOpenHandles as optional diagnostic arguments.
+      - Run requested Jest validation one time with established ordering and lifecycle
+        behavior.
+      - Report suite status during each run.
+      - Enforce a 10-second limit for each test suite and a different
+        15-second startup or between-suite no-progress deadline.
+      - Report the current suite or the most recent suite and its time limit on stop.
+      - Send a graceful stop signal first.
+      - Escalate after a time limit.
+      - Confirm termination only after the child closes.
+      - Fail after a fixed period if forced termination does not close the child.
+      - Write a startup timestamp and elapsed stage, check, and suite timings to
+        coverage/eliware-test.log on every validation run.
+      - Prefix each stage, check, and suite start line with elapsed seconds since startup.
+      - Show the same timing lines on the console only when --debug-timing is set.
+      - Do not combine timing output with captured failure output.
+      - Fail unreadable or malformed Jest console-event reports.
+      - Accept only documented inherited NODE_OPTIONS warning and ESM flags.
+    donts:
+      - Do not impose a global run-duration limit.
+      - Do not change suite deadlines when output arrives.
+      - Do not require debug timing for watchdog enforcement.
+      - Do not run each test alone to collect timing.
+      - Do not buffer all timing until the run stops.
+      - Do not expose raw timing payloads.
+      - Do not interpret quotes or backslashes in NODE_OPTIONS or accept path-valued
+        flags.
