@@ -184,8 +184,8 @@ It does not fetch external links or fragments.
 It ignores links in code spans and fenced code blocks.
 Read the general convention files for the supported link forms.
 
-For `@eliware/test` 26.x, keep `[MIT © Eliware](LICENSE)` because that version requires the legacy label.
-Before upgrading to 27.0.0, change the label to `[MIT © eliware](LICENSE)`.
+For `@eliware/test` 26.x, keep `[MIT © Eliware](../LICENSE)` because that version requires the legacy label.
+Before upgrading to 27.0.0, change the label to `[MIT © eliware](../LICENSE)`.
 The 27.0.0 validation accepts the lowercase label and rejects the legacy label.
 
 ## Project names in Markdown
