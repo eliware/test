@@ -33,6 +33,9 @@ directives:
       - In this harness package, allow istanbul-lib-instrument imports and direct Jest
         commands outside package scripts.
       - Apply these test-tool allowances only to @eliware/test.
+      - Allow developers to edit test source and assertions for approved behavior changes.
+      - Prevent test runs from changing real files by mocking file-system calls and file writes.
+      - Verify test isolation during development without separate human approval.
       - Use bounded repository inventory and content caches.
       - Keep prior cache values and byte counts when a refresh fails.
       - Remove each value one time when required.
@@ -47,3 +50,7 @@ directives:
       - Do not duplicate helper assertions in coordinator tests.
       - Do not let refresh failures corrupt accounting or stale completions replace
         newer results.
+    examples:
+      - >-
+        Developers may update an expected error assertion. Tests must mock file writes and must
+        not change real files.
