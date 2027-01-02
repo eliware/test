@@ -10,7 +10,7 @@ const validateRequiredPackageFiles = (
 ).default;
 const approvedLicense = `MIT License
 
-Copyright (c) 2026 Eliware
+Copyright (c) 2027 Eliware
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

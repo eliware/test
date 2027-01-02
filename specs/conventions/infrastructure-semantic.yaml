@@ -1,4 +1,4 @@
-version: "27.0"
+version: "27.1"
 description: Lists semantic rules for eliware infrastructure repositories.
 directives:
   - id: E-0.1.9.0.0

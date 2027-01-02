@@ -1,4 +1,4 @@
-version: "27.0"
+version: "27.1"
 description: Defines deterministic requirements shared by eliware repositories.
 directives:
   - id: E-0.1.0.1.0
@@ -74,7 +74,7 @@ directives:
       - Match the major and minor numbers to the bundled convention version.
       - Keep each Node.js dependency current. The outdated stage must report newer releases
         without failing validation.
-      - Use the MIT license text with Copyright (c) 2026 Eliware.
+      - Use the MIT license text with Copyright (c) 2027 Eliware.
     donts:
       - Do not use prerelease or build suffixes, alternative identity metadata, or
         malformed dependency maps.

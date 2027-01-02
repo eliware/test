@@ -1,4 +1,4 @@
-version: "27.0"
+version: "27.1"
 description: Child commands and test isolation.
 directives:
   - id: E-0.0.6

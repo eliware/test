@@ -1,5 +1,13 @@
 # Release Notes
 
+## 27.1.0 — 2027-01-02
+
+### Changed
+
+- Update the package and convention specifications to version 27.1.
+- Require the MIT license notice `Copyright (c) 2027 Eliware`.
+- Update minimatch and oxlint, and keep only glob and minimatch overrides needed to pass npm audit.
+
 ## 27.0.0 — 2026-12-27
 
 ### Added
